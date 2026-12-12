@@ -1,3 +1,8 @@
+// [PT-BR]: Servidor HTTP embarcado e janela nativa WebView2 do MOZOK v1.2.0+build.13 com aceleração GPU dedicada e invalidação de cache zero-stale.
+// [EN-GB]: Embedded HTTP server and native WebView2 window for MOZOK v1.2.0+build.13 with dedicated GPU acceleration and zero-stale cache control.
+// [AI-CTX]: @llm-context: Serves static assets from web/, exposes /api/version and /health, enforces 127.0.0.1:8090 and Windows dGPU exports.
+//           @llm-invariant: Must always export NvOptimusEnablement = 1 and AmdPowerXpressRequestHighPerformance = 1 and apply GpuPreference=2 only to mozok-native.exe.
+
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use std::env;
@@ -133,6 +138,10 @@ fn get_mime_type(path: &Path) -> &'static str {
         Some("woff2") => "font/woff2",
         Some("woff") => "font/woff",
         Some("ttf") => "font/ttf",
+        Some("gz") => "application/gzip",
+        Some("bin") => "application/octet-stream",
+        Some("xml") => "application/xml; charset=utf-8",
+        Some("txt") => "text/plain; charset=utf-8",
         _ => "application/octet-stream",
     }
 }
@@ -281,8 +290,9 @@ fn handle_http_stream(mut stream: TcpStream, web_root: PathBuf, port: u16) {
 
     if path_only == "/api/version" {
         let body = format!(
-            r#"{{"version":"1.1.0+build.12","git_sha":"{}"}}"#,
-            env!("CARGO_PKG_VERSION")
+            r#"{{"version":"{}","git_sha":"{}"}}"#,
+            env!("CARGO_PKG_VERSION"),
+            option_env!("MOZOK_GIT_SHA").unwrap_or(env!("CARGO_PKG_VERSION"))
         );
         let header = format!(
             concat!(
@@ -590,7 +600,7 @@ fn launch_native_window(app_url: &str) {
     };
     use wry::WebViewBuilder;
 
-    let win_title = "MOZOK Beta — Simulacro Neurofisiológico e Clínico 3D (SNC, SNP & Meninges)";
+    let win_title = "MOZOK v1.2.0 — Simulacro Neurofisiológico e Clínico 3D (SNC, SNP & Meninges)";
     let event_loop = EventLoop::new();
     let window = WindowBuilder::new()
         .with_title(win_title)

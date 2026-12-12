@@ -1,5 +1,10 @@
 /**
- * MOZOK v6.0 — Ultra-Detailed Photorealistic 3D CNS, PNS, Meninges & Pathology Shader Engine
+ * [PT-BR]: Motor Anatômico 3D Ultradetalhado do SNC, SNP, Meninges e Shaders de 7 Patologias (MOZOK v1.2.0+build.13).
+ * [EN-GB]: Ultra-Detailed Photorealistic 3D CNS, PNS, Meninges & 7-Pathology Shader Engine (MOZOK v1.2.0+build.13).
+ * [AI-CTX]: @llm-context: Renders McGill BrainBrowser MNI152 cortex (progressive LOD0 -> 81,924-vertex mesh), 3 meninges, sculpted cerebellum, brainstem, spinal cord, 31 root pairs, vascular tree, CSF, and 8 Brodmann patches.
+ *           @llm-invariant: Coordinates follow RAS+ MNI152 stereotaxic space; upgradeCortexMesh() disposes prior BufferGeometry cleanly to preserve GPU VRAM.
+ *
+ * MOZOK v1.2.0+build.13 — Ultra-Detailed Photorealistic 3D CNS, PNS, Meninges & Pathology Shader Engine
  * - Córtex Humano Real McGill BrainBrowser MNI152 (81.924 vértices / 163.840 triângulos lidos de window.REAL_MNI_BRAIN.vertices / indices / gyrus)
  * - Delimitação anatômica nítida de Giros, Sulcos (Sulco Central de Rolando, Fissura Lateral de Sylvius, Sulco Parieto-Occipital, Sulco Calcarino) e Rede Vascular Pial
  * - As 3 Meninges 3D Esculpidas (Dura-Máter + Foice do Cérebro + Tentório do Cerebelo, Aracnoide Trabecular + Granulações de Pacchioni e Pia-Máter)
@@ -203,17 +208,13 @@ class CNSAnatomy3D {
         return 2.0; // PARIETAL_LOBE
     }
 
-    buildPhotorealisticMNICortex() {
-        const meshData = window.REAL_MNI_BRAIN;
-        let geometry;
-
-        // Lê corretamente window.REAL_MNI_BRAIN.vertices, .indices e .gyrus (81.924 vértices reais!)
+    _buildCortexGeometryFromMeshData(meshData) {
         const rawVerts = meshData ? (meshData.vertices || meshData.v) : null;
         const rawIndices = meshData ? (meshData.indices || meshData.i) : null;
         const rawGyrus = meshData ? meshData.gyrus : null;
 
         if (rawVerts && rawIndices && rawVerts.length >= 3000) {
-            geometry = new THREE.BufferGeometry();
+            const geometry = new THREE.BufferGeometry();
             const vertCount = Math.floor(rawVerts.length / 3);
             const positions = (rawVerts instanceof Float32Array) ? rawVerts : new Float32Array(rawVerts);
             const lobeIds = new Float32Array(vertCount);
@@ -234,21 +235,27 @@ class CNSAnatomy3D {
             geometry.setAttribute('aGyrus', new THREE.BufferAttribute(gyrusAttr, 1));
             geometry.setIndex(new THREE.BufferAttribute(idxBuffer, 1));
             geometry.computeVertexNormals();
-        } else {
-            geometry = new THREE.SphereGeometry(5.0, 128, 128);
-            const count = geometry.attributes.position.count;
-            const lobeIds = new Float32Array(count);
-            const gyrusAttr = new Float32Array(count);
-            for (let i = 0; i < count; i++) {
-                const vx = geometry.attributes.position.getX(i);
-                const vy = geometry.attributes.position.getY(i);
-                const vz = geometry.attributes.position.getZ(i);
-                lobeIds[i] = this.classifyMniVertexLobe(vx, vy, vz);
-                gyrusAttr[i] = 0.55;
-            }
-            geometry.setAttribute('aLobeId', new THREE.BufferAttribute(lobeIds, 1));
-            geometry.setAttribute('aGyrus', new THREE.BufferAttribute(gyrusAttr, 1));
+            return geometry;
         }
+
+        const geometry = new THREE.SphereGeometry(5.0, 32, 24);
+        const count = geometry.attributes.position.count;
+        const lobeIds = new Float32Array(count);
+        const gyrusAttr = new Float32Array(count);
+        for (let i = 0; i < count; i++) {
+            const vx = geometry.attributes.position.getX(i);
+            const vy = geometry.attributes.position.getY(i);
+            const vz = geometry.attributes.position.getZ(i);
+            lobeIds[i] = this.classifyMniVertexLobe(vx, vy, vz);
+            gyrusAttr[i] = 0.55;
+        }
+        geometry.setAttribute('aLobeId', new THREE.BufferAttribute(lobeIds, 1));
+        geometry.setAttribute('aGyrus', new THREE.BufferAttribute(gyrusAttr, 1));
+        return geometry;
+    }
+
+    buildPhotorealisticMNICortex() {
+        const geometry = this._buildCortexGeometryFromMeshData(window.REAL_MNI_BRAIN);
 
         // Shader GLSL de Alta Definição Cirúrgica para o Córtex MNI152 (81.924 vértices reais, depthWrite dinâmico, zero buracos pretos, microvasculatura pial e 7 patologias)
         this.cortexMaterial = new THREE.ShaderMaterial({
@@ -486,6 +493,7 @@ class CNSAnatomy3D {
         const cortexMesh = new THREE.Mesh(geometry, this.cortexMaterial);
         cortexMesh.name = 'MNI_CORTEX_REAL';
         cortexMesh.userData.isMniCortex = true;
+        this.cortexMesh = cortexMesh;
         this.cortexGroup.add(cortexMesh);
         this.interactiveMeshes.push(cortexMesh);
 
@@ -500,6 +508,48 @@ class CNSAnatomy3D {
             this.structureMeshes.set(lobeId, [cortexMesh]);
             this.structureAnchors.set(lobeId, lobeAnchors[lobeId]);
         });
+    }
+
+    upgradeCortexMesh(meshData, rebuildBrodmann = false) {
+        if (!meshData || !this.cortexMesh) return;
+        const newGeo = this._buildCortexGeometryFromMeshData(meshData);
+        const oldGeo = this.cortexMesh.geometry;
+        this.cortexMesh.geometry = newGeo;
+        if (oldGeo && typeof oldGeo.dispose === 'function') {
+            oldGeo.dispose();
+        }
+
+        if (rebuildBrodmann) {
+            const brodmannIds = new Set([
+                'BROCA_AREA_BA44_45',
+                'WERNICKE_AREA_BA22',
+                'ARCUATE_FASCICULUS_BA39_40',
+                'PREFRONTAL_DLPFC_BA9_46',
+                'PRIMARY_MOTOR_M1_BA4',
+                'PRIMARY_SOMATOSENSORY_S1_BA312',
+                'PRIMARY_AUDITORY_A1_BA41_42',
+                'PRIMARY_VISUAL_V1_BA17'
+            ]);
+            this.interactiveMeshes = this.interactiveMeshes.filter((m) => {
+                let curr = m;
+                while (curr) {
+                    if (curr.userData && brodmannIds.has(curr.userData.structureId)) return false;
+                    curr = curr.parent;
+                }
+                return true;
+            });
+            brodmannIds.forEach((id) => this.structureMeshes.delete(id));
+            while (this.brodmannGroup.children.length > 0) {
+                const child = this.brodmannGroup.children[0];
+                this.brodmannGroup.remove(child);
+                child.traverse((obj) => {
+                    if (obj.geometry && typeof obj.geometry.dispose === 'function') obj.geometry.dispose();
+                    if (obj.material && typeof obj.material.dispose === 'function') obj.material.dispose();
+                });
+            }
+            this.buildBrodmannAndLanguageCircuit();
+            this.updateBrodmannVisibility(this.selectedId);
+        }
     }
 
     // =========================================================================

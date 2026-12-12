@@ -1,0 +1,116 @@
+# [PT-BR]: Workflow GitHub Actions para verificação web/PWA, relatório de pesos, artefato de preview e deploy restrito do GitHub Pages (/mozok/).
+# [EN-GB]: GitHub Actions workflow for web/PWA verification, bundle weight report, preview artifact, and gated GitHub Pages (/mozok/) deployment.
+# [AI-CTX]: @llm-context: Runs syntax, JSON, and night_auditor_buttons.py gates on push/PR, uploads mozok-web-preview artifact, and gates Pages deployment strictly to main/manual dispatch.
+#           @llm-invariant: Must never deploy branches automatically to GitHub Pages; Pages steps only execute on refs/heads/main push or explicit workflow_dispatch.
+
+name: Web Verify & GitHub Pages Preview
+
+on:
+  push:
+    branches:
+      - main
+      - 'antigravity/**'
+    paths:
+      - 'web/**'
+      - 'VERSION'
+      - 'Cargo.toml'
+      - 'run.bat'
+      - 'tools/night_auditor_buttons.py'
+      - 'tests/mozok_assertions.mjs'
+      - '.github/workflows/web-pages.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'web/**'
+      - 'VERSION'
+      - 'Cargo.toml'
+      - 'run.bat'
+      - 'tools/night_auditor_buttons.py'
+      - 'tests/mozok_assertions.mjs'
+      - '.github/workflows/web-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify-and-preview:
+    name: Verify Web Runtime & Build Preview Artifact
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check JavaScript syntax (modules & Service Worker)
+        run: node --check web/js/*.js web/sw.js tests/mozok_assertions.mjs
+
+      - name: Run MOZOK Unit & Integrity Assertions
+        run: node --test tests/mozok_assertions.mjs
+
+      - name: Validate JSON assets (manifest, version, i18n)
+        run: |
+          python3 -c "
+          import json, pathlib
+          for p in sorted(pathlib.Path('web').rglob('*.json')):
+              json.loads(p.read_text(encoding='utf-8'))
+              print(f'[OK] {p}')
+          "
+
+      - name: Run MOZOK Night Auditor & SemVer Gate
+        run: python3 tools/night_auditor_buttons.py
+
+      - name: Publish web bundle size summary
+        run: |
+          echo "### MOZOK Web Bundle Weight Summary" >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          du -sh web web/css web/js web/data web/assets >> "$GITHUB_STEP_SUMMARY"
+          ls -lh web/index.html web/sw.js web/manifest.json web/version.json web/css/mozok.css web/data/* >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload downloadable web preview artifact (branch/PR safe)
+        uses: actions/upload-artifact@v4
+        with:
+          name: mozok-web-preview
+          path: web
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Setup GitHub Pages (main or manual dispatch only)
+        if: (github.ref == 'refs/heads/main' && github.event_name == 'push') || github.event_name == 'workflow_dispatch'
+        uses: actions/configure-pages@v5
+
+      - name: Upload GitHub Pages artifact (main or manual dispatch only)
+        if: (github.ref == 'refs/heads/main' && github.event_name == 'push') || github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+  deploy-pages:
+    name: Deploy GitHub Pages
+    needs: verify-and-preview
+    if: (github.ref == 'refs/heads/main' && github.event_name == 'push') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
