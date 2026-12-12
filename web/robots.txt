@@ -1,0 +1,10 @@
+# [PT-BR]: Diretivas de indexação para o MOZOK no GitHub Pages (/mozok/).
+# [EN-GB]: Crawler directives for MOZOK on GitHub Pages (/mozok/).
+# [AI-CTX]: @llm-context: Search engine crawl policy allowing indexing of public educational atlas assets while excluding local dev artifacts.
+#           @llm-invariant: Sitemap URL must match canonical https://pedro-almeida.github.io/mozok/.
+
+User-agent: *
+Allow: /mozok/
+Disallow: /mozok/assets/audio_cache/
+
+Sitemap: https://pedro-almeida.github.io/mozok/sitemap.xml

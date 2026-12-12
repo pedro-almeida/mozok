@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * MOZOK v8.0 — NeuralMicrocosmos3D (MOTOR NEURONAL FOTORREALISTA DA DCJ)
+ * MOZOK v1.2.0+build.13 — NeuralMicrocosmos3D (MOTOR NEURONAL FOTORREALISTA)
  * RECONSTRUÇÃO IDÊNTICA AO SIMULADOR DA DCJ: NEURÔNIO PIRAMIDAL ÂMBAR-DOURADO
  * CAMADA V, AXÔNIO MIELINIZADO ORGÂNICO, NÓDULOS DE RANVIER (#00f2fe),
  * VIZINHOS EM AZUL-CIANO & ÂMBAR E 24 SINAPSES FÍSICAS BIDIRECIONAIS
@@ -15,8 +15,9 @@
  * //          e citações científicas indexadas com DOI.
  * // [EN-GB]: Unified microscopic neuronal and synaptic engine shared between the
  * //          CJD Simulator (js/protein-3d.js) and MOZOK (web/js/neural-microcosmos-3d.js).
- * // [AI-CTX]: @llm-context Photorealistic Firefly Layer V pyramidal neuron connectome
+ * // [AI-CTX]: @llm-context: Photorealistic Firefly Layer V pyramidal neuron connectome
  * //          with full 9-part raycast picking, 7-disease pathology visuals, and DOIs.
+ * //          @llm-invariant: Loaded lazily when user activates Microcosmos mode; adaptive GPU tier caps neurons between 50 and 500.
  * ============================================================================
  */
 
