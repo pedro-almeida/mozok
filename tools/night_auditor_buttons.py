@@ -4,7 +4,7 @@
 [PT-BR]: Auditor Noturno do MOZOK — Verifica integridade de botões, módulos JS, SemVer 2.0.0 unificado, caminhos relativos /mozok/, SEO e malhas compactadas.
 [EN-GB]: MOZOK Night Auditor — Verifies interactive button IDs, JS modules, unified SemVer 2.0.0, /mozok/ relative paths, SEO files, and compressed meshes.
 [AI-CTX]: @llm-context: CI & local integrity gate checking DOM button IDs, modular JS features, SemVer consistency across 7 files, and GitHub Pages readiness.
-          @llm-invariant: Enforces SemVer 2.0.0+build.<N> parity, HTML shell < 60 KB, zero root-absolute asset URLs in web/index.html, and all 36 REQUIRED_BUTTON_IDS.
+          @llm-invariant: Enforces SemVer 2.0.0+build.<N> parity, HTML shell < 60 KB, zero root-absolute asset URLs in web/index.html, and all 31 REQUIRED_BUTTON_IDS.
 """
 
 import json
@@ -40,7 +40,6 @@ REQUIRED_BUTTON_IDS = [
     "btn-body-shell",
     "btn-home-view",
     "btn-tour",
-    "btn-concic",
     "btn-voice",
     "btn-vlibras",
     "btn-fullscreen",
@@ -58,10 +57,6 @@ REQUIRED_BUTTON_IDS = [
     "btn-trigger-stroke-card",
     "btn-restore-tissue-card",
     "btn-doom3-skip",
-    "btn-deck-prev",
-    "btn-deck-play",
-    "btn-deck-next",
-    "btn-deck-close",
     "btn-export-research-csv",
     "btn-export-research-json",
 ]
@@ -86,7 +81,9 @@ def run_audit() -> int:
     errors = []
     print(f"=== MOZOK NIGHT AUDITOR • VERSION {version_str} ===")
 
-    # 1. All 36 required interactive IDs
+    # [PT-BR]: 1. Todos os 31 IDs interativos obrigatórios no DOM.
+    # [EN-GB]: 1. All 31 required interactive IDs in the DOM.
+    # [AI-CTX]: @llm-invariant: Ensures every active HUD, modal, and export action button remains mounted in web/index.html.
     for bid in REQUIRED_BUTTON_IDS:
         if f'id="{bid}"' not in html and f"id='{bid}'" not in html:
             errors.append(f"Missing required button ID in DOM: #{bid}")

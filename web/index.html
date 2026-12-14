@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <!--
-  [PT-BR]: Interface principal do MOZOK v1.2.0+build.13 — Atlas Neuroanatômico 3D MNI152 e Simulador de 7 Patologias.
-  [EN-GB]: Main entry page for MOZOK v1.2.0+build.13 — MNI152 3D Neuroanatomical Atlas & 7-Pathology Simulator.
+  [PT-BR]: Interface principal do MOZOK v1.2.1+build.14 — Atlas Neuroanatômico 3D MNI152 e Simulador de 7 Patologias.
+  [EN-GB]: Main entry page for MOZOK v1.2.1+build.14 — MNI152 3D Neuroanatomical Atlas & 7-Pathology Simulator.
   [AI-CTX]: @llm-context: Slim semantic HTML5 shell (~50 KB) with relative ./ paths for GitHub Pages (/mozok/) and static hosts, WCAG AA labels/landmarks, inert overlays, and lazy-loaded optional modules.
-            @llm-invariant: Preserves all 36 required button IDs, single <h1>, zero blocking external fonts/scripts at boot, and unified SemVer 1.2.0+build.13.
+            @llm-invariant: Preserves all 31 required button IDs, single <h1>, zero blocking external fonts/scripts at boot, and unified SemVer 1.2.1+build.14.
 -->
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MOZOK v1.2.0 — Atlas e Simulador Neurofisiológico 3D (SNC, SNP &amp; 7 Patologias)</title>
+    <title>MOZOK v1.2.1 — Atlas e Simulador Neurofisiológico 3D (SNC, SNP &amp; 7 Patologias)</title>
     <meta name="description" content="Atlas neuroanatômico 3D multiescala MNI152 (81.924 vértices), conectoma neuronal de Camada V e simulador de 7 patologias clínicas em código aberto (Apache 2.0) com acessibilidade WCAG AA e VLibras." />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#020617" />
@@ -24,7 +24,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content="MOZOK" />
-    <meta property="og:title" content="MOZOK v1.2.0 — Atlas e Simulador Neuroanatômico 3D Multiescala" />
+    <meta property="og:title" content="MOZOK v1.2.1 — Atlas e Simulador Neuroanatômico 3D Multiescala" />
     <meta property="og:description" content="Explore o Sistema Nervoso Central e Periférico no espaço MNI152, neurônios piramidais da Camada V e 7 patologias neurológicas com eletrofisiologia em tempo real." />
     <meta property="og:url" content="https://pedro-almeida.github.io/mozok/" />
     <meta property="og:image" content="https://pedro-almeida.github.io/mozok/assets/social-preview.png" />
@@ -33,7 +33,7 @@
     <meta property="og:image:alt" content="MOZOK — Atlas e Simulador Neuroanatômico 3D" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="MOZOK v1.2.0 — Atlas e Simulador Neuroanatômico 3D" />
+    <meta name="twitter:title" content="MOZOK v1.2.1 — Atlas e Simulador Neuroanatômico 3D" />
     <meta name="twitter:description" content="Atlas 3D MNI152 de código aberto com conectoma Camada V e 7 patologias clínicas." />
     <meta name="twitter:image" content="https://pedro-almeida.github.io/mozok/assets/social-preview.png" />
 
@@ -44,7 +44,7 @@
       "name": "MOZOK",
       "applicationCategory": "EducationalApplication",
       "operatingSystem": "Web, Windows, Android",
-      "softwareVersion": "1.2.0+build.13",
+      "softwareVersion": "1.2.1+build.14",
       "license": "https://www.apache.org/licenses/LICENSE-2.0",
       "url": "https://pedro-almeida.github.io/mozok/",
       "author": {
@@ -65,7 +65,7 @@
         <div id="fallback-2d-stage" class="fallback-2d-stage" hidden inert aria-hidden="true"></div>
         <div id="viewport-status-overlay" class="viewport-status-overlay" role="status" aria-live="polite">
             <div class="viewport-spinner" aria-hidden="true"></div>
-            <div id="viewport-status-message" class="viewport-status-text" data-i18n="status_boot">Inicializando MOZOK v1.2.0...</div>
+            <div id="viewport-status-message" class="viewport-status-text" data-i18n="status_boot">Inicializando MOZOK v1.2.1...</div>
         </div>
     </main>
 
@@ -147,34 +147,6 @@
         <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
     </div>
 
-    <!-- BARRA DE PALCO CONCIC (SOB DEMANDA) -->
-    <div id="mozok-presenter-deck" role="region" aria-label="Controles da apresentação CONCIC" data-i18n-aria="deck_aria" hidden inert>
-        <button type="button" class="hud-btn" id="btn-deck-prev" data-i18n="deck_prev" data-i18n-title="deck_prev" title="Anterior">⏮ Anterior</button>
-        <button type="button" class="hud-btn active" id="btn-deck-play" data-i18n="deck_pause" data-i18n-title="deck_pause" title="Pausar">⏸ Pausar</button>
-        <span class="deck-station-badge" id="deck-station-label">Slide 1/9</span>
-        <button type="button" class="hud-btn" id="btn-deck-next" data-i18n="deck_next" data-i18n-title="deck_next" title="Próximo">⏭ Próximo</button>
-        <button type="button" class="hud-btn active" id="btn-deck-en-sub" title="EN Subtitles">🇬🇧 EN Subtitles</button>
-        <button type="button" class="hud-btn danger" id="btn-deck-close" data-i18n="deck_close" data-i18n-title="deck_close" title="Sair">✕ Sair</button>
-    </div>
-
-    <div id="mozok-concic-slide-card" role="region" aria-label="Slide I CONCIC" hidden inert>
-        <div class="concic-slide-top">
-            <span class="concic-speaker-pill" id="concic-slide-speaker">Apresentação Científica</span>
-            <span class="concic-step-pill" id="concic-slide-step">SLIDE 1 / 9</span>
-        </div>
-        <div style="width:100%;">
-            <div class="concic-slide-kicker" id="concic-slide-kicker">I CONCIC • ESTÁCIO JUAZEIRO DO NORTE</div>
-            <h2 class="concic-slide-title" id="concic-slide-title"></h2>
-            <ul class="concic-slide-bullets" id="concic-slide-bullets"></ul>
-        </div>
-        <div class="concic-slide-ref" id="concic-slide-ref"></div>
-    </div>
-
-    <div id="mozok-concic-en-subtitle" aria-live="polite">
-        <strong style="color:#38bdf8; margin-right:6px;">🇬🇧 EN:</strong>
-        <span id="mozok-concic-en-text"></span>
-    </div>
-
     <!-- TOPBAR LIMPA E RESPONSIVA (SINGLE-ROW DESKTOP + MENU FERRAMENTAS) -->
     <header class="topbar" role="banner">
         <div class="brand-block">
@@ -182,7 +154,7 @@
             <div class="brand-text-wrap">
                 <h1 class="brand-title">
                     <span id="brand-title-text" data-i18n="title_macro">MOZOK</span>
-                    <span class="brand-preset-tag" id="brand-version-badge" title="SemVer 1.2.0+build.13">v1.2.0</span>
+                    <span class="brand-preset-tag" id="brand-version-badge" title="SemVer 1.2.1+build.14">v1.2.1</span>
                 </h1>
                 <span class="brand-subtitle" id="gpu-status-subtitle" data-i18n="subtitle_macro">SNC, SNP &amp; Meninges • MNI152 • 7 Patologias</span>
             </div>
@@ -222,7 +194,6 @@
     <div id="topbar-more-menu" class="topbar-more-menu" role="region" aria-label="Ferramentas adicionais" data-i18n-aria="aria_tools_menu" hidden inert>
         <button type="button" class="hud-btn layer-toggle" id="btn-body-shell" data-i18n="btn_body_shell" data-i18n-title="title_body_shell" aria-pressed="false" title="Exibir ou ocultar silhueta corporal">🫧 Corpo Translúcido</button>
         <button type="button" class="hud-btn gold" id="btn-tour" data-i18n="btn_tour" data-i18n-title="title_tour" title="Apresentação científica cinemática">⚡ Apresentação</button>
-        <button type="button" class="hud-btn gold" id="btn-concic" data-i18n="btn_concic" data-i18n-title="title_concic" title="Apresentação oficial do I CONCIC">🎓 CONCIC</button>
         <button type="button" class="hud-btn" id="btn-vlibras" data-i18n="btn_vlibras" data-i18n-title="title_vlibras" aria-pressed="false" title="Ativar ou ocultar intérprete VLibras">🤟 Libras (VLibras)</button>
         <button type="button" class="hud-btn" id="btn-fullscreen" data-i18n="btn_fullscreen" data-i18n-title="title_fullscreen" aria-pressed="false" title="Alternar tela cheia (F11)">⛶ Tela Cheia</button>
         <button type="button" class="hud-btn" id="btn-research-eval" data-i18n="btn_research_eval" data-i18n-title="title_research_eval" title="Módulo de Prova, Hake g, NASA-TLX, SUS e CSV">📊 Prova &amp; Pesquisa</button>
@@ -490,7 +461,7 @@
                 <div style="display:flex; align-items:center; gap:10px;">
                     <div class="brand-logo" aria-hidden="true">📊</div>
                     <div>
-                        <h2 id="mozok-research-title" data-i18n="res_title" style="font-size:16px; font-weight:800; color:#f8fafc; margin:0;">Módulo de Prova &amp; Validação Científica Internacional (MOZOK v1.2.0)</h2>
+                        <h2 id="mozok-research-title" data-i18n="res_title" style="font-size:16px; font-weight:800; color:#f8fafc; margin:0;">Módulo de Prova &amp; Validação Científica Internacional (MOZOK v1.2.1)</h2>
                         <div data-i18n="res_subtitle" style="font-size:11.5px; color:#38bdf8; font-weight:600;">Protocolo Quase-Experimental • Ganho Normalizado de Hake (g) • NASA-TLX • Escala SUS (0–100)</div>
                     </div>
                 </div>
@@ -596,7 +567,7 @@
                     <div class="brand-logo" aria-hidden="true">🧠</div>
                     <div>
                         <h2 id="mozok-about-title" data-i18n="about_title" style="font-size:17px; font-weight:800; color:#f8fafc; margin:0;">MOZOK (МОЗОК) — Atlas &amp; Simulador Científico do SNC &amp; SNP</h2>
-                        <div id="mozok-about-subtitle" data-i18n="about_subtitle" style="font-size:12px; color:#38bdf8; font-weight:600;">Patrimônio Científico e Educacional Aberto da Humanidade • v1.2.0+build.13</div>
+                        <div id="mozok-about-subtitle" data-i18n="about_subtitle" style="font-size:12px; color:#38bdf8; font-weight:600;">Patrimônio Científico e Educacional Aberto da Humanidade • v1.2.1+build.14</div>
                     </div>
                 </div>
                 <button type="button" class="popup-close-btn" id="btn-close-about-modal" data-i18n-title="aria_close_about" data-i18n-aria="aria_close_about" title="Fechar janela Sobre" aria-label="Fechar janela Sobre">✕</button>

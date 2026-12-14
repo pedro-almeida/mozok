@@ -1,5 +1,5 @@
-// [PT-BR]: Servidor HTTP embarcado e janela nativa WebView2 do MOZOK v1.2.0+build.13 com aceleração GPU dedicada e invalidação de cache zero-stale.
-// [EN-GB]: Embedded HTTP server and native WebView2 window for MOZOK v1.2.0+build.13 with dedicated GPU acceleration and zero-stale cache control.
+// [PT-BR]: Servidor HTTP embarcado e janela nativa WebView2 do MOZOK v1.2.1+build.14 com aceleração GPU dedicada e invalidação de cache zero-stale.
+// [EN-GB]: Embedded HTTP server and native WebView2 window for MOZOK v1.2.1+build.14 with dedicated GPU acceleration and zero-stale cache control.
 // [AI-CTX]: @llm-context: Serves static assets from web/, exposes /api/version and /health, enforces 127.0.0.1:8090 and Windows dGPU exports.
 //           @llm-invariant: Must always export NvOptimusEnablement = 1 and AmdPowerXpressRequestHighPerformance = 1 and apply GpuPreference=2 only to mozok-native.exe.
 
@@ -600,7 +600,7 @@ fn launch_native_window(app_url: &str) {
     };
     use wry::WebViewBuilder;
 
-    let win_title = "MOZOK v1.2.0 — Simulacro Neurofisiológico e Clínico 3D (SNC, SNP & Meninges)";
+    let win_title = "MOZOK v1.2.1 — Simulacro Neurofisiológico e Clínico 3D (SNC, SNP & Meninges)";
     let event_loop = EventLoop::new();
     let window = WindowBuilder::new()
         .with_title(win_title)
