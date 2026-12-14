@@ -57,23 +57,28 @@
     <link rel="stylesheet" href="./css/mozok.css" />
 </head>
 <body>
-    <a href="#main-viewport" class="skip-link">Pular para o visualizador anatômico</a>
+    <a href="#main-viewport" class="skip-link" data-i18n="skip_link">Pular para o visualizador anatômico</a>
 
     <!-- PALCO PRINCIPAL (WEBGL 3D + FALLBACK 2D + LOADING OVERLAY) -->
-    <main id="main-viewport" class="viewport-main" aria-label="Visualizador Anatômico Multiescala">
-        <div id="webgl-container" aria-label="Canvas 3D WebGL do Sistema Nervoso"></div>
+    <main id="main-viewport" class="viewport-main" aria-label="Visualizador Anatômico Multiescala" data-i18n-aria="aria_viewport">
+        <div id="webgl-container" aria-label="Canvas 3D WebGL do Sistema Nervoso" data-i18n-aria="aria_webgl_canvas"></div>
         <div id="fallback-2d-stage" class="fallback-2d-stage" hidden inert aria-hidden="true"></div>
         <div id="viewport-status-overlay" class="viewport-status-overlay" role="status" aria-live="polite">
             <div class="viewport-spinner" aria-hidden="true"></div>
-            <div id="viewport-status-message" class="viewport-status-text">Inicializando MOZOK v1.2.0...</div>
+            <div id="viewport-status-message" class="viewport-status-text" data-i18n="status_boot">Inicializando MOZOK v1.2.0...</div>
         </div>
     </main>
 
     <div id="mesh-progress-pill" class="mesh-progress-pill" role="status" aria-live="polite" hidden></div>
 
+    <div id="mozok-status-toast" class="status-toast" role="status" aria-live="polite" hidden>
+        <span id="mozok-status-toast-text"></span>
+        <button type="button" class="popup-close-btn" id="btn-close-status-toast" data-i18n-aria="btn_close" aria-label="Fechar aviso">✕</button>
+    </div>
+
     <div id="mozok-update-toast" class="update-toast" role="status" aria-live="polite" hidden>
-        <span>✨ Nova atualização do MOZOK disponível.</span>
-        <button type="button" class="hud-btn active" id="btn-reload-update">Atualizar</button>
+        <span data-i18n="toast_update">✨ Nova atualização do MOZOK disponível.</span>
+        <button type="button" class="hud-btn active" id="btn-reload-update" data-i18n="btn_update">Atualizar</button>
     </div>
 
     <!-- LINHA GUIA E POP-UP 3D/2D FLUTUANTE (INATIVO/OCULTO NA INICIALIZAÇÃO) -->
@@ -85,7 +90,7 @@
     <section class="popup-callout-3d hidden" id="anatomical-popup-3d" role="dialog" aria-labelledby="popup-title" tabindex="-1" hidden inert aria-hidden="true">
         <div class="popup-header">
             <span class="popup-badge" id="popup-badge">CÓRTEX TELENCEFÁLICO</span>
-            <button type="button" class="popup-close-btn" id="btn-close-popup" title="Fechar Pop-up" aria-label="Fechar ficha flutuante">✕</button>
+            <button type="button" class="popup-close-btn" id="btn-close-popup" data-i18n-title="aria_close_popup" data-i18n-aria="aria_close_popup" title="Fechar ficha flutuante" aria-label="Fechar ficha flutuante">✕</button>
         </div>
         <h3 class="popup-title" id="popup-title">Lobo Frontal</h3>
         <div class="popup-latin" id="popup-latin">Lobus Frontalis (Brodmann 4, 6, 8, 9–12, 44, 45)</div>
@@ -93,8 +98,8 @@
         <div class="popup-tags" id="popup-tags"></div>
         <div class="scientific-doi-box" id="popup-doi-box">
             <div class="scientific-doi-title">
-                <span data-i18n="lbl_sci_ref">📄 Referência Científica Indexada</span>
-                <a class="scientific-doi-link" id="popup-doi-link" href="https://doi.org/10.1146/annurev.neuro.24.1.167" target="_blank" rel="noopener noreferrer">DOI ↗</a>
+                <span data-i18n="lbl_sci_ref">📄 Referência da Estrutura (DOI)</span>
+                <a class="scientific-doi-link" id="popup-doi-link" href="https://doi.org/10.1146/annurev.neuro.24.1.167" target="_blank" rel="noopener noreferrer">DOI: 10.1146/annurev.neuro.24.1.167 ↗</a>
             </div>
             <div id="popup-doi-citation">Miller, E. K. &amp; Cohen, J. D. Annu. Rev. Neurosci. 24, 167–202 (2001).</div>
         </div>
@@ -106,7 +111,7 @@
     </section>
 
     <!-- OVERLAY DE APRESENTAÇÃO CIENTÍFICA (CARREGAMENTO SOB DEMANDA) -->
-    <div id="doom3-intro-overlay" class="hidden-intro" role="dialog" aria-modal="true" aria-label="Apresentação Científica MOZOK" hidden inert aria-hidden="true">
+    <div id="doom3-intro-overlay" class="hidden-intro" role="dialog" aria-modal="true" aria-label="Apresentação Científica MOZOK" data-i18n-aria="presentation_aria" hidden inert aria-hidden="true">
         <canvas id="cyber-hex-canvas"></canvas>
         <div class="cyber-scanline-overlay"></div>
         <div id="mozok-lightning-stage">
@@ -119,37 +124,37 @@
             <span id="doom3-typewriter-text"></span><span id="doom3-cursor-block">█</span>
         </div>
         <div id="doom3-minimal-controls">
-            <button type="button" id="btn-doom3-pause" class="doom3-icon-btn" title="Pausar / Continuar [Espaço]" aria-label="Pausar ou continuar apresentação">
+            <button type="button" id="btn-doom3-pause" class="doom3-icon-btn" data-i18n-title="presentation_pause" data-i18n-aria="presentation_pause" title="Pausar ou continuar apresentação" aria-label="Pausar ou continuar apresentação">
                 <svg id="icon-doom3-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
                 <svg id="icon-doom3-play" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
             </button>
-            <button type="button" id="btn-doom3-restart" class="doom3-icon-btn" title="Recomeçar Pausado" aria-label="Recomeçar apresentação pausada">
+            <button type="button" id="btn-doom3-restart" class="doom3-icon-btn" data-i18n-title="presentation_restart" data-i18n-aria="presentation_restart" title="Recomeçar apresentação pausada" aria-label="Recomeçar apresentação pausada">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
             </button>
-            <button type="button" id="btn-doom3-libras" class="doom3-icon-btn" title="Ativar/Ocultar Libras" aria-label="Alternar intérprete de Libras">
+            <button type="button" id="btn-doom3-libras" class="doom3-icon-btn" data-i18n-title="presentation_libras" data-i18n-aria="presentation_libras" title="Alternar intérprete de Libras" aria-label="Alternar intérprete de Libras">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="2.2"/><path d="M7 10.5c1.5-1 3.2-1.5 5-1.5s3.5.5 5 1.5M8 10.5l-2.5 4.5 2 1.5M16 10.5l2.5 4.5-2 1.5M10 14v6M14 14v6"/></svg>
             </button>
-            <button type="button" id="btn-doom3-skip" class="doom3-icon-btn danger" title="Sair da Apresentação [ESC]" aria-label="Fechar apresentação">
+            <button type="button" id="btn-doom3-skip" class="doom3-icon-btn danger" data-i18n-title="presentation_close" data-i18n-aria="presentation_close" title="Fechar apresentação" aria-label="Fechar apresentação">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
             </button>
         </div>
     </div>
 
     <!-- PONTE DE ACESSIBILIDADE VLIBRAS (CARREGAMENTO SOB DEMANDA) -->
-    <input id="vlibras-speech-bridge" class="sr-only" aria-live="assertive" tabindex="-1" readonly aria-label="Ponte de tradução VLibras" />
+    <input id="vlibras-speech-bridge" class="sr-only" aria-live="assertive" tabindex="-1" readonly aria-label="Ponte de tradução VLibras" data-i18n-aria="aria_vlibras_bridge" />
     <div vw class="enabled">
         <div vw-access-button class="active"></div>
         <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
     </div>
 
     <!-- BARRA DE PALCO CONCIC (SOB DEMANDA) -->
-    <div id="mozok-presenter-deck" role="region" aria-label="Controles da apresentação CONCIC" hidden inert>
-        <button type="button" class="hud-btn" id="btn-deck-prev" title="Slide Anterior">⏮ Anterior</button>
-        <button type="button" class="hud-btn active" id="btn-deck-play" title="Pausar / Retomar">⏸ Pausar</button>
+    <div id="mozok-presenter-deck" role="region" aria-label="Controles da apresentação CONCIC" data-i18n-aria="deck_aria" hidden inert>
+        <button type="button" class="hud-btn" id="btn-deck-prev" data-i18n="deck_prev" data-i18n-title="deck_prev" title="Anterior">⏮ Anterior</button>
+        <button type="button" class="hud-btn active" id="btn-deck-play" data-i18n="deck_pause" data-i18n-title="deck_pause" title="Pausar">⏸ Pausar</button>
         <span class="deck-station-badge" id="deck-station-label">Slide 1/9</span>
-        <button type="button" class="hud-btn" id="btn-deck-next" title="Próximo Slide">⏭ Próximo</button>
-        <button type="button" class="hud-btn active" id="btn-deck-en-sub" title="Legendas em Inglês">🇬🇧 EN Subtitles</button>
-        <button type="button" class="hud-btn danger" id="btn-deck-close" title="Encerrar Apresentação [ESC]">✕ Sair</button>
+        <button type="button" class="hud-btn" id="btn-deck-next" data-i18n="deck_next" data-i18n-title="deck_next" title="Próximo">⏭ Próximo</button>
+        <button type="button" class="hud-btn active" id="btn-deck-en-sub" title="EN Subtitles">🇬🇧 EN Subtitles</button>
+        <button type="button" class="hud-btn danger" id="btn-deck-close" data-i18n="deck_close" data-i18n-title="deck_close" title="Sair">✕ Sair</button>
     </div>
 
     <div id="mozok-concic-slide-card" role="region" aria-label="Slide I CONCIC" hidden inert>
@@ -183,56 +188,62 @@
             </div>
         </div>
 
-        <nav class="topbar-controls" aria-label="Modos de visualização e controles principais">
-            <button type="button" class="hud-btn active" id="btn-view-external" data-i18n="btn_cortex" aria-pressed="true">🧠 Córtex Real</button>
-            <button type="button" class="hud-btn" id="btn-view-xray" data-i18n="btn_xray" aria-pressed="false">🩻 Raio-X Subcortical</button>
-            <button type="button" class="hud-btn" id="btn-view-vascular" data-i18n="btn_vascular" aria-pressed="false">🩸 Vascular &amp; LCR</button>
-            <button type="button" class="hud-btn" id="btn-meninges" data-i18n="btn_meninges" aria-pressed="false" title="Exibir/Ocultar as 3 Meninges 3D">🛡️ Meninges</button>
-            <button type="button" class="hud-btn gold" id="btn-view-micro" data-i18n="btn_micro" aria-pressed="false">🔬 Microcosmos</button>
+        <nav class="topbar-controls" aria-label="Modos de visualização e controles principais" data-i18n-aria="aria_topbar_nav">
+            <div class="topbar-mode-group" role="group" aria-label="Modos de visualização exclusivos" data-i18n-aria="aria_view_modes">
+                <button type="button" class="hud-btn active" id="btn-view-external" data-i18n="btn_cortex" aria-pressed="true">🧠 Córtex Real</button>
+                <button type="button" class="hud-btn" id="btn-view-xray" data-i18n="btn_xray" aria-pressed="false">🩻 Raio-X</button>
+                <button type="button" class="hud-btn" id="btn-view-vascular" data-i18n="btn_vascular" aria-pressed="false">🩸 Vascular &amp; LCR</button>
+                <button type="button" class="hud-btn gold" id="btn-view-micro" data-i18n="btn_micro" aria-pressed="false">🔬 Microcosmos</button>
+            </div>
+
+            <div class="topbar-layer-group" role="group" aria-label="Camadas anatômicas alternáveis" data-i18n-aria="aria_anatomical_layers">
+                <button type="button" class="hud-btn layer-toggle" id="btn-meninges" data-i18n="btn_meninges" data-i18n-title="title_meninges" aria-pressed="false" title="Exibir ou ocultar as 3 meninges 3D">🛡️ Meninges</button>
+            </div>
+
             <button type="button" class="hud-btn" id="btn-home-view" data-i18n="btn_center">🎯 Centralizar</button>
 
-            <label for="lang-select" class="sr-only">Selecionar Idioma</label>
-            <select id="lang-select" class="lang-select-hud" title="Selecionar Idioma">
-                <option value="pt-BR">🇧🇷 PT-BR</option>
-                <option value="en-GB">🇬🇧 EN-GB</option>
-                <option value="es-ES">🇪🇸 ES-ES</option>
-                <option value="it-IT">🇮🇹 IT-IT</option>
-                <option value="uk-UA">🇺🇦 UK-UA</option>
+            <label for="lang-select" class="sr-only" data-i18n="aria_lang_select">Selecionar idioma da interface</label>
+            <select id="lang-select" class="lang-select-hud" data-i18n-title="title_lang_select" data-i18n-aria="aria_lang_select" title="Selecionar idioma" aria-label="Selecionar idioma da interface">
+                <option value="pt-BR">🇧🇷 pt-BR</option>
+                <option value="en-GB">🇬🇧 en-GB</option>
+                <option value="es-ES">🇪🇸 es-ES</option>
+                <option value="it-IT">🇮🇹 it-IT</option>
+                <option value="uk-UA">🇺🇦 uk-UA</option>
             </select>
 
-            <button type="button" class="hud-btn" id="btn-voice" data-i18n="btn_voice" aria-pressed="false" title="Narração em Voz">🔊 Voz</button>
+            <button type="button" class="hud-btn" id="btn-voice" data-i18n="btn_voice" data-i18n-title="title_voice" aria-pressed="false" title="Ativar ou desativar narração em voz">🔊 Voz</button>
 
             <div class="topbar-more-wrap">
-                <button type="button" class="hud-btn" id="btn-topbar-more" aria-expanded="false" aria-controls="topbar-more-menu" title="Mais ferramentas e informações">☰ Ferramentas</button>
+                <button type="button" class="hud-btn" id="btn-topbar-more" data-i18n="btn_tools" data-i18n-title="title_tools" aria-expanded="false" aria-controls="topbar-more-menu" title="Mais ferramentas e informações">☰ Ferramentas</button>
             </div>
         </nav>
     </header>
 
-    <div id="topbar-more-menu" class="topbar-more-menu" role="region" aria-label="Ferramentas adicionais" hidden inert>
-        <button type="button" class="hud-btn" id="btn-body-shell" data-i18n="btn_body_shell" title="Exibir/Ocultar Silhueta Corporal">🫧 Corpo Translúcido</button>
-        <button type="button" class="hud-btn gold" id="btn-tour" data-i18n="btn_tour" title="Apresentação Científica Cinemática">⚡ Apresentação</button>
-        <button type="button" class="hud-btn gold" id="btn-concic" title="Apresentação Oficial do I CONCIC">🎓 CONCIC</button>
-        <button type="button" class="hud-btn" id="btn-vlibras" data-i18n="btn_vlibras" aria-pressed="false" title="Intérprete Oficial VLibras">🤟 Libras (VLibras)</button>
-        <button type="button" class="hud-btn" id="btn-fullscreen" data-i18n="btn_fullscreen" title="Tela Cheia (F11)">⛶ Tela Cheia</button>
-        <button type="button" class="hud-btn" id="btn-research-eval" title="Módulo de Prova, Hake g, NASA-TLX, SUS e CSV">📊 Prova &amp; Pesquisa</button>
-        <button type="button" class="hud-btn gold" id="btn-about" data-i18n="btn_about" title="Sobre o MOZOK, Kant e Homenagem à Ucrânia">ℹ️ Sobre</button>
+    <div id="topbar-more-menu" class="topbar-more-menu" role="region" aria-label="Ferramentas adicionais" data-i18n-aria="aria_tools_menu" hidden inert>
+        <button type="button" class="hud-btn layer-toggle" id="btn-body-shell" data-i18n="btn_body_shell" data-i18n-title="title_body_shell" aria-pressed="false" title="Exibir ou ocultar silhueta corporal">🫧 Corpo Translúcido</button>
+        <button type="button" class="hud-btn gold" id="btn-tour" data-i18n="btn_tour" data-i18n-title="title_tour" title="Apresentação científica cinemática">⚡ Apresentação</button>
+        <button type="button" class="hud-btn gold" id="btn-concic" data-i18n="btn_concic" data-i18n-title="title_concic" title="Apresentação oficial do I CONCIC">🎓 CONCIC</button>
+        <button type="button" class="hud-btn" id="btn-vlibras" data-i18n="btn_vlibras" data-i18n-title="title_vlibras" aria-pressed="false" title="Ativar ou ocultar intérprete VLibras">🤟 Libras (VLibras)</button>
+        <button type="button" class="hud-btn" id="btn-fullscreen" data-i18n="btn_fullscreen" data-i18n-title="title_fullscreen" aria-pressed="false" title="Alternar tela cheia (F11)">⛶ Tela Cheia</button>
+        <button type="button" class="hud-btn" id="btn-research-eval" data-i18n="btn_research_eval" data-i18n-title="title_research_eval" title="Módulo de Prova, Hake g, NASA-TLX, SUS e CSV">📊 Prova &amp; Pesquisa</button>
+        <button type="button" class="hud-btn gold" id="btn-about" data-i18n="btn_about" data-i18n-title="title_about" title="Sobre o MOZOK, ética de Kant e homenagem à Ucrânia">ℹ️ Sobre</button>
     </div>
 
     <!-- RÉGUA DE ESCALA MULTIESCALA -->
-    <div id="mozok-scale-hud" title="Role o mouse ou arraste para ajustar a profundidade">
-        <label for="mozok-scale-slider" class="scale-label-text">🔭 Escala:</label>
-        <span class="scale-tier-badge" id="scale-tier-label">15 cm • Macro SNC</span>
+    <div id="mozok-scale-hud" data-i18n-title="scale_title" title="Role o mouse ou arraste para ajustar a profundidade">
+        <label for="mozok-scale-slider" class="scale-label-text" data-i18n="scale_label">🔭 Escala:</label>
+        <span class="scale-tier-badge" id="scale-tier-label" data-i18n="scale_tier_macro">15 cm • Macro SNC</span>
         <input type="range" id="mozok-scale-slider" min="0" max="100" step="1" value="18" aria-valuetext="18%" />
     </div>
 
     <!-- HUD DE NAVEGAÇÃO LATERAL / VERTICAL (PAN X/Y CENTRADO EM 0) -->
-    <div id="nav-pan-hud" role="region" aria-label="Controles de movimento da câmera">
+    <div id="nav-pan-hud" role="region" aria-label="Controles de movimento da câmera" data-i18n-aria="aria_pan_region">
         <div class="nav-dpad-group">
-            <button type="button" class="nav-dpad-btn" id="btn-pan-left" title="Mover Câmera para a Esquerda [A / ←]" aria-label="Mover câmera para a esquerda">◀</button>
-            <button type="button" class="nav-dpad-btn" id="btn-pan-up" title="Mover Câmera para o Crânio [W / ↑]" aria-label="Mover câmera para o crânio">▲</button>
-            <button type="button" class="nav-dpad-btn" id="btn-pan-down" title="Mover Câmera para os Pés [S / ↓]" aria-label="Mover câmera para os pés">▼</button>
-            <button type="button" class="nav-dpad-btn" id="btn-pan-right" title="Mover Câmera para a Direita [D / →]" aria-label="Mover câmera para a direita">▶</button>
-            <button type="button" class="nav-dpad-btn" id="btn-pan-reset" title="Centralizar Câmera [R]" aria-label="Centralizar câmera">🎯</button>
+            <button type="button" class="nav-dpad-btn" id="btn-pan-left" data-i18n-title="title_pan_left" data-i18n-aria="aria_pan_left" title="Mover câmera para a esquerda [A / ←]" aria-label="Mover câmera para a esquerda">◀</button>
+            <button type="button" class="nav-dpad-btn" id="btn-pan-up" data-i18n-title="title_pan_up" data-i18n-aria="aria_pan_up" title="Mover câmera para o crânio [W / ↑]" aria-label="Mover câmera para o crânio">▲</button>
+            <button type="button" class="nav-dpad-btn" id="btn-pan-down" data-i18n-title="title_pan_down" data-i18n-aria="aria_pan_down" title="Mover câmera para os pés [S / ↓]" aria-label="Mover câmera para os pés">▼</button>
+            <button type="button" class="nav-dpad-btn" id="btn-pan-right" data-i18n-title="title_pan_right" data-i18n-aria="aria_pan_right" title="Mover câmera para a direita [D / →]" aria-label="Mover câmera para a direita">▶</button>
+            <button type="button" class="nav-dpad-btn" id="btn-pan-reset" data-i18n-title="title_pan_reset" data-i18n-aria="aria_pan_reset" title="Centralizar câmera [R]" aria-label="Centralizar câmera">🎯</button>
         </div>
         <div class="nav-slider-wrap">
             <label for="slider-pan-x" data-i18n="nav_pan_x">↔ Esq–Dir</label>
@@ -241,29 +252,29 @@
         <div class="nav-slider-wrap">
             <label for="slider-pan-y" data-i18n="nav_pan_y">↕ Crânio–Pés</label>
             <input type="range" id="slider-pan-y" min="-100" max="100" step="1" value="0" aria-valuetext="Encéfalo (centro)" />
-            <span id="pan-y-readout" class="pan-readout-pill">Centro</span>
+            <span id="pan-y-readout" class="pan-readout-pill" data-i18n="pan_center">Centro</span>
         </div>
         <span class="nav-hint-badge" data-i18n="nav_hint">⌨️ WASD / Setas ou R</span>
     </div>
 
     <!-- SIDEBAR ESQUERDA: ATLAS ONTOLÓGICO DE 45 ESTRUTURAS + MICROCOSMOS -->
-    <aside class="left-sidebar" id="left-sidebar-drawer" aria-label="Atlas Anatômico SNC e SNP">
+    <aside class="left-sidebar" id="left-sidebar-drawer" aria-label="Atlas Anatômico SNC e SNP" data-i18n-aria="aria_left_sidebar">
         <div class="mobile-drawer-close-bar">
-            <span data-i18n="atlas_title">📚 ATLAS ANATÔMICO SNC &amp; SNP</span>
-            <button type="button" class="mobile-drawer-close-btn" id="btn-close-left-drawer">✕ Fechar</button>
+            <span data-i18n="atlas_title">ATLAS ANATÔMICO SNC &amp; SNP</span>
+            <button type="button" class="mobile-drawer-close-btn" id="btn-close-left-drawer" data-i18n="btn_close">✕ Fechar</button>
         </div>
         <div class="sidebar-header">
             <div class="sidebar-title-row">
-                <h2 class="sidebar-title" data-i18n="atlas_title">Atlas Anatômico SNC &amp; SNP</h2>
+                <h2 class="sidebar-title" data-i18n="atlas_title">ATLAS ANATÔMICO SNC &amp; SNP</h2>
                 <span class="count-pill" id="structure-count-pill" aria-live="polite">45 / 45</span>
             </div>
-            <label for="search-input" class="sr-only">Buscar estrutura neuroanatômica</label>
-            <input type="search" id="search-input" class="search-box" data-i18n="search_placeholder" placeholder="Buscar lobo, Broca, Wernicke, núcleo, nervo, plexo..." />
-            <div class="category-filter-bar" id="category-filter-bar" role="group" aria-label="Filtros por categoria anatômica">
-                <button type="button" class="cat-chip active" data-cat="ALL" id="cat-chip-all" data-i18n="cat_all" aria-pressed="true">Todos (45)</button>
+            <label for="search-input" class="sr-only" data-i18n="aria_search_label">Buscar estrutura neuroanatômica</label>
+            <input type="search" id="search-input" class="search-box" data-i18n="search_placeholder" data-i18n-aria="aria_search_label" aria-label="Buscar estrutura neuroanatômica" placeholder="Buscar estrutura, área ou nervo..." />
+            <div class="category-filter-bar" id="category-filter-bar" role="group" aria-label="Filtros por categoria anatômica" data-i18n-aria="aria_cat_filters">
+                <button type="button" class="cat-chip active" data-cat="ALL" id="cat-chip-all" data-i18n="cat_all" aria-pressed="true">🌐 Todos (45)</button>
                 <button type="button" class="cat-chip" data-cat="BRODMANN_LANGUAGE" data-i18n="cat_brodmann" aria-pressed="false">🗣️ Brodmann</button>
                 <button type="button" class="cat-chip" data-cat="CORTEX_CEREBELLUM" data-i18n="cat_cortex" aria-pressed="false">🧠 Córtex &amp; Cerebelo</button>
-                <button type="button" class="cat-chip" data-cat="LIMBIC_DIENCEPHALON" data-i18n="cat_limbic" aria-pressed="false">🧬 Límbico &amp; Núcleos</button>
+                <button type="button" class="cat-chip" data-cat="LIMBIC_DIENCEPHALON" data-i18n="cat_limbic" aria-pressed="false">🧬 Límbico</button>
                 <button type="button" class="cat-chip" data-cat="BRAINSTEM_SPINAL" data-i18n="cat_brainstem" aria-pressed="false">⚡ Tronco &amp; Medula</button>
                 <button type="button" class="cat-chip" data-cat="CRANIAL_NERVES" data-i18n="cat_cranial" aria-pressed="false">👁️ Pares Cranianos</button>
                 <button type="button" class="cat-chip" data-cat="PERIPHERAL_PLEXUSES" data-i18n="cat_peripheral" aria-pressed="false">🦾 Plexos &amp; SNP</button>
@@ -273,10 +284,10 @@
 
         <div class="neuron-parts-bar" id="neuron-parts-bar">
             <div style="display:flex; align-items:center; justify-content:space-between;">
-                <span style="font-size: 10.5px; font-weight: 800; color: #f0abfc; text-transform: uppercase;">
-                    <span data-i18n="neuron_net_label">🔬 Rede Conectada</span> (<span id="neuron-count-label">240</span> Neurônios):
+                <span style="font-size: 11px; font-weight: 800; color: #f0abfc; text-transform: uppercase;">
+                    <span data-i18n="neuron_net_label">🔬 Rede Conectada</span> (<span id="neuron-count-label">240</span> <span data-i18n="neuron_unit">Neurônios</span>):
                 </span>
-                <span id="gpu-tier-pill" style="font-size:10px; color:#cbd5e1;"></span>
+                <span id="gpu-tier-pill" style="font-size:11px; color:#cbd5e1;"></span>
             </div>
             <div class="neuron-density-row" id="neuron-density-row">
                 <button type="button" class="neuron-density-btn" data-count="60">60</button>
@@ -294,55 +305,55 @@
                 <button type="button" class="neuron-part-btn" data-part="NEURON_SCHWANN" data-i18n="part_schwann">🟢 Schwann / Oligo</button>
                 <button type="button" class="neuron-part-btn" data-part="NEURON_RANVIER" data-i18n="part_ranvier">💠 Nódulo Ranvier</button>
                 <button type="button" class="neuron-part-btn" data-part="NEURON_TERMINAL" data-i18n="part_terminal">🌸 Terminal</button>
-                <button type="button" class="neuron-part-btn" data-part="NEURON_SYNAPSE" data-i18n="part_synapse" style="grid-column: span 2;">🔗 24 Sinapses Bidirecionais</button>
+                <button type="button" class="neuron-part-btn" data-part="NEURON_SYNAPSE" data-i18n="part_synapse" style="grid-column: span 2;">🔗 Sinapse Bidirecional</button>
             </div>
         </div>
 
-        <div class="structure-list" id="structure-list" role="region" aria-label="Lista de estruturas anatômicas"></div>
+        <div class="structure-list" id="structure-list" role="region" aria-label="Lista de estruturas anatômicas" data-i18n-aria="aria_structure_list"></div>
     </aside>
 
-    <!-- SIDEBAR DIREITA: FICHA CLÍNICA, SIMULADOR DE 7 PATOLOGIAS & ELETROFISIOLOGIA -->
-    <aside class="right-sidebar" id="right-sidebar-drawer" aria-label="Ficha clínica e eletrofisiologia">
+    <!-- SIDEBAR DIREITA: FICHA CLÍNICA UNIFICADA, SIMULADOR DE 7 PATOLOGIAS & ELETROFISIOLOGIA -->
+    <aside class="right-sidebar" id="right-sidebar-drawer" aria-label="Ficha clínica e eletrofisiologia" data-i18n-aria="aria_right_sidebar">
         <div class="mobile-drawer-close-bar">
-            <span data-i18n="mob_clinical">🧬 FICHA CLÍNICA &amp; SIMULADOR</span>
-            <button type="button" class="mobile-drawer-close-btn" id="btn-close-right-drawer">✕ Fechar</button>
+            <span data-i18n="mob_clinical">🧬 Clínica &amp; EEG</span>
+            <button type="button" class="mobile-drawer-close-btn" id="btn-close-right-drawer" data-i18n="btn_close">✕ Fechar</button>
         </div>
-        <div>
-            <span class="clinical-header-badge" id="card-category-badge">TELENCÉFALO • CÓRTEX CEREBRAL</span>
+        <div class="clinical-header-block">
+            <span class="clinical-header-badge" id="card-category-badge">CÓRTEX TELENCEFÁLICO</span>
             <h2 class="clinical-title" id="card-title">Lobo Frontal</h2>
-            <div class="clinical-latin" id="card-latin">Lobus Frontalis (Áreas de Brodmann 4, 6, 8, 9–12, 44, 45)</div>
+            <div class="clinical-latin" id="card-latin">Lobus Frontalis (Brodmann 4, 6, 8, 9–12, 44, 45)</div>
         </div>
 
         <div class="action-grid-2x2">
-            <button type="button" class="hud-btn" id="btn-isolate-piece" data-i18n="btn_isolate_piece">🧩 Isolar Peça 3D</button>
+            <button type="button" class="hud-btn" id="btn-isolate-piece" data-i18n="btn_isolate_piece" aria-pressed="false">🧩 Isolar Peça 3D</button>
             <button type="button" class="hud-btn gold" id="btn-card-dive" data-i18n="btn_card_dive">🔬 Ver Neurônios</button>
-            <button type="button" class="hud-btn" id="btn-narrate-card" data-i18n="btn_narrate_card">🔊 Narrar Peça</button>
+            <button type="button" class="hud-btn" id="btn-narrate-card" data-i18n="btn_narrate_card">🔊 Narrar Ficha</button>
             <button type="button" class="hud-btn" id="btn-stimulate-neuron" data-i18n="btn_stimulate">⚡ Disparar Sinapse</button>
             <button type="button" class="hud-btn danger" id="btn-trigger-stroke-card" data-i18n="btn_stroke" aria-pressed="false">🩸 Simular AVC (ACM)</button>
-            <button type="button" class="hud-btn" id="btn-restore-tissue-card" data-i18n="btn_restore" disabled aria-disabled="true">💚 Restaurar Perfusão</button>
+            <button type="button" class="hud-btn" id="btn-restore-tissue-card" data-i18n="btn_restore" disabled aria-disabled="true">💚 Restaurar Tecido</button>
         </div>
 
         <section class="pathology-sim-card" data-severity-tier="healthy" aria-labelledby="sim-card-heading">
             <div class="section-card-title" style="margin-bottom: 4px;">
-                <h3 id="sim-card-heading" data-i18n="sim_title" style="font-size:inherit; margin:0;">🧬 Simulador Clínico de 7 Patologias</h3>
-                <span id="pathology-stage-badge" data-severity-tier="healthy" style="color: #34d399; font-size: 10.5px;">FISIOLÓGICO</span>
+                <h3 id="sim-card-heading" data-i18n="sim_title" style="font-size:inherit; margin:0;">🧬 Simulador de 7 Patologias</h3>
+                <span id="pathology-stage-badge" data-severity-tier="healthy" style="color: #34d399; font-size: 11px;">FISIOLÓGICO</span>
             </div>
-            <label for="pathology-select" class="sr-only">Selecionar condição fisiológica ou patologia neurológica</label>
-            <select id="pathology-select" class="pathology-select">
-                <option value="HEALTHY" data-i18n="opt_healthy">🟢 Estado Fisiológico Saudável (Sem Patologia)</option>
-                <option value="ISCHEMIC_STROKE" data-i18n="opt_stroke">🩸 AVC Isquêmico Agudo (Oclusão da ACM Esquerda)</option>
-                <option value="ALZHEIMER" data-i18n="opt_alzheimer">🟣 Doença de Alzheimer (Placas Aβ42 &amp; Tau + Atrofia)</option>
-                <option value="PARKINSON" data-i18n="opt_parkinson">🟠 Doença de Parkinson (Depleção SNpc &amp; Corpos de Lewy)</option>
-                <option value="MULTIPLE_SCLEROSIS" data-i18n="opt_ms">🔵 Esclerose Múltipla (Desmielinização Autoimune)</option>
-                <option value="PRION_DCJ" data-i18n="opt_prion">☣️ Doença Priônica de Creutzfeldt-Jakob (PrPSc Espongiforme)</option>
-                <option value="ALS_ELA" data-i18n="opt_als">⚡ Esclerose Lateral Amiotrófica — ELA (Motoneurônios M1)</option>
-                <option value="EPILEPSY" data-i18n="opt_epilepsy">🌩️ Epilepsia Focal Mesial Temporal (Hipersincronia Ictal)</option>
+            <label for="pathology-select" class="sr-only" data-i18n="aria_pathology_select">Selecionar condição fisiológica ou patologia neurológica</label>
+            <select id="pathology-select" class="pathology-select" data-i18n-aria="aria_pathology_select" aria-label="Selecionar condição fisiológica ou patologia neurológica">
+                <option value="HEALTHY" data-i18n="opt_healthy">🟢 Saudável (Controle Fisiológico)</option>
+                <option value="ISCHEMIC_STROKE" data-i18n="opt_stroke">🩸 AVC Isquêmico Agudo (ACM)</option>
+                <option value="ALZHEIMER" data-i18n="opt_alzheimer">🟣 Doença de Alzheimer (Aβ42 / Tau)</option>
+                <option value="PARKINSON" data-i18n="opt_parkinson">🟠 Doença de Parkinson (SNpc)</option>
+                <option value="MULTIPLE_SCLEROSIS" data-i18n="opt_ms">🔵 Esclerose Múltipla (Desmielinização)</option>
+                <option value="PRION_DCJ" data-i18n="opt_prion">☣️ Doença Priônica (DCJ / PrPSc)</option>
+                <option value="ALS_ELA" data-i18n="opt_als">⚡ Esclerose Lateral Amiotrófica (ELA)</option>
+                <option value="EPILEPSY" data-i18n="opt_epilepsy">🌩️ Epilepsia Focal Temporal</option>
             </select>
             <div class="severity-row">
-                <label for="pathology-severity-slider" data-i18n="sim_severity">Severidade / Estágio Clínico:</label>
+                <label for="pathology-severity-slider" data-i18n="sim_severity">Severidade Clínica:</label>
                 <strong id="pathology-sev-label" style="color: #34d399;">0% (Basal)</strong>
             </div>
-            <input type="range" id="pathology-severity-slider" class="pathology-slider" min="0" max="100" step="5" value="0" disabled aria-disabled="true" aria-valuetext="0% (Basal)" />
+            <input type="range" id="pathology-severity-slider" class="pathology-slider" data-severity-tier="healthy" min="0" max="100" step="5" value="0" disabled aria-disabled="true" aria-valuetext="0% (Basal)" />
             <div id="pathology-clinical-note" class="pathology-clinical-note">
                 Perfusão cerebral normóxica (54 mL/100g/min), condução saltatória íntegra e equilíbrio excitatório/inibitório preservado.
             </div>
@@ -351,22 +362,22 @@
                 <div class="disclosure-body">
                     <div class="scientific-doi-box" id="pathology-doi-box">
                         <div class="scientific-doi-title">
-                            <span data-i18n="lbl_sci_ref">📄 Evidência Científica &amp; DOI</span>
+                            <span data-i18n="lbl_pathology_doi">📄 Evidência da Patologia (DOI)</span>
                             <a class="scientific-doi-link" id="pathology-doi-link" href="https://doi.org/10.1016/j.neuroimage.2009.04.041" target="_blank" rel="noopener noreferrer">DOI: 10.1016/j.neuroimage.2009.04.041 ↗</a>
                         </div>
                         <div id="pathology-doi-citation">Fonov, V. et al. Unbiased average, symmetric atlas for multi-spectral human brain MRI in MNI152-space. NeuroImage 54, 313–327 (2011).</div>
                     </div>
                     <div class="biomarker-mini-grid">
                         <div class="biomarker-pill">
-                            <span class="bm-label">LCR Aβ42 / Tau</span>
+                            <span class="bm-label" data-i18n="bm_lbl_abeta_tau">LCR Aβ42 / Tau</span>
                             <span class="bm-val" id="bm-abeta-tau">Normal</span>
                         </div>
                         <div class="biomarker-pill">
-                            <span class="bm-label">NfL / 14-3-3</span>
+                            <span class="bm-label" data-i18n="bm_lbl_nfl_prion">NfL / 14-3-3</span>
                             <span class="bm-val" id="bm-nfl-prion">Basal</span>
                         </div>
                         <div class="biomarker-pill">
-                            <span class="bm-label">Bandas BOC</span>
+                            <span class="bm-label" data-i18n="bm_lbl_ocb">Bandas BOC</span>
                             <span class="bm-val" id="bm-ocb">Ausentes</span>
                         </div>
                     </div>
@@ -379,7 +390,7 @@
                 <h3 id="sec-ephys-title" data-i18n="sec_electrophysiology" style="font-size:inherit; margin:0;">⚡ Eletrofisiologia &amp; Potencial de Ação</h3>
                 <span id="spike-mv-readout">-70.0 mV</span>
             </div>
-            <canvas id="oscilloscope-canvas" width="330" height="86" role="img" aria-label="Osciloscópio eletrofisiológico em tempo real"></canvas>
+            <canvas id="oscilloscope-canvas" width="330" height="86" role="img" aria-label="Osciloscópio eletrofisiológico em tempo real" data-i18n-aria="aria_oscilloscope"></canvas>
             <div class="telemetry-row">
                 <div class="telemetry-box">
                     <div class="telemetry-label" data-i18n="tel_frequency">Frequência</div>
@@ -404,7 +415,7 @@
         </details>
 
         <details class="section-card disclosure-card" id="sec-functions-details">
-            <summary class="section-card-title disclosure-summary" data-i18n="sec_functions">⚙️ Funções Neurofisiológicas Principais</summary>
+            <summary class="section-card-title disclosure-summary" data-i18n="sec_functions">⚙️ Funções Neurofisiológicas</summary>
             <div class="disclosure-body">
                 <ul class="bullet-list" id="card-functions"></ul>
             </div>
@@ -418,13 +429,13 @@
         </details>
 
         <details class="section-card disclosure-card" id="sec-clinical-details">
-            <summary class="section-card-title disclosure-summary" data-i18n="sec_clinical">🏥 Correlação Anatomoclínica &amp; Semiologia</summary>
+            <summary class="section-card-title disclosure-summary" data-i18n="sec_clinical">🏥 Correlação Anatomoclínica &amp; DOI</summary>
             <div class="disclosure-body">
                 <div class="section-card-body" id="card-clinical"></div>
                 <div class="scientific-doi-box" id="card-doi-box">
                     <div class="scientific-doi-title">
-                        <span data-i18n="lbl_sci_ref">📄 Artigo Científico Revisado por Pares (DOI)</span>
-                        <a class="scientific-doi-link" id="card-doi-link" href="https://doi.org/10.1146/annurev.neuro.24.1.167" target="_blank" rel="noopener noreferrer">DOI ↗</a>
+                        <span data-i18n="lbl_sci_ref">📄 Referência da Estrutura (DOI)</span>
+                        <a class="scientific-doi-link" id="card-doi-link" href="https://doi.org/10.1146/annurev.neuro.24.1.167" target="_blank" rel="noopener noreferrer">DOI: 10.1146/annurev.neuro.24.1.167 ↗</a>
                     </div>
                     <div id="card-doi-citation">Miller, E. K. &amp; Cohen, J. D. An integrative theory of prefrontal cortex function. Annu. Rev. Neurosci. 24, 167–202 (2001).</div>
                 </div>
@@ -433,56 +444,82 @@
     </aside>
 
     <!-- BARRA INFERIOR RESPONSIVA PARA CELULARES E TABLETS -->
-    <nav id="mobile-bottom-nav" aria-label="Navegação Mobile">
+    <nav id="mobile-bottom-nav" aria-label="Navegação mobile" data-i18n-aria="aria_mobile_nav">
         <button type="button" class="mobile-nav-btn" id="mob-btn-atlas" data-i18n="mob_atlas" aria-expanded="false" aria-controls="left-sidebar-drawer">📚 Atlas (45)</button>
-        <button type="button" class="mobile-nav-btn" id="mob-btn-clinical" data-i18n="mob_clinical" aria-expanded="false" aria-controls="right-sidebar-drawer">🧬 Doenças &amp; EEG</button>
-        <button type="button" class="mobile-nav-btn" id="mob-btn-neurons" data-i18n="mob_neurons">🔬 Neurônios</button>
+        <button type="button" class="mobile-nav-btn" id="mob-btn-clinical" data-i18n="mob_clinical" aria-expanded="false" aria-controls="right-sidebar-drawer">🧬 Clínica &amp; EEG</button>
+        <button type="button" class="mobile-nav-btn" id="mob-btn-neurons" data-i18n="mob_neurons" aria-pressed="false">🔬 Neurônios</button>
         <button type="button" class="mobile-nav-btn" id="mob-btn-pan" data-i18n="mob_pan" aria-expanded="false" aria-controls="nav-pan-hud">🧭 Mover 3D</button>
     </nav>
 
-    <div id="mozok-subtitle-bar" role="status" aria-live="polite" hidden>
-        <button type="button" id="mozok-subtitle-close" title="Fechar legenda" aria-label="Fechar legenda" onclick="const b=document.getElementById('mozok-subtitle-bar'); b.classList.remove('visible'); b.hidden=true;">✕</button>
-        <strong style="color:#00f2fe; margin-right:6px;">🎙️ Gemini IA:</strong>
-        <span id="mozok-subtitle-text"></span>
-    </div>
+    <section id="mozok-subtitle-bar" role="region" aria-live="polite" aria-label="Legendas e controles de narração" data-i18n-aria="narration_region_aria" hidden>
+        <div class="narration-bar-header">
+            <div class="narration-bar-meta">
+                <strong class="narration-bar-title" data-i18n="narration_label">🎙️ Narração:</strong>
+                <span id="narration-status-badge" class="narration-status-badge"></span>
+                <span id="narration-time-readout" class="narration-time-readout"></span>
+            </div>
+            <button type="button" id="mozok-subtitle-close" data-i18n-title="narration_close" data-i18n-aria="narration_close" title="Fechar legendas e interromper narração" aria-label="Fechar legendas e interromper narração">✕</button>
+        </div>
+        <div id="mozok-subtitle-text" class="narration-caption-text"></div>
+        <div class="narration-controls-row">
+            <progress id="narration-progress-bar" class="narration-progress" value="0" max="100" data-i18n-aria="narration_progress" aria-label="Progresso da narração"></progress>
+            <div class="narration-control-actions">
+                <button type="button" class="narration-ctrl-btn" id="btn-narration-repeat" data-i18n="narration_repeat">🔁 Repetir</button>
+                <button type="button" class="narration-ctrl-btn" id="btn-narration-stop" data-i18n="narration_stop">⏹ Parar</button>
+                <label class="narration-inline-ctrl" for="narration-rate-select">
+                    <span data-i18n="narration_rate">Velocidade</span>
+                    <select id="narration-rate-select" class="narration-select" data-i18n-aria="narration_rate" aria-label="Velocidade">
+                        <option value="0.75">0.75×</option>
+                        <option value="1" selected>1.0×</option>
+                        <option value="1.25">1.25×</option>
+                        <option value="1.5">1.5×</option>
+                    </select>
+                </label>
+                <label class="narration-inline-ctrl" for="narration-volume-slider">
+                    <span data-i18n="narration_volume">Volume</span>
+                    <input type="range" id="narration-volume-slider" min="0" max="1" step="0.05" value="1" data-i18n-aria="narration_volume" aria-label="Volume" />
+                </label>
+            </div>
+        </div>
+    </section>
 
     <!-- MODAL DE PROVA E VALIDAÇÃO CIENTÍFICA -->
     <div id="mozok-research-modal" class="mozok-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="mozok-research-title" hidden inert>
         <div class="mozok-about-card">
-            <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(148,163,184,0.2); padding-bottom:10px; margin-bottom:12px;">
+            <div class="modal-header-row">
                 <div style="display:flex; align-items:center; gap:10px;">
                     <div class="brand-logo" aria-hidden="true">📊</div>
                     <div>
-                        <h2 id="mozok-research-title" style="font-size:16px; font-weight:800; color:#f8fafc; margin:0;">Módulo de Prova &amp; Validação Científica Internacional (MOZOK v1.2.0)</h2>
-                        <div style="font-size:11px; color:#22d3ee; font-weight:600;">Protocolo Quase-Experimental • Ganho Normalizado de Hake (g) • NASA-TLX • Escala SUS (0–100)</div>
+                        <h2 id="mozok-research-title" data-i18n="res_title" style="font-size:16px; font-weight:800; color:#f8fafc; margin:0;">Módulo de Prova &amp; Validação Científica Internacional (MOZOK v1.2.0)</h2>
+                        <div data-i18n="res_subtitle" style="font-size:11.5px; color:#38bdf8; font-weight:600;">Protocolo Quase-Experimental • Ganho Normalizado de Hake (g) • NASA-TLX • Escala SUS (0–100)</div>
                     </div>
                 </div>
-                <button type="button" class="popup-close-btn" id="btn-close-research-modal" title="Fechar" aria-label="Fechar módulo de prova">✕</button>
+                <button type="button" class="popup-close-btn" id="btn-close-research-modal" data-i18n-title="aria_close_research" data-i18n-aria="aria_close_research" title="Fechar módulo de prova e pesquisa" aria-label="Fechar módulo de prova e pesquisa">✕</button>
             </div>
             <div class="res-tabs-bar">
-                <button type="button" class="res-tab-btn active" data-rtab="tab-tcle">1. Identificação &amp; TCLE</button>
-                <button type="button" class="res-tab-btn" data-rtab="tab-quiz">2. Prova Neuroanatômica (Pré / Pós)</button>
-                <button type="button" class="res-tab-btn" data-rtab="tab-psych">3. Psicometria (NASA-TLX &amp; SUS)</button>
-                <button type="button" class="res-tab-btn" data-rtab="tab-export">4. Resultados &amp; Exportação (.CSV / .JSON)</button>
+                <button type="button" class="res-tab-btn active" data-rtab="tab-tcle" data-i18n="res_tab_tcle">1. Identificação &amp; TCLE</button>
+                <button type="button" class="res-tab-btn" data-rtab="tab-quiz" data-i18n="res_tab_quiz">2. Prova Neuroanatômica (Pré / Pós)</button>
+                <button type="button" class="res-tab-btn" data-rtab="tab-psych" data-i18n="res_tab_psych">3. Psicometria (NASA-TLX &amp; SUS)</button>
+                <button type="button" class="res-tab-btn" data-rtab="tab-export" data-i18n="res_tab_export">4. Resultados &amp; Exportação (.CSV / .JSON)</button>
             </div>
             <div class="res-tab-pane active" id="tab-tcle">
-                <div style="padding:12px; border-radius:10px; background:rgba(16,185,129,0.12); border:1px solid rgba(52,211,153,0.4); font-size:12px; color:#ecfdf5; line-height:1.55;">
+                <div class="about-kant-box">
                     <strong>Termo de Consentimento e Protocolo Empírico Anônimo:</strong> Este módulo coleta métricas quantitativas de retenção neuroanatômica, carga cognitiva (NASA-TLX) e usabilidade sistêmica (SUS) para publicação científica revisada por pares.
                 </div>
                 <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:10px; font-size:12px;">
                     <div>
-                        <label for="res-participant-id" style="color:#cbd5e1; display:block; margin-bottom:4px;">ID Anônimo do Participante:</label>
+                        <label for="res-participant-id" style="color:#e2e8f0; display:block; margin-bottom:4px;">ID Anônimo do Participante:</label>
                         <input type="text" id="res-participant-id" class="search-box" value="" placeholder="ANON-001" autocomplete="off" />
                     </div>
                     <div>
-                        <label for="res-cohort-group" style="color:#cbd5e1; display:block; margin-bottom:4px;">Grupo Experimental:</label>
+                        <label for="res-cohort-group" style="color:#e2e8f0; display:block; margin-bottom:4px;">Grupo Experimental:</label>
                         <select id="res-cohort-group" class="pathology-select" style="margin:0;">
                             <option value="EXPERIMENTAL_MOZOK_3D">Grupo Experimental (MOZOK 3D Multiescala)</option>
                             <option value="CONTROL_2D_ATLAS">Grupo Controle (Atlas 2D Tradicional)</option>
                         </select>
                     </div>
                     <div>
-                        <label for="res-test-phase" style="color:#cbd5e1; display:block; margin-bottom:4px;">Etapa da Avaliação:</label>
+                        <label for="res-test-phase" style="color:#e2e8f0; display:block; margin-bottom:4px;">Etapa da Avaliação:</label>
                         <select id="res-test-phase" class="pathology-select" style="margin:0;">
                             <option value="PRE_TEST">Pré-Teste (Linha de Base Prévia)</option>
                             <option value="POST_TEST">Pós-Teste (Após Intervenção no MOZOK)</option>
@@ -491,22 +528,22 @@
                 </div>
                 <label style="display:flex; align-items:center; gap:8px; font-size:12px; color:#f8fafc; cursor:pointer; margin-top:4px;">
                     <input type="checkbox" id="res-tcle-consent" style="accent-color:#10b981; width:16px; height:16px;" />
-                    Declaro consentimento voluntário para uso anônimo dos escores psicométricos e telemetria de navegação em pesquisa acadêmica.
+                    <span data-i18n="res_consent_label">Declaro consentimento voluntário para uso anônimo dos escores psicométricos e telemetria de navegação em pesquisa acadêmica.</span>
                 </label>
             </div>
             <div class="res-tab-pane" id="tab-quiz">
-                <div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; color:#cbd5e1; flex-wrap:wrap; gap:8px;">
+                <div style="display:flex; align-items:center; justify-content:space-between; font-size:12px; color:#e2e8f0; flex-wrap:wrap; gap:8px;">
                     <span>Responda às 10 questões objetivas e registre como <strong>Pré-Teste</strong> ou <strong>Pós-Teste</strong>:</span>
                     <div style="display:flex; gap:8px;">
-                        <button type="button" class="hud-btn" id="btn-save-pretest">📌 Gravar Pré-Teste</button>
-                        <button type="button" class="hud-btn active" id="btn-save-posttest">✅ Gravar Pós-Teste</button>
+                        <button type="button" class="hud-btn" id="btn-save-pretest" data-i18n="res_btn_pre">📌 Gravar Pré-Teste</button>
+                        <button type="button" class="hud-btn active" id="btn-save-posttest" data-i18n="res_btn_post">✅ Gravar Pós-Teste</button>
                     </div>
                 </div>
                 <div id="res-quiz-container" style="display:flex; flex-direction:column; gap:8px; max-height:46vh; overflow-y:auto; padding-right:4px;"></div>
             </div>
             <div class="res-tab-pane" id="tab-psych">
                 <div style="font-size:12.5px; font-weight:800; color:#fde047;">A. Índice de Carga de Trabalho Cognitiva (NASA-TLX — 0 a 100)</div>
-                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:10px; font-size:12px; color:#cbd5e1;">
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:10px; font-size:12px; color:#e2e8f0;">
                     <label for="tlx-mental">Exigência Mental: <strong id="lbl-tlx-mental">25</strong><input type="range" id="tlx-mental" min="0" max="100" value="25" style="width:100%; accent-color:#00f2fe;" /></label>
                     <label for="tlx-physical">Exigência Visuoespacial: <strong id="lbl-tlx-physical">20</strong><input type="range" id="tlx-physical" min="0" max="100" value="20" style="width:100%; accent-color:#00f2fe;" /></label>
                     <label for="tlx-temporal">Exigência Temporal: <strong id="lbl-tlx-temporal">20</strong><input type="range" id="tlx-temporal" min="0" max="100" value="20" style="width:100%; accent-color:#00f2fe;" /></label>
@@ -515,7 +552,7 @@
                     <label for="tlx-frust">Nível de Frustração: <strong id="lbl-tlx-frust">10</strong><input type="range" id="tlx-frust" min="0" max="100" value="10" style="width:100%; accent-color:#00f2fe;" /></label>
                 </div>
                 <div style="font-size:12.5px; font-weight:800; color:#34d399; margin-top:8px;">B. System Usability Scale (SUS — 0 a 100)</div>
-                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:8px; font-size:12px; color:#cbd5e1;">
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:8px; font-size:12px; color:#e2e8f0;">
                     <label for="sus-q1">1. Usaria o MOZOK frequentemente (1–5): <input type="number" id="sus-q1" min="1" max="5" value="5" class="search-box" style="width:60px; display:inline-block;" /></label>
                     <label for="sus-q2">2. Achei desnecessariamente complexo (1–5): <input type="number" id="sus-q2" min="1" max="5" value="1" class="search-box" style="width:60px; display:inline-block;" /></label>
                     <label for="sus-q3">3. Achei fácil de navegar (1–5): <input type="number" id="sus-q3" min="1" max="5" value="5" class="search-box" style="width:60px; display:inline-block;" /></label>
@@ -530,20 +567,20 @@
             </div>
             <div class="res-tab-pane" id="tab-export">
                 <div class="kpi-metrics-row">
-                    <div class="kpi-metric-card"><div style="font-size:11px; color:#cbd5e1;">Escore Pré-Teste</div><div class="kpi-metric-val" id="kpi-pre-score">—</div></div>
-                    <div class="kpi-metric-card"><div style="font-size:11px; color:#cbd5e1;">Escore Pós-Teste</div><div class="kpi-metric-val" id="kpi-post-score" style="color:#34d399;">—</div></div>
-                    <div class="kpi-metric-card"><div style="font-size:11px; color:#cbd5e1;">Ganho de Hake (g)</div><div class="kpi-metric-val" id="kpi-hake-g" style="color:#fde047;">—</div></div>
-                    <div class="kpi-metric-card"><div style="font-size:11px; color:#cbd5e1;">Escore SUS (0–100)</div><div class="kpi-metric-val" id="kpi-sus-score" style="color:#34d399;">—</div></div>
-                    <div class="kpi-metric-card"><div style="font-size:11px; color:#cbd5e1;">Carga NASA-TLX</div><div class="kpi-metric-val" id="kpi-tlx-score" style="color:#38bdf8;">—</div></div>
+                    <div class="kpi-metric-card"><div style="font-size:11.5px; color:#e2e8f0;">Escore Pré-Teste</div><div class="kpi-metric-val" id="kpi-pre-score">—</div></div>
+                    <div class="kpi-metric-card"><div style="font-size:11.5px; color:#e2e8f0;">Escore Pós-Teste</div><div class="kpi-metric-val" id="kpi-post-score" style="color:#34d399;">—</div></div>
+                    <div class="kpi-metric-card"><div style="font-size:11.5px; color:#e2e8f0;">Ganho de Hake (g)</div><div class="kpi-metric-val" id="kpi-hake-g" style="color:#fde047;">—</div></div>
+                    <div class="kpi-metric-card"><div style="font-size:11.5px; color:#e2e8f0;">Escore SUS (0–100)</div><div class="kpi-metric-val" id="kpi-sus-score" style="color:#34d399;">—</div></div>
+                    <div class="kpi-metric-card"><div style="font-size:11.5px; color:#e2e8f0;">Carga NASA-TLX</div><div class="kpi-metric-val" id="kpi-tlx-score" style="color:#38bdf8;">—</div></div>
                 </div>
-                <div style="font-size:12px; color:#cbd5e1; background:rgba(8,15,30,0.85); padding:10px 14px; border-radius:8px; border:1px solid rgba(148,163,184,0.25);">
+                <div style="font-size:12px; color:#e2e8f0; background:rgba(8,15,30,0.85); padding:10px 14px; border-radius:8px; border:1px solid rgba(148,163,184,0.25);">
                     <strong>Telemetria Multiescala Acumulada nesta Sessão:</strong>
                     <span id="res-telemetry-summary">Estruturas inspecionadas: 0 • Aguardando interação e consentimento explícito.</span>
                 </div>
                 <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:space-between; align-items:center;">
                     <div style="display:flex; gap:8px;">
-                        <button type="button" class="hud-btn active" id="btn-export-research-csv">📥 Exportar Planilha (.CSV)</button>
-                        <button type="button" class="hud-btn gold" id="btn-export-research-json">📄 Exportar Dataset (.JSON)</button>
+                        <button type="button" class="hud-btn active" id="btn-export-research-csv" data-i18n="res_btn_csv">📥 Exportar Planilha (.CSV)</button>
+                        <button type="button" class="hud-btn gold" id="btn-export-research-json" data-i18n="res_btn_json">📄 Exportar Dataset (.JSON)</button>
                     </div>
                     <span id="res-save-status" style="font-size:12px; color:#34d399; font-weight:700;"></span>
                 </div>
@@ -554,27 +591,27 @@
     <!-- MODAL SOBRE / ABOUT -->
     <div id="mozok-about-modal" class="mozok-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="mozok-about-title" hidden inert>
         <div class="mozok-about-card">
-            <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(148,163,184,0.2); padding-bottom:12px; margin-bottom:14px;">
+            <div class="modal-header-row">
                 <div style="display:flex; align-items:center; gap:10px;">
                     <div class="brand-logo" aria-hidden="true">🧠</div>
                     <div>
                         <h2 id="mozok-about-title" data-i18n="about_title" style="font-size:17px; font-weight:800; color:#f8fafc; margin:0;">MOZOK (МОЗОК) — Atlas &amp; Simulador Científico do SNC &amp; SNP</h2>
-                        <div id="mozok-about-subtitle" data-i18n="about_subtitle" style="font-size:11.5px; color:#22d3ee; font-weight:600;">Patrimônio Científico e Educacional Aberto da Humanidade • v1.2.0+build.13</div>
+                        <div id="mozok-about-subtitle" data-i18n="about_subtitle" style="font-size:12px; color:#38bdf8; font-weight:600;">Patrimônio Científico e Educacional Aberto da Humanidade • v1.2.0+build.13</div>
                     </div>
                 </div>
-                <button type="button" class="popup-close-btn" id="btn-close-about-modal" title="Fechar" aria-label="Fechar janela Sobre">✕</button>
+                <button type="button" class="popup-close-btn" id="btn-close-about-modal" data-i18n-title="aria_close_about" data-i18n-aria="aria_close_about" title="Fechar janela Sobre" aria-label="Fechar janela Sobre">✕</button>
             </div>
-            <div style="font-size:12.5px; line-height:1.58; color:#e2e8f0; display:flex; flex-direction:column; gap:12px;">
+            <div class="about-body-stack">
                 <p id="mozok-about-intro" data-i18n-html="about_intro_html"></p>
-                <div style="padding:11px 14px; border-radius:10px; background:rgba(16, 185, 129, 0.12); border:1px solid rgba(52, 211, 153, 0.4);">
-                    <div id="mozok-about-kant-title" data-i18n="about_kant_title" style="font-size:11.5px; font-weight:800; color:#34d399; text-transform:uppercase; margin-bottom:4px;"></div>
-                    <div id="mozok-about-kant-body" data-i18n-html="about_kant_body_html" style="font-size:12px; color:#ecfdf5;"></div>
+                <div class="about-kant-box">
+                    <div id="mozok-about-kant-title" data-i18n="about_kant_title" class="about-section-heading emerald"></div>
+                    <div id="mozok-about-kant-body" data-i18n-html="about_kant_body_html"></div>
                 </div>
                 <div class="mozok-ukraine-banner">
-                    <div id="mozok-about-ukraine-title" data-i18n="about_ukraine_title" style="font-size:11.5px; font-weight:800; color:#FFD700; text-transform:uppercase; margin-bottom:4px;"></div>
-                    <div style="font-size:12px; color:#f8fafc; line-height:1.5;">
+                    <div id="mozok-about-ukraine-title" data-i18n="about_ukraine_title" class="about-section-heading gold"></div>
+                    <div class="about-ukraine-body">
                         <span id="mozok-about-ukraine-intro" data-i18n-html="about_ukraine_intro_html"></span>
-                        <ul style="margin:6px 0 8px 18px; padding:0;">
+                        <ul class="about-ukraine-list">
                             <li id="mozok-about-ukraine-li1" data-i18n-html="about_ukraine_li1_html"></li>
                             <li id="mozok-about-ukraine-li2" data-i18n-html="about_ukraine_li2_html"></li>
                             <li id="mozok-about-ukraine-li3" data-i18n-html="about_ukraine_li3_html"></li>
@@ -582,23 +619,23 @@
                         <div class="mozok-slava-badge">🇺🇦 Slava Ukraini! Heroiam Slava! • Слава Україні! Героям слава!</div>
                     </div>
                 </div>
-                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
-                    <div style="padding:10px 12px; border-radius:10px; background:rgba(15, 23, 42, 0.85); border:1px solid rgba(148, 163, 184, 0.25);">
-                        <div id="mozok-about-license-lbl" data-i18n="about_license_lbl" style="font-size:10.5px; font-weight:800; color:#38bdf8; text-transform:uppercase;">⚖️ Licença de Software Livre</div>
-                        <div style="font-size:12px; font-weight:700; color:#f8fafc; margin-top:2px;">Apache License 2.0</div>
-                        <div id="mozok-about-license-desc" data-i18n="about_license_desc" style="font-size:11.5px; color:#cbd5e1; margin-top:2px;"></div>
+                <div class="about-meta-grid">
+                    <div class="about-meta-card">
+                        <div id="mozok-about-license-lbl" data-i18n="about_license_lbl" class="about-meta-label cyan">⚖️ Licença de Software Livre</div>
+                        <div class="about-meta-title">Apache License 2.0</div>
+                        <div id="mozok-about-license-desc" data-i18n="about_license_desc" class="about-meta-desc"></div>
                     </div>
-                    <div style="padding:10px 12px; border-radius:10px; background:rgba(15, 23, 42, 0.85); border:1px solid rgba(148, 163, 184, 0.25);">
-                        <div id="mozok-about-author-lbl" data-i18n="about_author_lbl" style="font-size:10.5px; font-weight:800; color:#fde047; text-transform:uppercase;">👨‍🔬 Autor &amp; Arquitetura</div>
-                        <div style="font-size:12px; font-weight:700; color:#f8fafc; margin-top:2px;">Pedro Luís Tenório Rocha de Almeida</div>
-                        <div style="font-size:11.5px; color:#cbd5e1; margin-top:2px;">ORCID: <a href="https://orcid.org/0009-0009-2971-8079" target="_blank" rel="noopener noreferrer" style="color:#7dd3fc;">0009-0009-2971-8079</a> <span id="mozok-about-author-eco" data-i18n="about_author_eco">• Ecossistema Mriya / Svitlo</span></div>
+                    <div class="about-meta-card">
+                        <div id="mozok-about-author-lbl" data-i18n="about_author_lbl" class="about-meta-label gold">👨‍🔬 Autor &amp; Arquitetura</div>
+                        <div class="about-meta-title">Pedro Luís Tenório Rocha de Almeida</div>
+                        <div class="about-meta-desc">ORCID: <a href="https://orcid.org/0009-0009-2971-8079" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;">0009-0009-2971-8079</a> <span id="mozok-about-author-eco" data-i18n="about_author_eco">• Ecossistema Mriya / Svitlo</span></div>
                     </div>
                 </div>
-                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; padding-top:8px; border-top:1px solid rgba(148,163,184,0.2);">
+                <div class="about-footer-row">
                     <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
                         <a href="https://github.com/pedro-almeida/mozok" target="_blank" rel="noopener noreferrer" id="mozok-about-btn-github" data-i18n="about_btn_github" class="hud-btn active" style="text-decoration:none;">🐙 Repositório Oficial no GitHub ↗</a>
-                        <button type="button" class="hud-btn gold" id="btn-replay-cyber-intro">🎬 Rever Apresentação Cinemática</button>
-                        <button type="button" class="hud-btn" id="btn-narrate-about" data-i18n="about_btn_narrate" onclick="if(window.narrateAboutModal) window.narrateAboutModal();">🔊 Ouvir Manifesto</button>
+                        <button type="button" class="hud-btn gold" id="btn-replay-cyber-intro" data-i18n="btn_replay_intro">🎬 Rever Apresentação Cinemática</button>
+                        <button type="button" class="hud-btn" id="btn-narrate-about" data-i18n="about_btn_narrate">🔊 Ouvir Manifesto</button>
                     </div>
                     <button type="button" class="hud-btn" id="btn-close-about-footer" data-i18n="about_btn_close">Fechar</button>
                 </div>
@@ -616,6 +653,8 @@
     <script defer src="./js/mozok-fallback-2d.js"></script>
     <script defer src="./js/cns-anatomy-3d.js"></script>
     <script defer src="./js/mozok-severity.js"></script>
+    <script defer src="./js/mozok-view-state.js"></script>
+    <script defer src="./js/mozok-narration.js"></script>
     <script defer src="./js/mozok-app.js"></script>
 </body>
 </html>

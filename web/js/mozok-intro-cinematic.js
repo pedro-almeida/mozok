@@ -101,11 +101,13 @@
                 ctx.shadowBlur = 28;
                 ctx.fillText('MOZOK', cx, cy - 12);
 
+                const lang = getCurrentLang() || 'pt-BR';
+                const uiDict = (global.MozokI18n && global.MozokI18n.UI_I18N && (global.MozokI18n.UI_I18N[lang] || global.MozokI18n.UI_I18N['pt-BR'])) || {};
                 ctx.font = '700 ' + Math.round(Math.min(w, h) * 0.019) + 'px "Share Tech Mono", Consolas, monospace';
                 ctx.fillStyle = '#fde047';
                 ctx.shadowColor = '#facc15';
                 ctx.shadowBlur = 12;
-                ctx.fillText('⚡ SISTEMA EM PAUSA // PRESSIONE ESPAÇO PARA CONTINUAR', cx, cy + hexR * 0.36);
+                ctx.fillText(uiDict.presentation_pause_hint || '⚡ SISTEMA EM PAUSA // PRESSIONE ESPAÇO PARA CONTINUAR', cx, cy + hexR * 0.36);
 
                 ctx.restore();
             }
@@ -340,18 +342,18 @@
                     "MOZOK integra desde la macroanatomía hasta la sinapsis en una única arquitectura abierta... y la entrega, sin barreras, a la humanidad."
                 ],
                 "it-IT": [
-                    "Nato dal bisogno di una mente autistica di decodificare il cervello umano, il projeto MOZOK è un'iniziativa pionieristica di neuroscienza educativa aperta.",
-                    "Originariamente concepito per superare i limiti dell'insegnamento tradizionale, i suoi sistemi si sono espansi in:",
+                    "Nato dal bisogno di una mente autistica di decodificare il cervello umano, il progetto MOZOK è un’iniziativa pionieristica di neuroscienza educativa aperta.",
+                    "Originariamente concepito per superare i limiti dell’insegnamento tradizionale, i suoi sistemi si sono espansi in:",
                     "Neuroanatomia stereotassica MNI152. Biofisica sinaptica in tempo reale. E simulazione di patologie critiche.",
                     "Libero da barriere finanziarie, e guidato dal dovere etico non negoziabile di non trattare mai la scienza come merce,",
-                    "MOZOK integra dalla macroanatomia alla sinapsi in un'unica architettura aperta... e la entrega, senza barriere, all'umanità."
+                    "MOZOK integra dalla macroanatomia alla sinapsi in un’unica architettura aperta... e la consegna, senza barriere, all’umanità."
                 ],
                 "uk-UA": [
                     "Народжений із потреби аутичного розуму декодувати людський мозок, проєкт MOZOK є новаторською ініціативою відкритої освітньої нейронауки.",
                     "Спершу створений для подолання обмежень традиційного навчання, його модулі розширилися до:",
                     "Стереотаксичної нейроанатомії MNI152. Синаптичної біофізики в реальному часі. Та симуляції критичних патологій.",
-                    "Вільний від фінансових бар'єрів і підпорядкований незмінному етичному обов'язку ніколи не перетворювати науку на товар,",
-                    "MOZOK об'єднує шлях від макроанатомії до синапсу в єдиній відкритій архітектурі... і передає її людству без жодних бар'єрів."
+                    "Вільний від фінансових бар’єрів і підпорядкований незмінному етичному обов’язку ніколи не перетворювати науку на товар,",
+                    "MOZOK об’єднує шлях від макроанатомії до синапсу в єдиній відкритій архітектурі... і передає її людству без жодних бар’єрів."
                 ]
             };
 
@@ -515,58 +517,12 @@
             }
 
             
-            // WIDGET OFICIAL DO VLIBRAS & CONTROLE DE ACESSIBILIDADE DO MOZOK
-            
-            // vlibrasActive já declarado no escopo principal
-
-            function toggleVLibras(forceState) {
-                vlibrasActive = (typeof forceState === 'boolean') ? forceState : !vlibrasActive;
-                document.body.classList.toggle('vlibras-active', vlibrasActive);
-                document.body.classList.toggle('vlibras-dock-open', vlibrasActive);
-
-                const btnVl = document.getElementById('btn-vlibras');
-                const btnDoomLibras = document.getElementById('btn-doom3-libras');
-                if (btnVl) btnVl.classList.toggle('active', vlibrasActive);
-                if (btnDoomLibras) btnDoomLibras.classList.toggle('active', vlibrasActive);
-
-                try {
-                    if (vlibrasActive) {
-                        if (window.VLibrasWidget && typeof window.VLibrasWidget.open === 'function') {
-                            window.VLibrasWidget.open();
-                        }
-                        const vwBtn = document.querySelector('[vw-access-button]') || (window.VLibrasWidget && window.VLibrasWidget.initBtn);
-                        const vwWrapper = document.querySelector('[vw-plugin-wrapper]');
-                        if (vwBtn && vwWrapper && !vwWrapper.classList.contains('active')) {
-                            vwBtn.click();
-                        }
-                        const curSubtitle = document.getElementById('mozok-subtitle-text')?.textContent;
-                        if (curSubtitle) {
-                            mozokTriggerVLibras(curSubtitle);
-                        }
-                    } else {
-                        const closeBtn = document.querySelector('.vpw-header-btn-close') ||
-                                         document.querySelector('[vw-plugin-wrapper] .btn-close') ||
-                                         document.querySelector('[vw-plugin-wrapper] [aria-label*="Fechar"]') ||
-                                         document.querySelector('#vlibras-access-wrapper')?.shadowRoot?.querySelector('#vlibras-button');
-                        if (closeBtn) {
-                            closeBtn.click();
-                        } else {
-                            const vwBtn = document.querySelector('[vw-access-button]');
-                            const vwWrapper = document.querySelector('[vw-plugin-wrapper]');
-                            if (vwBtn && vwWrapper && vwWrapper.classList.contains('active')) {
-                                vwBtn.click();
-                            }
-                        }
-                    }
-                } catch (_) {}
-            }
-            window.toggleVLibras = toggleVLibras;
-
-            const mainBtnVlibras = document.getElementById('btn-vlibras');
-            if (mainBtnVlibras) {
-                const cloneVl = mainBtnVlibras.cloneNode(true);
-                mainBtnVlibras.parentNode.replaceChild(cloneVl, mainBtnVlibras);
-                cloneVl.addEventListener('click', () => toggleVLibras());
+            // Delegação limpa para o controlador VLibras principal (evita redeclaração de identificador)
+            function handleIntroVLibrasToggle(forceState) {
+                if (typeof toggleVLibras === 'function') {
+                    toggleVLibras(forceState);
+                    vlibrasActive = getVlibrasActive();
+                }
             }
 
             // Efeito de Raios Elétricos contínuos no Ato I (MOZOK) e Faíscas de Choque no Ato II
@@ -688,6 +644,10 @@
                 overlay.setAttribute("aria-hidden", "false");
                 overlay.classList.remove("hidden-intro");
                 document.body.classList.add("cyber-intro-active");
+                const skipBtn = document.getElementById("btn-doom3-skip");
+                if (skipBtn && typeof skipBtn.focus === "function") {
+                    try { skipBtn.focus({ preventScroll: true }); } catch (_) {}
+                }
 
                 if (getIsMicroMode()) setMicrocosmosMode(false);
                 const cnsStart = api.getCnsAnatomy();
@@ -712,12 +672,12 @@
                     playIdSoftwareLogoSound();
                 }
 
-                const okSplash = await waitWithPauseAndAbort(3400);
+                const okSplash = await waitWithPauseAndAbort(2200);
                 if (!okSplash || cyberPresentationAborted) return finishDoom3Presentation();
 
                 stopMozokLightningEffect();
                 if (lightningStage) lightningStage.style.opacity = "0";
-                const okFade = await waitWithPauseAndAbort(650);
+                const okFade = await waitWithPauseAndAbort(550);
                 if (!okFade || cyberPresentationAborted) return finishDoom3Presentation();
                 if (lightningStage) lightningStage.style.display = "none";
 
@@ -725,9 +685,9 @@
                 if (cnsAct2 && cnsAct2.rootGroup) {
                     cnsAct2.rootGroup.visible = true;
                     cnsAct2.setViewMode("EXTERNAL");
-                    cnsAct2.spinalGroup.visible = false;
-                    cnsAct2.pnsGroup.visible = false;
-                    cnsAct2.vascularGroup.visible = false;
+                    if (cnsAct2.spinalGroup) cnsAct2.spinalGroup.visible = false;
+                    if (cnsAct2.pnsGroup) cnsAct2.pnsGroup.visible = false;
+                    if (cnsAct2.vascularGroup) cnsAct2.vascularGroup.visible = false;
                 }
                 document.body.classList.add("cyber-brain-blurred");
                 if (typeof THREE !== "undefined" && cnsAct2) {
@@ -739,7 +699,7 @@
 
                 for (let s = 0; s < segments.length; s++) {
                     if (cyberPresentationAborted) break;
-                    mozokTriggerVLibras(segments[s]);
+                    if (getVlibrasActive()) mozokTriggerVLibras(segments[s]);
                     await playSegmentWithExactSyncedTypewriter(segments[s], s, segments.length);
                 }
 
@@ -776,13 +736,17 @@
                     cnsEnd.setViewMode("EXTERNAL");
                 }
                 if (typeof THREE !== "undefined" && cnsEnd) {
-                    flyCameraTo(new THREE.Vector3(0, -1.5, 0), new THREE.Vector3(0, 1.5, 22.0), 1.0);
+                    flyCameraTo(new THREE.Vector3(0, -1.0, 0), new THREE.Vector3(0, 1.5, 22.0), 0.9);
                 }
                 const deck = document.getElementById("mozok-presenter-deck");
                 if (deck) {
                     deck.classList.remove("active");
                     deck.hidden = true;
                     deck.setAttribute("inert", "");
+                }
+                const moreBtn = document.getElementById("btn-topbar-more");
+                if (moreBtn && typeof moreBtn.focus === "function") {
+                    try { moreBtn.focus({ preventScroll: true }); } catch (_) {}
                 }
             }
 
@@ -817,7 +781,7 @@
                 cyberPresentationAborted = true;
                 setTimeout(() => startDoom3ScientificPresentation(true), 60);
             });
-            document.getElementById("btn-doom3-libras")?.addEventListener("click", () => toggleVLibras());
+            document.getElementById("btn-doom3-libras")?.addEventListener("click", () => handleIntroVLibrasToggle());
             document.getElementById("btn-doom3-skip")?.addEventListener("click", finishDoom3Presentation);
 
             window.addEventListener("keydown", (e) => {

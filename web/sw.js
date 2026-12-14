@@ -19,6 +19,8 @@ const CORE_ASSETS = [
   './js/mozok-ontology.js',
   './js/mozok-i18n.js',
   './js/mozok-severity.js',
+  './js/mozok-view-state.js',
+  './js/mozok-narration.js',
   './js/mozok-electrophysiology.js',
   './js/mozok-mesh-loader.js',
   './js/mozok-fallback-2d.js',
