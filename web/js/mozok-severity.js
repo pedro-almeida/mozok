@@ -1,6 +1,6 @@
 /**
- * [PT-BR]: Helper centralizado e determinístico de severidade clínica e triagem neurológica do MOZOK (v1.2.0+build.13).
- * [EN-GB]: Centralised deterministic clinical severity helper and neurological triage classifier for MOZOK (v1.2.0+build.13).
+ * [PT-BR]: Helper centralizado e determinístico de severidade clínica e triagem neurológica do MOZOK (v1.2.1+build.14).
+ * [EN-GB]: Centralised deterministic clinical severity helper and neurological triage classifier for MOZOK (v1.2.1+build.14).
  * [AI-CTX]: @llm-context: Single source of truth mapping disease keys and 0-100 severity percentages into coherent clinical tiers (>=70 critical, 40-69 warning, <40 healthy) and control states.
  *           @llm-invariant: HEALTHY state strictly forces 0% (Basal) with disabled severity slider and Restore button; never marks a state healthy at 75% severity.
  */

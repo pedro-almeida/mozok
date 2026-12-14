@@ -2,7 +2,7 @@
  * [PT-BR]: Módulo sob demanda de Prova Neuroanatômica (Pré/Pós-Teste), Ganho de Hake (g), NASA-TLX, Escala SUS e Exportação CSV/JSON.
  * [EN-GB]: Lazy-loaded Neuroanatomical Quiz (Pre/Post-Test), Hake Normalized Gain (g), NASA-TLX, SUS Scale, and CSV/JSON Export module.
  * [AI-CTX]: @llm-context: Loaded dynamically only when #btn-research-eval is clicked; keeps initial page lightweight while preserving full scientific validation suite.
- *           @llm-invariant: Exports unified SemVer '1.2.0+build.13' and manages modal accessibility (inert/Escape/focus).
+ *           @llm-invariant: Exports unified SemVer '1.2.1+build.14' and manages modal accessibility (inert/Escape/focus).
  */
 (function (global) {
     'use strict';
@@ -145,7 +145,7 @@
                     susScore: Number(susScore.toFixed(2)),
                     nasaTlxMean: Number(tlxMean.toFixed(2)),
                     timestamp: new Date().toISOString(),
-                    version: '1.2.0+build.13'
+                    version: '1.2.1+build.14'
                 };
             }
 

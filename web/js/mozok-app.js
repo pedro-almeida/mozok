@@ -1,13 +1,13 @@
 /**
- * [PT-BR]: Controlador principal do MOZOK (v1.2.0+build.13) — Atlas SNC/SNP 45/45, Eletrofisiologia 2D/3D, WebGL progressivo com fallback 2D e modo GitHub Pages offline.
- * [EN-GB]: Main MOZOK controller (v1.2.0+build.13) — 45/45 CNS/PNS Atlas, decoupled 2D/3D Electrophysiology, progressive WebGL with 2D fallback, and offline GitHub Pages mode.
+ * [PT-BR]: Controlador principal do MOZOK (v1.2.1+build.14) — Atlas SNC/SNP 45/45, Eletrofisiologia 2D/3D, WebGL progressivo com fallback 2D e modo GitHub Pages offline.
+ * [EN-GB]: Main MOZOK controller (v1.2.1+build.14) — 45/45 CNS/PNS Atlas, decoupled 2D/3D Electrophysiology, progressive WebGL with 2D fallback, and offline GitHub Pages mode.
  * [AI-CTX]: @llm-context: Boots the 45-item atlas, clinical cards, pathology state machine, and 2D oscilloscope synchronously before touching WebGL, then progressively loads LOD0 and full MNI152 meshes or mounts MozokFallback2D.
- *           @llm-invariant: Uses strictly relative paths ('./'), zero local loopback or backend API calls, hidden+inert discipline on closed overlays, and unified SemVer 1.2.0+build.13.
+ *           @llm-invariant: Uses strictly relative paths ('./'), zero local loopback or backend API calls, hidden+inert discipline on closed overlays, and unified SemVer 1.2.1+build.14.
  */
 (function (global) {
     'use strict';
 
-    const APP_VERSION = '1.2.0+build.13';
+    const APP_VERSION = '1.2.1+build.14';
 
     const runtime = {
         webglAvailable: false,
@@ -212,7 +212,6 @@
 
         // Lazy module instances
         let introModuleApi = null;
-        let concicModuleApi = null;
         let researchModuleApi = null;
 
         function dictNow() {
@@ -2022,7 +2021,6 @@
                 return;
             }
             if (document.activeElement && ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
-            if (concicModuleApi && concicModuleApi.isActive && concicModuleApi.isActive() && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
             if (e.code === 'Space' && !spacePanActive && controls && renderer && global.THREE) {
                 // Only grab Space for 3D pan if focus is not on an interactive button
                 if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
@@ -2360,7 +2358,9 @@
             }
         });
 
-        // Lazy Module Bridges (Intro, CONCIC, Research)
+        // [PT-BR]: Pontes para módulos carregados sob demanda (Apresentação Cinemática e Prova & Pesquisa).
+        // [EN-GB]: Bridges for lazy-loaded modules (Cinematic Presentation and Quiz & Research).
+        // [AI-CTX]: @llm-context: Exposes controlled state accessors to optional on-demand scripts without polluting global scope.
         const moduleBridge = {
             getCnsAnatomy: () => cnsAnatomy,
             getNeuralMicro: () => neuralMicro,
@@ -2406,24 +2406,6 @@
         }
         document.getElementById('btn-tour')?.addEventListener('click', () => launchIntroPresentation(false));
         document.getElementById('btn-replay-cyber-intro')?.addEventListener('click', () => launchIntroPresentation(true));
-
-        document.getElementById('btn-concic')?.addEventListener('click', async () => {
-            stopAllNarration({ hideCaptions: true });
-            setTopbarMenuOpen(false);
-            try {
-                await loadScriptOnce('./js/mozok-concic-deck.js');
-                if (!concicModuleApi && global.MozokConcicDeck) {
-                    concicModuleApi = global.MozokConcicDeck.init(moduleBridge);
-                }
-                if (concicModuleApi) {
-                    if (concicModuleApi.isActive()) concicModuleApi.close();
-                    else concicModuleApi.start();
-                }
-            } catch (err) {
-                console.warn('[MOZOK] CONCIC deck load warning:', err);
-                showStatusToast(dictNow().presentation_error || 'Não foi possível carregar o módulo cinemático.');
-            }
-        });
 
         document.getElementById('btn-research-eval')?.addEventListener('click', async () => {
             stopAllNarration({ hideCaptions: true });

@@ -1,11 +1,11 @@
 /**
- * [PT-BR]: Service Worker versionado do MOZOK v1.2.0+build.13 com cache offline real para GitHub Pages (/mozok/) e servidor local.
- * [EN-GB]: Versioned Service Worker for MOZOK v1.2.0+build.13 providing real offline caching for GitHub Pages (/mozok/) and local server.
- * [AI-CTX]: @llm-context: Precaches core shell, relative ./js modules, LOD0 compressed mesh, and icons; serves navigation/version.json network-first and static assets cache-first within mozok-v1.2.0-build.13.
+ * [PT-BR]: Service Worker versionado do MOZOK v1.2.1+build.14 com cache offline real para GitHub Pages (/mozok/) e servidor local.
+ * [EN-GB]: Versioned Service Worker for MOZOK v1.2.1+build.14 providing real offline caching for GitHub Pages (/mozok/) and local server.
+ * [AI-CTX]: @llm-context: Precaches core shell, relative ./js modules, LOD0 compressed mesh, and icons; serves navigation/version.json network-first and static assets cache-first within mozok-v1.2.1-build.14.
  *           @llm-invariant: Uses strictly relative ./ paths, only cleans stale mozok-* caches (k !== CACHE_NAME), never caches HTTP 206 partial responses, and skips cross-origin requests.
  */
 
-const CACHE_NAME = 'mozok-v1.2.0-build.13';
+const CACHE_NAME = 'mozok-v1.2.1-build.14';
 
 const CORE_ASSETS = [
   './',

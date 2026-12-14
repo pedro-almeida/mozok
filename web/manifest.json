@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "MOZOK v1.2.0 — Atlas e Simulador Neuroanatômico 3D",
+  "name": "MOZOK v1.2.1 — Atlas e Simulador Neuroanatômico 3D",
   "short_name": "MOZOK",
-  "version_name": "1.2.0+build.13",
+  "version_name": "1.2.1+build.14",
   "lang": "pt-BR",
   "description": "Atlas 3D do Sistema Nervoso Central, Microcosmo Neural de Camada V e Simulador de Neuropatologias com Inteligência Artificial",
   "start_url": "./",

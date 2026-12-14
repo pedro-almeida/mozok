@@ -362,8 +362,8 @@
                 if (!ctx) return null;
                 const lang = getCurrentLang() || 'pt-BR';
                 const candidateUrls = [
-                    `assets/audio/${lang}/CYBER_INTRO_${segmentIndex + 1}.mp3?v=1.2.0+build.13`,
-                    `assets/audio/pt-BR/CYBER_INTRO_${segmentIndex + 1}.mp3?v=1.2.0+build.13`
+                    `assets/audio/${lang}/CYBER_INTRO_${segmentIndex + 1}.mp3?v=1.2.1+build.14`,
+                    `assets/audio/pt-BR/CYBER_INTRO_${segmentIndex + 1}.mp3?v=1.2.1+build.14`
                 ];
                 for (const url of candidateUrls) {
                     if (!url) continue;
@@ -737,12 +737,6 @@
                 }
                 if (typeof THREE !== "undefined" && cnsEnd) {
                     flyCameraTo(new THREE.Vector3(0, -1.0, 0), new THREE.Vector3(0, 1.5, 22.0), 0.9);
-                }
-                const deck = document.getElementById("mozok-presenter-deck");
-                if (deck) {
-                    deck.classList.remove("active");
-                    deck.hidden = true;
-                    deck.setAttribute("inert", "");
                 }
                 const moreBtn = document.getElementById("btn-topbar-more");
                 if (moreBtn && typeof moreBtn.focus === "function") {

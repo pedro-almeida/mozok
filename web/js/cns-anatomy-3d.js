@@ -1,10 +1,10 @@
 /**
- * [PT-BR]: Motor Anatômico 3D Ultradetalhado do SNC, SNP, Meninges e Shaders de 7 Patologias (MOZOK v1.2.0+build.13).
- * [EN-GB]: Ultra-Detailed Photorealistic 3D CNS, PNS, Meninges & 7-Pathology Shader Engine (MOZOK v1.2.0+build.13).
+ * [PT-BR]: Motor Anatômico 3D Ultradetalhado do SNC, SNP, Meninges e Shaders de 7 Patologias (MOZOK v1.2.1+build.14).
+ * [EN-GB]: Ultra-Detailed Photorealistic 3D CNS, PNS, Meninges & 7-Pathology Shader Engine (MOZOK v1.2.1+build.14).
  * [AI-CTX]: @llm-context: Renders McGill BrainBrowser MNI152 cortex (progressive LOD0 -> 81,924-vertex mesh), 3 meninges, sculpted cerebellum, brainstem, spinal cord, 31 root pairs, vascular tree, CSF, and 8 Brodmann patches.
  *           @llm-invariant: Coordinates follow RAS+ MNI152 stereotaxic space; upgradeCortexMesh() disposes prior BufferGeometry cleanly to preserve GPU VRAM.
  *
- * MOZOK v1.2.0+build.13 — Ultra-Detailed Photorealistic 3D CNS, PNS, Meninges & Pathology Shader Engine
+ * MOZOK v1.2.1+build.14 — Ultra-Detailed Photorealistic 3D CNS, PNS, Meninges & Pathology Shader Engine
  * - Córtex Humano Real McGill BrainBrowser MNI152 (81.924 vértices / 163.840 triângulos lidos de window.REAL_MNI_BRAIN.vertices / indices / gyrus)
  * - Delimitação anatômica nítida de Giros, Sulcos (Sulco Central de Rolando, Fissura Lateral de Sylvius, Sulco Parieto-Occipital, Sulco Calcarino) e Rede Vascular Pial
  * - As 3 Meninges 3D Esculpidas (Dura-Máter + Foice do Cérebro + Tentório do Cerebelo, Aracnoide Trabecular + Granulações de Pacchioni e Pia-Máter)

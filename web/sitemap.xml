@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-  [PT-BR]: Mapa do site canônico para indexação do MOZOK v1.2.0+build.13 no GitHub Pages (/mozok/).
-  [EN-GB]: Canonical sitemap for indexing MOZOK v1.2.0+build.13 on GitHub Pages (/mozok/).
+  [PT-BR]: Mapa do site canônico para indexação do MOZOK v1.2.1+build.14 no GitHub Pages (/mozok/).
+  [EN-GB]: Canonical sitemap for indexing MOZOK v1.2.1+build.14 on GitHub Pages (/mozok/).
   [AI-CTX]: @llm-context: Declares canonical /mozok/ root and primary social preview image for search crawlers.
             @llm-invariant: Must use HTTPS canonical URL matching <link rel="canonical"> in web/index.html.
 -->
@@ -14,7 +14,7 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://pedro-almeida.github.io/mozok/assets/social-preview.png</image:loc>
-      <image:title>MOZOK v1.2.0 — Atlas e Simulador Neuroanatômico 3D Multiescala</image:title>
+      <image:title>MOZOK v1.2.1 — Atlas e Simulador Neuroanatômico 3D Multiescala</image:title>
     </image:image>
   </url>
 </urlset>

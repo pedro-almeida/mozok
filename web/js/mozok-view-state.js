@@ -1,6 +1,6 @@
 /**
- * [PT-BR]: Máquina de estados determinística dos modos de visualização exclusivos e camadas anatômicas alternáveis do MOZOK (v1.2.0+build.13).
- * [EN-GB]: Deterministic state machine separating mutually exclusive view modes from toggleable anatomical layers for MOZOK (v1.2.0+build.13).
+ * [PT-BR]: Máquina de estados determinística dos modos de visualização exclusivos e camadas anatômicas alternáveis do MOZOK (v1.2.1+build.14).
+ * [EN-GB]: Deterministic state machine separating mutually exclusive view modes from toggleable anatomical layers for MOZOK (v1.2.1+build.14).
  * [AI-CTX]: @llm-context: Centralizes viewMode ('EXTERNAL' | 'XRAY' | 'VASCULAR' | 'MICROCOSMOS'), anatomical layers (meninges, bodyShell), isolation, and Center/Home reset into pure transitions testable in Node and browser.
  *           @llm-invariant: Exactly one viewMode button is active/aria-pressed="true" at any time; entering MICROCOSMOS clears macro layers; resetHome() restores EXTERNAL, layers=false, isolatedId=null.
  */

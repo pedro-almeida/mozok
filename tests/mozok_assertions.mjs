@@ -2,7 +2,7 @@
  * [PT-BR]: Suíte automatizada de asserções do MOZOK (Atlas 45/45, MozokSeverity, acessibilidade, integridade Kantiana e zero dependências locais).
  * [EN-GB]: Automated MOZOK assertion suite (45/45 Atlas, MozokSeverity, accessibility, Kantian integrity, and zero local backend dependencies).
  * [AI-CTX]: @llm-context: Node 22 native test runner (node --test) gate validating web runtime invariants without browser overhead.
- *           @llm-invariant: Enforces 45/45 Atlas parity, >=70/40-69/<40 severity tiers, hidden+inert popup discipline, zero local loopback refs in web/, and unified SemVer 1.2.0+build.13.
+ *           @llm-invariant: Enforces 45/45 Atlas parity, >=70/40-69/<40 severity tiers, hidden+inert popup discipline, zero local loopback refs in web/, and unified SemVer 1.2.1+build.14.
  */
 
 import test from 'node:test';
