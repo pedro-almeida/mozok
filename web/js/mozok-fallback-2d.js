@@ -71,6 +71,46 @@
             this.markers = new Map();
             this.pathologyLayer = null;
             this.statusBanner = null;
+            this.currentLang = 'pt-BR';
+            this.retryBtn = null;
+            this.svgEl = null;
+        }
+
+        _getDict() {
+            const i18n = global.MozokI18n;
+            if (i18n && i18n.UI_I18N) {
+                return i18n.UI_I18N[this.currentLang] || i18n.UI_I18N['pt-BR'] || {};
+            }
+            return {};
+        }
+
+        _getStructureLabel(id) {
+            const i18n = global.MozokI18n;
+            const pack = (this.currentLang !== 'pt-BR' && i18n && typeof i18n.getPack === 'function') ? i18n.getPack(this.currentLang) : null;
+            if (pack && pack[id] && pack[id].name) {
+                return pack[id].name.split('(')[0].trim();
+            }
+            const entry = FALLBACK_COORDS_2D[id];
+            return entry ? entry.label : id;
+        }
+
+        setLocale(lang) {
+            this.currentLang = lang || 'pt-BR';
+            const dict = this._getDict();
+            if (this.retryBtn && dict.fallback_2d_retry) {
+                this.retryBtn.textContent = dict.fallback_2d_retry;
+            }
+            if (this.svgEl && dict.fallback_2d_aria) {
+                this.svgEl.setAttribute('aria-label', dict.fallback_2d_aria);
+            }
+            const prefix = dict.fallback_2d_select_prefix || 'Selecionar';
+            this.markers.forEach((entry, id) => {
+                const lbl = this._getStructureLabel(id);
+                entry.group.setAttribute('aria-label', `${prefix} ${lbl}`);
+                const titleEl = entry.group.querySelector('title');
+                if (titleEl) titleEl.textContent = lbl;
+            });
+            this.updateView();
         }
 
         mount(reasonText) {
@@ -87,7 +127,7 @@
                 const msg = this.statusBanner.querySelector('.fb2d-msg');
                 if (msg) msg.textContent = reasonText;
             }
-            this.updateView();
+            this.setLocale(this.currentLang);
         }
 
         unmount() {
@@ -100,6 +140,7 @@
 
         _renderDOM(reasonText) {
             this.stageEl.innerHTML = '';
+            const dict = this._getDict();
 
             const banner = document.createElement('div');
             banner.className = 'fallback-2d-banner';
@@ -107,13 +148,14 @@
 
             const msg = document.createElement('span');
             msg.className = 'fb2d-msg';
-            msg.textContent = reasonText || 'Modo Anatômico 2D Ativo — WebGL 3D indisponível neste dispositivo ou navegador.';
+            msg.textContent = reasonText || dict.fallback_2d_msg || 'WebGL indisponível neste navegador — Modo Anatômico 2D ativo.';
 
             const retryBtn = document.createElement('button');
             retryBtn.type = 'button';
             retryBtn.className = 'hud-btn';
-            retryBtn.textContent = '🔄 Tentar WebGL 3D';
+            retryBtn.textContent = dict.fallback_2d_retry || '🔄 Tentar WebGL 3D';
             retryBtn.addEventListener('click', () => this.onRetryWebGL());
+            this.retryBtn = retryBtn;
 
             banner.appendChild(msg);
             banner.appendChild(retryBtn);
@@ -125,7 +167,8 @@
             svg.setAttribute('viewBox', '0 0 500 500');
             svg.setAttribute('class', 'fallback-2d-svg');
             svg.setAttribute('role', 'img');
-            svg.setAttribute('aria-label', 'Diagrama anatômico interativo 2D do Sistema Nervoso Central e Periférico');
+            svg.setAttribute('aria-label', dict.fallback_2d_aria || 'Diagrama anatômico interativo 2D do Sistema Nervoso Central e Periférico');
+            this.svgEl = svg;
 
             const defs = document.createElementNS(svgNS, 'defs');
             defs.innerHTML = `
@@ -173,14 +216,16 @@
             rootG.appendChild(pathLayer);
 
             const markersLayer = document.createElementNS(svgNS, 'g');
+            const selectPrefix = dict.fallback_2d_select_prefix || 'Selecionar';
             Object.keys(FALLBACK_COORDS_2D).forEach((id) => {
                 const pos = FALLBACK_COORDS_2D[id];
+                const lbl = this._getStructureLabel(id);
                 const g = document.createElementNS(svgNS, 'g');
                 g.setAttribute('class', 'fb2d-node');
                 g.setAttribute('data-structure-id', id);
                 g.setAttribute('tabindex', '0');
                 g.setAttribute('role', 'button');
-                g.setAttribute('aria-label', `Selecionar ${pos.label}`);
+                g.setAttribute('aria-label', `${selectPrefix} ${lbl}`);
 
                 const circle = document.createElementNS(svgNS, 'circle');
                 circle.setAttribute('cx', String(pos.x));
@@ -189,7 +234,7 @@
                 circle.setAttribute('class', 'fb2d-dot');
 
                 const title = document.createElementNS(svgNS, 'title');
-                title.textContent = pos.label;
+                title.textContent = lbl;
                 g.appendChild(title);
                 g.appendChild(circle);
 
@@ -247,12 +292,14 @@
                 `translate(${tx}, ${ty}) scale(${this.zoom.toFixed(3)}) translate(-250, -250)`
             );
 
+            const dict = this._getDict();
+            const viewSuffix = dict.fallback_2d_view || 'Vista 2D';
             this.markers.forEach((entry, id) => {
                 const isSel = id === this.selectedId;
                 entry.group.classList.toggle('active', isSel);
                 entry.circle.setAttribute('r', isSel ? '10' : String(Math.max(5.5, Math.round(entry.pos.r * 0.36))));
                 if (isSel && this.activeLabelEl) {
-                    this.activeLabelEl.textContent = `${entry.pos.label} • Vista 2D`;
+                    this.activeLabelEl.textContent = `${this._getStructureLabel(id)} • ${viewSuffix}`;
                 }
             });
 

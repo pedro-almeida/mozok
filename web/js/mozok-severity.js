@@ -34,17 +34,65 @@
         return Math.round(clampNumber(num, 0, 100));
     }
 
-    function classifySeverity(severityInput, diseaseKey = 'CUSTOM', isUnitFraction = false) {
+    const SEVERITY_I18N = {
+        'pt-BR': {
+            physiological: 'FISIOLÓGICO',
+            mild: 'LEVE / ESTÁVEL',
+            warning: 'ALERTA',
+            critical: 'CRÍTICO',
+            basalText: '0% (Basal)'
+        },
+        'en-GB': {
+            physiological: 'PHYSIOLOGICAL',
+            mild: 'MILD / STABLE',
+            warning: 'WARNING',
+            critical: 'CRITICAL',
+            basalText: '0% (Baseline)'
+        },
+        'es-ES': {
+            physiological: 'FISIOLÓGICO',
+            mild: 'LEVE / ESTABLE',
+            warning: 'ALERTA',
+            critical: 'CRÍTICO',
+            basalText: '0% (Basal)'
+        },
+        'it-IT': {
+            physiological: 'FISIOLOGICO',
+            mild: 'LIEVE / STABILE',
+            warning: 'ALLERTA',
+            critical: 'CRITICO',
+            basalText: '0% (Basale)'
+        },
+        'uk-UA': {
+            physiological: 'ФІЗІОЛОГІЧНИЙ',
+            mild: 'ЛЕГКИЙ / СТАБІЛЬНИЙ',
+            warning: 'ПОПЕРЕДЖЕННЯ',
+            critical: 'КРИТИЧНИЙ',
+            basalText: '0% (Базальний)'
+        }
+    };
+
+    const TIER_COLORS = {
+        healthy: { color: '#34d399', barColor: '#34d399', traceColor: '#34d399' },
+        warning: { color: '#fde047', barColor: '#facc15', traceColor: '#facc15' },
+        critical: { color: '#fb7185', barColor: '#f43f5e', traceColor: '#fb7185' }
+    };
+
+    function classifySeverity(severityInput, diseaseKey = 'CUSTOM', isUnitFraction = false, lang = 'pt-BR') {
         const key = String(diseaseKey || 'HEALTHY').toUpperCase();
+        const labels = SEVERITY_I18N[lang] || SEVERITY_I18N['pt-BR'];
+
         if (key === 'HEALTHY') {
             return {
                 diseaseKey: 'HEALTHY',
                 percent: 0,
                 normalized: 0.0,
                 tier: 'healthy',
-                badgeLabel: 'FISIOLÓGICO',
-                severityText: '0% (Basal)',
-                color: '#34d399',
+                badgeLabel: labels.physiological,
+                severityText: labels.basalText,
+                color: TIER_COLORS.healthy.color,
+                barColor: TIER_COLORS.healthy.barColor,
+                traceColor: TIER_COLORS.healthy.traceColor,
                 isHealthy: true,
                 sliderDisabled: true,
                 restoreDisabled: true
@@ -56,18 +104,17 @@
             : Math.round(clampNumber(severityInput, 0, 100));
 
         let tier = 'healthy';
-        let badgeLabel = 'LEVE / ESTÁVEL';
-        let color = '#34d399';
+        let badgeLabel = labels.mild;
 
         if (pct >= 70) {
             tier = 'critical';
-            badgeLabel = 'CRÍTICO';
-            color = '#fb7185';
+            badgeLabel = labels.critical;
         } else if (pct >= 40) {
             tier = 'warning';
-            badgeLabel = 'ALERTA';
-            color = '#fde047';
+            badgeLabel = labels.warning;
         }
+
+        const palette = TIER_COLORS[tier];
 
         return {
             diseaseKey: key,
@@ -76,7 +123,9 @@
             tier,
             badgeLabel,
             severityText: `${pct}%`,
-            color,
+            color: palette.color,
+            barColor: palette.barColor,
+            traceColor: palette.traceColor,
             isHealthy: false,
             sliderDisabled: false,
             restoreDisabled: false
@@ -87,6 +136,8 @@
         clampNumber,
         fromUnit,
         normalizeSeverityPercent,
-        classifySeverity
+        classifySeverity,
+        SEVERITY_I18N,
+        TIER_COLORS
     };
 });

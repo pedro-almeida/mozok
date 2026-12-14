@@ -1,3 +1,8 @@
+# [PT-BR]: Workflow GitHub Actions para compilação Windows x64, assinatura Authenticode condicional e atestação Sigstore do mozok-native.exe.
+# [EN-GB]: GitHub Actions workflow for Windows x64 compilation, conditional Authenticode code signing, and Sigstore provenance attestation of mozok-native.exe.
+# [AI-CTX]: @llm-context: Builds mozok-native.exe on windows-latest, conditionally signs via signtool.exe when step-scoped certificate env vars are populated, generates SHA-256 checksums, and attests build provenance.
+#           @llm-invariant: Never reference the secrets context in workflow or step conditional expressions; bind signing secrets only in step env, never log secret values, and always wipe/delete temporary .pfx files inside try/finally.
+
 name: Build, Attest & Sign Windows Release
 
 on:
@@ -29,18 +34,46 @@ jobs:
       - name: Build mozok-native release binary
         run: cargo build --release --package mozok-native
 
+      # [PT-BR]: Assina mozok-native.exe via Authenticode apenas quando as variáveis de ambiente do certificado estão preenchidas, limpando o arquivo .pfx temporário com segurança.
+      # [EN-GB]: Signs mozok-native.exe with Authenticode only when certificate environment variables are populated, securely cleaning up the temporary .pfx file afterwards.
+      # [AI-CTX]: @llm-context: Evaluates secret availability inside pwsh via step-scoped env vars to comply with GitHub Actions expression rules.
+      #           @llm-invariant: Logs only a neutral skip notice with exit 0 when unconfigured; never echoes secret values; guarantees .pfx zeroing and removal in finally.
       - name: Sign mozok-native.exe with Authenticode (when GitHub Secrets are configured)
-        if: ${{ secrets.WINDOWS_CERT_PFX_BASE64 != '' && secrets.WINDOWS_CERT_PASSWORD != '' }}
         shell: pwsh
         env:
-          CERT_B64: ${{ secrets.WINDOWS_CERT_PFX_BASE64 }}
-          CERT_PASS: ${{ secrets.WINDOWS_CERT_PASSWORD }}
+          WINDOWS_CERT_PFX_BASE64: ${{ secrets.WINDOWS_CERT_PFX_BASE64 }}
+          WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
         run: |
-          $certPath = "$env:RUNNER_TEMP\codesign.pfx"
-          [IO.File]::WriteAllBytes($certPath, [Convert]::FromBase64String($env:CERT_B64))
-          $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
-          & $signtool sign /f $certPath /p $env:CERT_PASS /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 "target\release\mozok-native.exe"
-          Remove-Item $certPath -Force
+          $ErrorActionPreference = 'Stop'
+          if ([string]::IsNullOrWhiteSpace($env:WINDOWS_CERT_PFX_BASE64) -or [string]::IsNullOrWhiteSpace($env:WINDOWS_CERT_PASSWORD)) {
+            Write-Host "Skipping Authenticode signing: Windows certificate secrets are not configured."
+            exit 0
+          }
+
+          $certPath = Join-Path $env:RUNNER_TEMP ("codesign-" + [guid]::NewGuid().ToString("N") + ".pfx")
+          try {
+            [IO.File]::WriteAllBytes($certPath, [Convert]::FromBase64String($env:WINDOWS_CERT_PFX_BASE64))
+            $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" -ErrorAction SilentlyContinue |
+              Sort-Object FullName -Descending |
+              Select-Object -First 1 -ExpandProperty FullName
+            if ([string]::IsNullOrWhiteSpace($signtool)) {
+              throw "signtool.exe was not found in Windows Kits."
+            }
+            & $signtool sign /f $certPath /p $env:WINDOWS_CERT_PASSWORD /fd SHA256 /tr http://timestamp.digicert.com /td SHA256 "target\release\mozok-native.exe"
+            if ($LASTEXITCODE -ne 0) {
+              throw "Authenticode signing failed with exit code $LASTEXITCODE."
+            }
+          } finally {
+            if (Test-Path -LiteralPath $certPath) {
+              try {
+                $len = [int](Get-Item -LiteralPath $certPath).Length
+                if ($len -gt 0) {
+                  [IO.File]::WriteAllBytes($certPath, (New-Object byte[] $len))
+                }
+              } catch {}
+              Remove-Item -LiteralPath $certPath -Force -ErrorAction SilentlyContinue
+            }
+          }
 
       - name: Generate SHA-256 Checksum
         shell: pwsh

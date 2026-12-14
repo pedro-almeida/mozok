@@ -63,16 +63,44 @@
         return Math.round(((y + 1.0) / 23.0) * 100);
     }
 
-    function panYValueText(sliderVal) {
+    function getUiDict(lang) {
+        const i18n = global.MozokI18n;
+        if (i18n && i18n.UI_I18N) {
+            return i18n.UI_I18N[lang] || i18n.UI_I18N['pt-BR'] || {};
+        }
+        return {};
+    }
+
+    function panYValueText(sliderVal, lang = 'pt-BR') {
+        const dict = getUiDict(lang);
         const v = Number(sliderVal) || 0;
-        if (Math.abs(v) <= 8) return 'Encéfalo (centro)';
-        if (v > 8) return `Polo craniano (+${v}%)`;
-        return `Medula e SNP (${v}%)`;
+        if (Math.abs(v) <= 8) return dict.pan_y_center || 'Encéfalo (centro)';
+        if (v > 8) return (dict.pan_y_cranial || 'Polo craniano (+{val}%)').replace('{val}', String(v));
+        return (dict.pan_y_caudal || 'Medula e SNP ({val}%)').replace('{val}', String(v));
+    }
+
+    function formatDoiLinkElement(linkEl, doi, doiUrl) {
+        if (!linkEl) return;
+        linkEl.href = doiUrl;
+        linkEl.textContent = '';
+        const cleanDoi = String(doi || '').trim();
+        linkEl.appendChild(document.createTextNode('DOI: '));
+        const parts = cleanDoi.split('/');
+        parts.forEach((part, idx) => {
+            if (idx > 0) {
+                linkEl.appendChild(document.createTextNode('/'));
+                linkEl.appendChild(document.createElement('wbr'));
+            }
+            linkEl.appendChild(document.createTextNode(part));
+        });
+        linkEl.appendChild(document.createTextNode(' ↗'));
     }
 
     document.addEventListener('DOMContentLoaded', () => {
         const dataApi = global.MozokData;
         const i18nApi = global.MozokI18n;
+        const viewStateApi = global.MozokViewState;
+        const narrationApi = global.MozokNarration;
         if (!dataApi || !i18nApi) return;
 
         const {
@@ -81,11 +109,9 @@
             MOZOK_SCIENTIFIC_DOIS,
             MOZOK_PATHOLOGY_DOIS,
             PATHOLOGY_PROFILES,
-            NEURON_PARTS_META,
-            resolveStructureId,
-            resolvePathologyKey
+            NEURON_PARTS_META
         } = dataApi;
-        const { UI_I18N, loadLanguagePack } = i18nApi;
+        const { UI_I18N, loadLanguagePack, getPathologyStrings } = i18nApi;
 
         // DOM References
         const webglContainer = document.getElementById('webgl-container');
@@ -93,6 +119,8 @@
         const viewportOverlayEl = document.getElementById('viewport-status-overlay');
         const viewportStatusMsgEl = document.getElementById('viewport-status-message');
         const meshProgressPillEl = document.getElementById('mesh-progress-pill');
+        const statusToastEl = document.getElementById('mozok-status-toast');
+        const statusToastTextEl = document.getElementById('mozok-status-toast-text');
 
         const popupEl = document.getElementById('anatomical-popup-3d');
         const pinDotEl = document.getElementById('popup-pin-dot');
@@ -127,12 +155,23 @@
         const moreBtn = document.getElementById('btn-topbar-more');
         const moreMenu = document.getElementById('topbar-more-menu');
 
+        const subtitleBarEl = document.getElementById('mozok-subtitle-bar');
+        const subtitleTextEl = document.getElementById('mozok-subtitle-text');
+        const narrationStatusBadgeEl = document.getElementById('narration-status-badge');
+        const narrationTimeReadoutEl = document.getElementById('narration-time-readout');
+        const narrationProgressBarEl = document.getElementById('narration-progress-bar');
+        const narrationRateSelect = document.getElementById('narration-rate-select');
+        const narrationVolumeSlider = document.getElementById('narration-volume-slider');
+
         // App State
         let currentLang = 'pt-BR';
         const translationCache = new Map();
         const translatedListNames = {};
-        let currentAudio = null;
-        let activeSpeechId = 0;
+        let viewState = viewStateApi ? viewStateApi.createInitialState() : {
+            viewMode: 'EXTERNAL',
+            layers: { meninges: false, bodyShell: false },
+            isolatedId: null
+        };
 
         let isMicroMode = false;
         let activeCategory = 'ALL';
@@ -147,8 +186,8 @@
         let hypoxiaProgress = 0.0;
         let currentDiseaseKey = 'HEALTHY';
         let currentSeverity = 0.0;
-        let tourTimer = null;
-        let tourIndex = 0;
+        let currentSeverityTraceColor = '#34d399';
+        let statusToastTimer = null;
 
         // 3D Engine Handles (nullable when WebGL disabled/lost)
         let scene = null;
@@ -167,7 +206,7 @@
         const oscCanvas = document.getElementById('oscilloscope-canvas');
         const electro = new global.MozokElectrophysiology(oscCanvas);
         const fallback2D = new global.MozokFallback2D(fallbackStageEl, {
-            onSelectStructure: (id) => selectMacroStructure(id, true, true),
+            onSelectStructure: (id) => selectMacroStructure(id, true, global.innerWidth <= 1180),
             onRetryWebGL: () => initWebGLEngine()
         });
 
@@ -176,13 +215,45 @@
         let concicModuleApi = null;
         let researchModuleApi = null;
 
+        function dictNow() {
+            return UI_I18N[currentLang] || UI_I18N['pt-BR'];
+        }
+
+        function showStatusToast(message, durationMs = 5500) {
+            if (!statusToastEl || !statusToastTextEl || !message) return;
+            statusToastTextEl.textContent = message;
+            statusToastEl.hidden = false;
+            clearTimeout(statusToastTimer);
+            if (durationMs > 0) {
+                statusToastTimer = setTimeout(() => {
+                    statusToastEl.hidden = true;
+                }, durationMs);
+            }
+        }
+
+        document.getElementById('btn-close-status-toast')?.addEventListener('click', () => {
+            clearTimeout(statusToastTimer);
+            if (statusToastEl) statusToastEl.hidden = true;
+        });
+
+        function resetRightPanelScroll() {
+            if (!rightDrawer) return;
+            rightDrawer.scrollTop = 0;
+            if (typeof rightDrawer.scrollTo === 'function') {
+                try { rightDrawer.scrollTo({ top: 0, behavior: 'auto' }); } catch (_) {}
+            }
+        }
+
         // =====================================================================
         // HELPERS DE ACESSIBILIDADE PARA OVERLAYS E GAVETAS
         // =====================================================================
         function setPopupHiddenState(visible) {
-            popupVisible = !!visible;
+            // On desktop (>1180px), the right panel is permanently docked as the unified inspector;
+            // keep floating popup hidden on desktop to prevent duplication & 3D/scale overlap.
+            const effectiveVisible = Boolean(visible) && global.innerWidth <= 1180;
+            popupVisible = effectiveVisible;
             if (!popupEl) return;
-            if (visible) {
+            if (effectiveVisible) {
                 if (document.activeElement && document.activeElement !== document.body && !popupEl.contains(document.activeElement)) {
                     lastPopupTriggerEl = document.activeElement;
                 }
@@ -217,13 +288,30 @@
             }
         }
 
+        function positionTopbarMoreMenu() {
+            if (!moreMenu || moreMenu.hidden) return;
+            const topbarEl = document.querySelector('.topbar');
+            const topbarRect = topbarEl ? topbarEl.getBoundingClientRect() : null;
+            const topOffset = topbarRect ? Math.ceil(topbarRect.bottom + 8) : 72;
+            moreMenu.style.top = `${topOffset}px`;
+            if (global.innerWidth > 1180 && rightDrawer) {
+                const rightRect = rightDrawer.getBoundingClientRect();
+                const rightClearance = Math.max(16, Math.ceil(global.innerWidth - rightRect.left + 12));
+                moreMenu.style.right = `${rightClearance}px`;
+            } else {
+                moreMenu.style.right = '8px';
+            }
+        }
+
         function setTopbarMenuOpen(open) {
             if (!moreBtn || !moreMenu) return;
             moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
             moreMenu.hidden = !open;
             if (open) {
+                if (global.innerWidth <= 1180) closeMobileDrawers();
                 moreMenu.removeAttribute('inert');
                 moreMenu.classList.add('open');
+                positionTopbarMoreMenu();
             } else {
                 moreMenu.classList.remove('open');
                 moreMenu.setAttribute('inert', '');
@@ -251,6 +339,13 @@
                 } else {
                     navPanHud.setAttribute('inert', '');
                 }
+                document.body.classList.toggle('pan-hud-mobile-open', isMobileDrawerMode && navPanHud.classList.contains('mobile-visible'));
+            }
+            if (!isMobileDrawerMode && popupVisible) {
+                setPopupHiddenState(false);
+            }
+            if (moreMenu && !moreMenu.hidden) {
+                positionTopbarMoreMenu();
             }
         }
 
@@ -265,21 +360,34 @@
         // =====================================================================
         // CÂMERA & PAN (3D QUANDO ATIVO + ESPELHADO PARA 2D FALLBACK)
         // =====================================================================
+        let camAnimToken = 0;
+
+        function cancelCameraFlight() {
+            camAnimToken += 1;
+            if (camAnimId) {
+                cancelAnimationFrame(camAnimId);
+                camAnimId = null;
+            }
+        }
+
         function flyCameraTo(targetLookAt, targetCamPos, durationSec = 0.72) {
             if (!camera || !controls || !global.THREE) return;
-            if (camAnimId) cancelAnimationFrame(camAnimId);
+            cancelCameraFlight();
+            const myToken = camAnimToken;
             const startTarget = controls.target.clone();
             const startPos = camera.position.clone();
             const t0 = performance.now();
 
             function step(now) {
+                if (myToken !== camAnimToken) return;
                 const t = Math.min(1.0, (now - t0) / (durationSec * 1000));
                 const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
                 controls.target.lerpVectors(startTarget, targetLookAt, ease);
                 camera.position.lerpVectors(startPos, targetCamPos, ease);
                 controls.update();
                 syncPanSlidersFromWorld(controls.target.x, controls.target.y);
-                if (t < 1.0) {
+                evaluateContinuousMultiscaleZoom();
+                if (t < 1.0 && myToken === camAnimToken) {
                     camAnimId = requestAnimationFrame(step);
                 } else {
                     camAnimId = null;
@@ -289,17 +397,23 @@
         }
 
         function syncPanSlidersFromWorld(worldX, worldY) {
+            const dict = dictNow();
             lastPanX = Math.max(-8, Math.min(8, Number(worldX) || 0));
             lastWorldPanY = Math.max(-24, Math.min(6, Number(worldY) || -1.0));
             if (sliderPanX) {
                 sliderPanX.value = lastPanX.toFixed(1);
-                sliderPanX.setAttribute('aria-valuetext', `Eixo X ${lastPanX.toFixed(1)}`);
+                const xValTxt = Math.abs(lastPanX) < 0.05
+                    ? (dict.pan_center || 'Centro')
+                    : (dict.pan_x_valuetext || 'Eixo X {val}').replace('{val}', lastPanX.toFixed(1));
+                sliderPanX.setAttribute('aria-valuetext', xValTxt);
             }
             if (sliderPanY) {
                 const sVal = worldYToPanSlider(lastWorldPanY);
                 sliderPanY.value = String(sVal);
-                sliderPanY.setAttribute('aria-valuetext', panYValueText(sVal));
-                if (panYReadoutEl) panYReadoutEl.textContent = sVal === 0 ? 'Centro' : (sVal > 0 ? `+${sVal}%` : `${sVal}%`);
+                sliderPanY.setAttribute('aria-valuetext', panYValueText(sVal, currentLang));
+                if (panYReadoutEl) {
+                    panYReadoutEl.textContent = sVal === 0 ? (dict.pan_center || 'Centro') : (sVal > 0 ? `+${sVal}%` : `${sVal}%`);
+                }
             }
             if (runtime.fallback2dActive) {
                 fallback2D.setTransform(lastPanX, lastWorldPanY, scaleSliderToZoom(scaleSlider ? scaleSlider.value : 18));
@@ -348,27 +462,102 @@
         global.setPanTargetXY = setPanTargetXY;
 
         // =====================================================================
-        // VLIBRAS + LEGENDAS + SÍNTESE DE VOZ (ZERO BLOQUEIO NO CARREGAMENTO)
+        // VLIBRAS + LEGENDAS + NARRAÇÃO ACESSÍVEL (WEB SPEECH + ÁUDIO ESTÁTICO)
         // =====================================================================
+        function syncNarrationTriggerButtons(isPlaying) {
+            const dict = dictNow();
+            const btnPop = document.getElementById('btn-popup-narrate');
+            const btnCard = document.getElementById('btn-narrate-card');
+            const stopLabel = dict.btn_stop_narration || '⏹ Parar';
+            if (btnPop) btnPop.textContent = isPlaying ? stopLabel : (dict.btn_narrate || '🔊 Narrar');
+            if (btnCard) btnCard.textContent = isPlaying ? stopLabel : (dict.btn_narrate_card || '🔊 Narrar Ficha');
+        }
+
+        function renderNarrationUI(nState) {
+            const dict = dictNow();
+            const isPlaying = nState.status === 'playing';
+            syncNarrationTriggerButtons(isPlaying);
+
+            if (!subtitleBarEl) return;
+            if (!nState.captionsVisible || !nState.captionText) {
+                subtitleBarEl.classList.remove('visible');
+                subtitleBarEl.hidden = true;
+                return;
+            }
+
+            subtitleBarEl.hidden = false;
+            subtitleBarEl.classList.add('visible');
+
+            if (subtitleTextEl) {
+                subtitleTextEl.textContent = nState.captionText;
+            }
+
+            if (narrationStatusBadgeEl) {
+                narrationStatusBadgeEl.dataset.status = nState.status;
+                let statusText = dict.narration_status_stopped || 'Interrompido';
+                if (nState.status === 'playing') {
+                    statusText = nState.voiceName
+                        ? `${dict.narration_status_playing || 'Reproduzindo'} (${nState.voiceName})`
+                        : (dict.narration_status_playing || 'Reproduzindo');
+                } else if (nState.status === 'finished') {
+                    statusText = dict.narration_status_finished || 'Concluído';
+                } else if (nState.status === 'unavailable') {
+                    statusText = dict.narration_status_unavailable || 'Síntese de voz indisponível neste navegador — legendas acessíveis ativas.';
+                } else if (nState.status === 'no-voice') {
+                    statusText = dict.narration_status_no_voice || 'Nenhuma voz compatível com este idioma no sistema — legendas acessíveis ativas.';
+                }
+                narrationStatusBadgeEl.textContent = statusText;
+            }
+
+            if (narrationTimeReadoutEl && narrationApi) {
+                if (nState.engine === 'audio' && Number.isFinite(nState.durationSec)) {
+                    narrationTimeReadoutEl.textContent = `${narrationApi.formatTimeSec(nState.currentTimeSec || 0)} / ${narrationApi.formatTimeSec(nState.durationSec)}`;
+                } else if (nState.engine === 'speech' && nState.status === 'playing') {
+                    narrationTimeReadoutEl.textContent = `${dict.narration_duration_synth || 'Síntese ao vivo'} • ${nState.progressPercent}%`;
+                } else if (nState.status === 'finished') {
+                    narrationTimeReadoutEl.textContent = '100%';
+                } else {
+                    narrationTimeReadoutEl.textContent = '';
+                }
+            }
+
+            if (narrationProgressBarEl) {
+                narrationProgressBarEl.value = Math.max(0, Math.min(100, Number(nState.progressPercent) || 0));
+            }
+        }
+
+        const narration = narrationApi
+            ? narrationApi.createController({ onStateChange: renderNarrationUI })
+            : null;
+        global.MozokNarrationController = narration;
+
+        function stopAllNarration(opts = { hideCaptions: true }) {
+            clearTimeout(global._subTimeout);
+            if (narration) {
+                narration.stop(opts);
+            } else {
+                if ('speechSynthesis' in global) {
+                    try { global.speechSynthesis.cancel(); } catch (_) {}
+                }
+                if (opts.hideCaptions !== false && subtitleBarEl) {
+                    subtitleBarEl.classList.remove('visible');
+                    subtitleBarEl.hidden = true;
+                }
+                syncNarrationTriggerButtons(false);
+            }
+        }
+
         function mozokTriggerVLibras(text) {
             if (!text) return;
-            const cleanText = text
-                .replace(/<[^>]*>/g, '')
-                .replace(/^(Narrate|Narra|Narre)[^:]*:\s*/i, '')
-                .trim();
+            const cleanText = narrationApi ? narrationApi.sanitizeSpeechText(text) : String(text).replace(/<[^>]*>/g, '').trim();
             if (!cleanText) return;
 
-            const subBar = document.getElementById('mozok-subtitle-bar');
-            const subText = document.getElementById('mozok-subtitle-text');
-            if (subBar && subText) {
-                subText.textContent = cleanText;
-                subBar.hidden = false;
-                subBar.classList.add('visible');
-                clearTimeout(global._subTimeout);
-                global._subTimeout = setTimeout(() => {
-                    subBar.classList.remove('visible');
-                    subBar.hidden = true;
-                }, Math.max(6000, cleanText.length * 65));
+            if (!narration || !narration.getState().captionsVisible) {
+                if (subtitleBarEl && subtitleTextEl) {
+                    subtitleTextEl.textContent = cleanText;
+                    subtitleBarEl.hidden = false;
+                    subtitleBarEl.classList.add('visible');
+                }
             }
 
             try {
@@ -400,7 +589,7 @@
                     return true;
                 }
             } catch (_) {
-                mozokTriggerVLibras('VLibras externo indisponível offline. Legendas acessíveis ativas.');
+                showStatusToast(dictNow().vlibras_offline_msg || 'VLibras externo indisponível offline. Legendas acessíveis ativas.');
             }
             return false;
         }
@@ -426,7 +615,7 @@
                     if (vwBtn && vwWrapper && !vwWrapper.classList.contains('active')) {
                         vwBtn.click();
                     }
-                    const curSubtitle = document.getElementById('mozok-subtitle-text')?.textContent;
+                    const curSubtitle = subtitleTextEl ? subtitleTextEl.textContent : '';
                     if (curSubtitle) mozokTriggerVLibras(curSubtitle);
                 } catch (_) {}
             } else {
@@ -452,7 +641,8 @@
                     badge: cached.badge || meta.badge,
                     summary: cached.summary || meta.summary,
                     clinical: cached.clinical || meta.clinical,
-                    functions: (cached.functions && cached.functions.length) ? cached.functions : (meta.functions || [])
+                    functions: (cached.functions && cached.functions.length) ? cached.functions : (meta.functions || []),
+                    neurotransmitters: (cached.neurotransmitters && cached.neurotransmitters.length) ? cached.neurotransmitters : (meta.neurotransmitters || [])
                 };
                 translationCache.set(cacheKey, tr);
                 return tr;
@@ -462,49 +652,23 @@
 
         async function speakText(text, lang = currentLang, itemId = null) {
             if (!text) return false;
-            const cleanText = text.replace(/^(Narrate|Narra|Narre)[^:]*:\s*/i, '').trim();
-            const thisSpeechId = ++activeSpeechId;
-            mozokTriggerVLibras(cleanText);
+            const cleanText = narrationApi ? narrationApi.sanitizeSpeechText(text) : String(text).trim();
+            if (!cleanText) return false;
 
-            if (currentAudio) {
-                try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (_) {}
-                currentAudio = null;
-            }
-            if ('speechSynthesis' in global) {
-                try { global.speechSynthesis.cancel(); } catch (_) {}
-            }
-
-            const playAndWait = (audioObj) => new Promise((resolve) => {
-                let settled = false;
-                const done = () => { if (!settled) { settled = true; resolve(true); } };
-                audioObj.onended = done;
-                audioObj.onerror = () => { if (!settled) { settled = true; resolve(false); } };
-                audioObj.play().catch(() => { if (!settled) { settled = true; resolve(false); } });
-            });
+            if (vlibrasActive) mozokTriggerVLibras(cleanText);
 
             const skipStaticIds = new Set(['HIPPOCAMPUS', 'NEURON_SYNAPSE']);
-            if (itemId && !skipStaticIds.has(itemId)) {
-                const staticMp3Url = `./assets/audio/${encodeURIComponent(lang)}/${encodeURIComponent(itemId)}.mp3`;
-                const audio = new Audio(staticMp3Url);
-                if (thisSpeechId !== activeSpeechId) return false;
-                currentAudio = audio;
-                const ok = await playAndWait(audio);
-                if (ok) return true;
-            }
+            const staticMp3Url = (itemId && !skipStaticIds.has(itemId))
+                ? `./assets/audio/${encodeURIComponent(lang)}/${encodeURIComponent(itemId)}.mp3`
+                : null;
 
-            if (thisSpeechId === activeSpeechId && 'speechSynthesis' in global) {
-                return new Promise((resolve) => {
-                    try {
-                        const utter = new SpeechSynthesisUtterance(cleanText);
-                        utter.lang = lang;
-                        utter.rate = 1.03;
-                        utter.onend = () => resolve(true);
-                        utter.onerror = () => resolve(false);
-                        global.speechSynthesis.speak(utter);
-                    } catch (_) {
-                        resolve(false);
-                    }
+            if (narration) {
+                const result = await narration.speak({
+                    text: cleanText,
+                    lang,
+                    audioUrl: staticMp3Url
                 });
+                return Boolean(result && result.ok);
             }
             return false;
         }
@@ -515,83 +679,145 @@
                 : (ontologyMap.get(selectedStructureId) || MOZOK_ONTOLOGY[0]);
             if (!rawMeta) return false;
             const meta = (currentLang !== 'pt-BR') ? await getTranslatedMetadata(rawMeta, currentLang) : rawMeta;
-            const clinicalPrefix = (currentLang === 'pt-BR') ? 'Correlação clínica: ' :
-                (currentLang === 'es-ES') ? 'Correlación clínica: ' :
-                (currentLang === 'it-IT') ? 'Correlazione clinica: ' :
-                (currentLang === 'uk-UA') ? 'Клінічна кореляція: ' : 'Clinical correlation: ';
+            const clinicalPrefix = dictNow().clinical_prefix || 'Correlação clínica: ';
             return await speakText(`${meta.name}. ${meta.summary} ${clinicalPrefix}${meta.clinical}`, currentLang, rawMeta.id);
         }
 
         async function toggleNarrateCurrentSelection() {
-            const btnPop = document.getElementById('btn-popup-narrate');
-            const btnCard = document.getElementById('btn-narrate-card');
-            if (currentAudio || ('speechSynthesis' in global && global.speechSynthesis.speaking)) {
-                activeSpeechId++;
-                if (currentAudio) {
-                    try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (_) {}
-                    currentAudio = null;
-                }
-                if ('speechSynthesis' in global) global.speechSynthesis.cancel();
-                const sb = document.getElementById('mozok-subtitle-bar');
-                if (sb) { sb.classList.remove('visible'); sb.hidden = true; }
-                const dict = UI_I18N[currentLang] || UI_I18N['pt-BR'];
-                if (btnPop) btnPop.textContent = dict.btn_narrate || '🔊 Narrar';
-                if (btnCard) btnCard.textContent = dict.btn_narrate_card || '🔊 Narrar Ficha';
+            if (narration && narration.isActive()) {
+                stopAllNarration({ hideCaptions: true });
                 return;
             }
-            if (btnPop) btnPop.textContent = '⏹ Parar';
-            if (btnCard) btnCard.textContent = '⏹ Parar';
-            try {
-                await narrateCurrentSelection();
-            } finally {
-                const dict = UI_I18N[currentLang] || UI_I18N['pt-BR'];
-                if (btnPop) btnPop.textContent = dict.btn_narrate || '🔊 Narrar';
-                if (btnCard) btnCard.textContent = dict.btn_narrate_card || '🔊 Narrar Ficha';
-            }
+            await narrateCurrentSelection();
         }
 
         global.narrateAboutModal = function () {
-            const dict = UI_I18N[currentLang] || UI_I18N['pt-BR'];
-            const narration = dict.about_tts_narration || UI_I18N['pt-BR'].about_tts_narration;
-            speakText(narration, currentLang, 'ABOUT_MOZOK');
+            const dict = dictNow();
+            const narrationText = dict.about_tts_narration || UI_I18N['pt-BR'].about_tts_narration;
+            speakText(narrationText, currentLang, 'ABOUT_MOZOK');
         };
 
-        // =====================================================================
-        // HUD CLÍNICO, POP-UP FLUTUANTE E LISTA ONTOLÓGICA (45/45)
-        // =====================================================================
-        function renderHUDFields(meta, showFloatingPopup = false) {
-            if (!meta) return;
+        document.getElementById('btn-narrate-about')?.addEventListener('click', () => {
+            global.narrateAboutModal();
+        });
 
-            document.getElementById('card-category-badge').textContent = meta.badge || meta.category;
-            document.getElementById('card-title').textContent = meta.name;
-            document.getElementById('card-latin').textContent = meta.latin;
-            document.getElementById('card-summary').textContent = meta.summary;
-            document.getElementById('card-clinical').textContent = meta.clinical;
+        document.getElementById('mozok-subtitle-close')?.addEventListener('click', () => {
+            voiceEnabled = false;
+            const btnVoice = document.getElementById('btn-voice');
+            if (btnVoice) {
+                btnVoice.classList.remove('active');
+                btnVoice.setAttribute('aria-pressed', 'false');
+            }
+            stopAllNarration({ hideCaptions: true });
+        });
 
+        document.getElementById('btn-narration-stop')?.addEventListener('click', () => {
+            voiceEnabled = false;
+            const btnVoice = document.getElementById('btn-voice');
+            if (btnVoice) {
+                btnVoice.classList.remove('active');
+                btnVoice.setAttribute('aria-pressed', 'false');
+            }
+            stopAllNarration({ hideCaptions: true });
+        });
+
+        document.getElementById('btn-narration-repeat')?.addEventListener('click', () => {
+            if (narration && narration.getState().lastPayload) {
+                narration.repeat();
+            } else {
+                narrateCurrentSelection();
+            }
+        });
+
+        if (narrationRateSelect) {
+            narrationRateSelect.addEventListener('change', (e) => {
+                if (narration) narration.setRate(parseFloat(e.target.value) || 1.0);
+            });
+        }
+
+        if (narrationVolumeSlider) {
+            narrationVolumeSlider.addEventListener('input', (e) => {
+                const v = parseFloat(e.target.value);
+                if (narration) narration.setVolume(Number.isFinite(v) ? v : 1.0);
+                narrationVolumeSlider.setAttribute('aria-valuetext', `${Math.round((Number.isFinite(v) ? v : 1) * 100)}%`);
+            });
+        }
+
+        // =====================================================================
+        // UNIFIED VIEW MODEL + HUD CLÍNICO + LISTA ONTOLÓGICA (45/45)
+        // =====================================================================
+        function buildSelectionViewModel(meta) {
             const doiInfo = (meta.doi && meta.citation)
                 ? { doi: meta.doi, citation: meta.citation }
                 : (MOZOK_SCIENTIFIC_DOIS[meta.id] || { doi: '10.1016/j.neuroimage.2009.04.041', citation: 'Fonov, V. et al. NeuroImage 54, 313–327 (2011).' });
-            const doiUrl = `https://doi.org/${doiInfo.doi}`;
+            return {
+                id: meta.id,
+                badge: meta.badge || meta.category,
+                name: meta.name,
+                latin: meta.latin,
+                summary: meta.summary,
+                clinical: meta.clinical,
+                functions: meta.functions || [],
+                neurotransmitters: meta.neurotransmitters || [],
+                doi: doiInfo.doi,
+                doiUrl: `https://doi.org/${doiInfo.doi}`,
+                citation: doiInfo.citation
+            };
+        }
 
-            const cardDoiLink = document.getElementById('card-doi-link');
+        function syncIsolateAndDiveButtons() {
+            const dict = dictNow();
+            const isoBtn = document.getElementById('btn-isolate-piece');
+            const diveBtn = document.getElementById('btn-card-dive');
+            if (isMicroMode) {
+                const fireText = dict.btn_fire_pulse || '⚡ Disparar Pulso';
+                const backText = dict.btn_back_cns || '🧠 Voltar ao SNC';
+                if (btnPopupIsolate) btnPopupIsolate.textContent = fireText;
+                if (isoBtn) {
+                    isoBtn.textContent = dict.btn_isolate_piece || '🧩 Isolar Peça 3D';
+                    isoBtn.classList.remove('active');
+                    isoBtn.setAttribute('aria-pressed', 'false');
+                }
+                if (btnPopupMicro) btnPopupMicro.textContent = backText;
+                if (diveBtn) diveBtn.textContent = backText;
+            } else {
+                const isIso = Boolean(viewState.isolatedId && viewState.isolatedId === selectedStructureId);
+                const showAllText = dict.btn_show_all || '🔄 Mostrar Tudo';
+                const isolateText = dict.btn_isolate_piece || '🧩 Isolar Peça 3D';
+                if (btnPopupIsolate) btnPopupIsolate.textContent = isIso ? showAllText : isolateText;
+                if (isoBtn) {
+                    isoBtn.textContent = isIso ? showAllText : isolateText;
+                    isoBtn.classList.toggle('active', isIso);
+                    isoBtn.setAttribute('aria-pressed', isIso ? 'true' : 'false');
+                }
+                const diveText = dict.btn_card_dive || '🔬 Ver Neurônios';
+                if (btnPopupMicro) btnPopupMicro.textContent = diveText;
+                if (diveBtn) diveBtn.textContent = diveText;
+            }
+        }
+
+        function renderHUDFields(meta, showFloatingPopup = false) {
+            if (!meta) return;
+            const vm = buildSelectionViewModel(meta);
+
+            document.getElementById('card-category-badge').textContent = vm.badge;
+            document.getElementById('card-title').textContent = vm.name;
+            document.getElementById('card-latin').textContent = vm.latin;
+            document.getElementById('card-summary').textContent = vm.summary;
+            document.getElementById('card-clinical').textContent = vm.clinical;
+
+            // Single source of truth for Structure DOI in BOTH Right Panel and Popup
+            formatDoiLinkElement(document.getElementById('card-doi-link'), vm.doi, vm.doiUrl);
             const cardDoiCit = document.getElementById('card-doi-citation');
-            if (cardDoiLink) {
-                cardDoiLink.href = doiUrl;
-                cardDoiLink.textContent = `DOI: ${doiInfo.doi} ↗`;
-            }
-            if (cardDoiCit) cardDoiCit.textContent = doiInfo.citation;
+            if (cardDoiCit) cardDoiCit.textContent = vm.citation;
 
-            const popupDoiLink = document.getElementById('popup-doi-link');
+            formatDoiLinkElement(document.getElementById('popup-doi-link'), vm.doi, vm.doiUrl);
             const popupDoiCit = document.getElementById('popup-doi-citation');
-            if (popupDoiLink) {
-                popupDoiLink.href = doiUrl;
-                popupDoiLink.textContent = `DOI: ${doiInfo.doi} ↗`;
-            }
-            if (popupDoiCit) popupDoiCit.textContent = doiInfo.citation;
+            if (popupDoiCit) popupDoiCit.textContent = vm.citation;
 
             const fnList = document.getElementById('card-functions');
             fnList.innerHTML = '';
-            (meta.functions || []).forEach((fn) => {
+            vm.functions.forEach((fn) => {
                 const li = document.createElement('li');
                 li.textContent = fn;
                 fnList.appendChild(li);
@@ -599,65 +825,34 @@
 
             const ntRow = document.getElementById('card-neurotransmitters');
             ntRow.innerHTML = '';
-            (meta.neurotransmitters || []).forEach((nt) => {
+            vm.neurotransmitters.forEach((nt) => {
                 const chip = document.createElement('span');
                 chip.className = 'nt-chip';
                 chip.textContent = nt;
                 ntRow.appendChild(chip);
             });
 
-            popupBadgeEl.textContent = meta.badge || meta.category;
-            popupTitleEl.textContent = meta.name;
-            popupLatinEl.textContent = meta.latin;
-            popupSummaryEl.textContent = meta.summary;
+            popupBadgeEl.textContent = vm.badge;
+            popupTitleEl.textContent = vm.name;
+            popupLatinEl.textContent = vm.latin;
+            popupSummaryEl.textContent = vm.summary;
 
             popupTagsEl.innerHTML = '';
-            (meta.neurotransmitters || []).slice(0, 3).forEach((nt) => {
+            vm.neurotransmitters.slice(0, 3).forEach((nt) => {
                 const tag = document.createElement('span');
                 tag.className = 'popup-tag';
                 tag.textContent = nt;
                 popupTagsEl.appendChild(tag);
             });
 
-            const hudDict = UI_I18N[currentLang] || UI_I18N['pt-BR'];
-            if (isMicroMode) {
-                btnPopupIsolate.textContent = (currentLang === 'pt-BR') ? '⚡ Disparar Pulso' : '⚡ Fire Pulse';
-                const backText = (currentLang === 'pt-BR') ? '🧠 Voltar ao SNC' : '🧠 Back to CNS';
-                btnPopupMicro.textContent = backText;
-                document.getElementById('btn-card-dive').textContent = backText;
-            } else {
-                const isIso = cnsAnatomy && cnsAnatomy.isolatedId === selectedStructureId;
-                const showAllText = (currentLang === 'pt-BR') ? '🔄 Mostrar Tudo' : '🔄 Show All';
-                const isolateText = hudDict.btn_isolate || '🧩 Isolar Peça 3D';
-                btnPopupIsolate.textContent = isIso ? showAllText : isolateText;
-                document.getElementById('btn-isolate-piece').textContent = isIso ? showAllText : isolateText;
-                const diveText = hudDict.btn_dive || '🔬 Ver Neurônios';
-                btnPopupMicro.textContent = diveText;
-                document.getElementById('btn-card-dive').textContent = diveText;
-            }
-
+            syncIsolateAndDiveButtons();
             setPopupHiddenState(showFloatingPopup);
         }
 
         async function updateHUDAndPopup(rawMeta, showFloatingPopup = false) {
             if (!rawMeta) return;
-            if (currentLang !== 'pt-BR') {
-                const pack = await loadLanguagePack(currentLang);
-                if (pack && pack[rawMeta.id]) {
-                    const cached = pack[rawMeta.id];
-                    const trMeta = {
-                        ...rawMeta,
-                        name: cached.name || rawMeta.name,
-                        badge: cached.badge || rawMeta.badge,
-                        summary: cached.summary || rawMeta.summary,
-                        clinical: cached.clinical || rawMeta.clinical,
-                        functions: (cached.functions && cached.functions.length) ? cached.functions : (rawMeta.functions || [])
-                    };
-                    renderHUDFields(trMeta, showFloatingPopup);
-                    return;
-                }
-            }
-            renderHUDFields(rawMeta, showFloatingPopup);
+            const trMeta = (currentLang !== 'pt-BR') ? await getTranslatedMetadata(rawMeta, currentLang) : rawMeta;
+            renderHUDFields(trMeta, showFloatingPopup);
         }
 
         function renderStructureList() {
@@ -665,24 +860,31 @@
             const searchInput = document.getElementById('search-input');
             const searchVal = (searchInput ? searchInput.value : '').trim().toLowerCase();
             listEl.innerHTML = '';
+            const langMap = (currentLang !== 'pt-BR' && translatedListNames[currentLang]) ? translatedListNames[currentLang] : null;
 
             const filtered = MOZOK_ONTOLOGY.filter((item) => {
                 const catOk = (activeCategory === 'ALL') || (item.category === activeCategory);
-                const searchOk = !searchVal ||
+                if (!searchVal) return catOk;
+                const trItem = langMap && langMap[item.id];
+                const searchOk =
                     item.name.toLowerCase().includes(searchVal) ||
                     item.latin.toLowerCase().includes(searchVal) ||
                     item.summary.toLowerCase().includes(searchVal) ||
-                    item.clinical.toLowerCase().includes(searchVal);
+                    item.clinical.toLowerCase().includes(searchVal) ||
+                    (trItem && (
+                        (trItem.name && trItem.name.toLowerCase().includes(searchVal)) ||
+                        (trItem.summary && trItem.summary.toLowerCase().includes(searchVal)) ||
+                        (trItem.clinical && trItem.clinical.toLowerCase().includes(searchVal))
+                    ));
                 return catOk && searchOk;
             });
 
             document.getElementById('structure-count-pill').textContent = `${filtered.length} / ${MOZOK_ONTOLOGY.length}`;
-            const langMap = (currentLang !== 'pt-BR' && translatedListNames[currentLang]) ? translatedListNames[currentLang] : null;
 
             if (filtered.length === 0) {
                 const emptyState = document.createElement('div');
                 emptyState.className = 'atlas-empty-state';
-                emptyState.textContent = 'Nenhuma estrutura encontrada para este filtro ou busca.';
+                emptyState.textContent = dictNow().atlas_empty_state || 'Nenhuma estrutura encontrada para este filtro ou busca.';
                 listEl.appendChild(emptyState);
                 return;
             }
@@ -721,56 +923,53 @@
                 card.appendChild(latinDiv);
                 card.addEventListener('click', () => {
                     lastPopupTriggerEl = card;
-                    selectMacroStructure(item.id, true, true);
+                    // On desktop right panel is always visible; keep floating popup hidden to avoid overlap/duplication.
+                    selectMacroStructure(item.id, true, false);
                     if (global.innerWidth <= 1180) closeMobileDrawers();
                 });
                 listEl.appendChild(card);
             });
         }
 
-        function setActiveTopViewBtn(activeBtnId) {
-            const hudDict = UI_I18N[currentLang] || UI_I18N['pt-BR'];
-            const isoTxt = hudDict.btn_isolate || '🧩 Isolar Peça 3D';
-            const isoBtn = document.getElementById('btn-isolate-piece');
-            if (isoBtn) {
-                isoBtn.classList.remove('active');
-                isoBtn.textContent = isoTxt;
-            }
-            if (!isMicroMode && btnPopupIsolate) {
-                btnPopupIsolate.textContent = isoTxt;
-            }
-            ['btn-view-external', 'btn-view-xray', 'btn-view-vascular', 'btn-view-micro'].forEach((id) => {
+        function syncViewAndLayerUI() {
+            if (!viewStateApi) return;
+            const states = viewStateApi.getButtonStates(viewState);
+            Object.keys(states).forEach((id) => {
                 const el = document.getElementById(id);
-                if (el) {
-                    const active = id === activeBtnId;
-                    el.classList.toggle('active', active);
-                    el.setAttribute('aria-pressed', active ? 'true' : 'false');
-                }
+                if (!el) return;
+                el.classList.toggle('active', states[id].active);
+                el.setAttribute('aria-pressed', states[id].ariaPressed);
             });
+            if (mobBtnNeurons) {
+                const isMicro = viewState.viewMode === 'MICROCOSMOS';
+                mobBtnNeurons.classList.toggle('active', isMicro);
+                mobBtnNeurons.setAttribute('aria-pressed', isMicro ? 'true' : 'false');
+            }
+            syncIsolateAndDiveButtons();
         }
 
-        function selectMacroStructure(structureId, focusCamera = true, showFloatingPopup = true) {
+        function selectMacroStructure(structureId, focusCamera = true, showFloatingPopup = false) {
             userWheelZoomActive = false;
             const meta = ontologyMap.get(structureId);
             if (!meta) return;
             selectedStructureId = structureId;
 
             if (isMicroMode) {
-                setMicrocosmosMode(false);
+                setMicrocosmosMode(false, { skipCameraFly: true });
             }
 
             if (cnsAnatomy) {
                 cnsAnatomy.selectStructure(structureId);
-                const btnMeninges = document.getElementById('btn-meninges');
-                if (btnMeninges) {
-                    btnMeninges.classList.toggle('active', !!cnsAnatomy.meningesVisible);
-                    btnMeninges.setAttribute('aria-pressed', cnsAnatomy.meningesVisible ? 'true' : 'false');
+                if (viewStateApi && cnsAnatomy.meningesVisible !== viewState.layers.meninges) {
+                    viewState = viewStateApi.toggleLayer(viewState, 'meninges', Boolean(cnsAnatomy.meningesVisible));
                 }
             }
             if (runtime.fallback2dActive) {
                 fallback2D.setSelectedStructure(structureId);
             }
 
+            syncViewAndLayerUI();
+            resetRightPanelScroll();
             updateHUDAndPopup(meta, showFloatingPopup);
 
             document.querySelectorAll('.structure-item').forEach((el) => {
@@ -794,17 +993,21 @@
 
             if (voiceEnabled) {
                 narrateCurrentSelection();
-            } else if (vlibrasActive) {
-                mozokTriggerVLibras(`${meta.name}. ${meta.summary}`);
+            } else {
+                stopAllNarration({ hideCaptions: true });
+                if (vlibrasActive) {
+                    mozokTriggerVLibras(`${meta.name}. ${meta.summary}`);
+                }
             }
         }
 
-        function selectNeuronSubPart(partId, focusCamera = true, showFloatingPopup = true) {
+        function selectNeuronSubPart(partId, focusCamera = true, showFloatingPopup = false) {
             selectedNeuronPartId = partId;
             if (neuralMicro) neuralMicro.selectedPartId = partId;
             const meta = (neuralMicro && typeof neuralMicro.getPartMetadata === 'function')
                 ? neuralMicro.getPartMetadata(partId)
                 : (NEURON_PARTS_META[partId] || NEURON_PARTS_META['NEURON_SOMA']);
+            resetRightPanelScroll();
             updateHUDAndPopup(meta, showFloatingPopup);
 
             document.querySelectorAll('.neuron-part-btn').forEach((btn) => {
@@ -822,8 +1025,11 @@
 
             if (voiceEnabled) {
                 narrateCurrentSelection();
-            } else if (vlibrasActive && meta) {
-                mozokTriggerVLibras(`${meta.name}. ${meta.summary}`);
+            } else {
+                stopAllNarration({ hideCaptions: true });
+                if (vlibrasActive && meta) {
+                    mozokTriggerVLibras(`${meta.name}. ${meta.summary}`);
+                }
             }
         }
 
@@ -834,7 +1040,7 @@
 
             neuralMicroLoading = (async () => {
                 if (meshProgressPillEl) {
-                    meshProgressPillEl.textContent = '🔬 Carregando conectoma neural Camada V...';
+                    meshProgressPillEl.textContent = dictNow().status_micro_loading || '🔬 Carregando conectoma neural Camada V...';
                     meshProgressPillEl.hidden = false;
                 }
                 await loadScriptOnce('./js/neural-microcosmos-3d.js');
@@ -872,7 +1078,8 @@
                 return sevApi.classifySeverity(
                     Number.isFinite(num) ? rawSeverity : 75,
                     diseaseKey,
-                    isUnit
+                    isUnit,
+                    currentLang
                 );
             }
             const key = String(diseaseKey || 'HEALTHY').toUpperCase();
@@ -885,6 +1092,8 @@
                     badgeLabel: 'FISIOLÓGICO',
                     severityText: '0% (Basal)',
                     color: '#34d399',
+                    barColor: '#34d399',
+                    traceColor: '#34d399',
                     isHealthy: true,
                     sliderDisabled: true,
                     restoreDisabled: true
@@ -895,7 +1104,7 @@
                 : Math.round(Math.max(0, Math.min(100, Number.isFinite(num) ? num : 75)));
             const tier = pct >= 70 ? 'critical' : (pct >= 40 ? 'warning' : 'healthy');
             const badgeLabel = tier === 'critical' ? 'CRÍTICO' : (tier === 'warning' ? 'ALERTA' : 'LEVE / ESTÁVEL');
-            const color = tier === 'critical' ? '#fb7185' : (tier === 'warning' ? '#fde047' : '#34d399');
+            const color = tier === 'critical' ? '#fb7185' : (tier === 'warning' ? '#facc15' : '#34d399');
             return {
                 diseaseKey: key,
                 percent: pct,
@@ -904,46 +1113,186 @@
                 badgeLabel,
                 severityText: `${pct}%`,
                 color,
+                barColor: color,
+                traceColor: color,
                 isHealthy: false,
                 sliderDisabled: false,
                 restoreDisabled: false
             };
         }
 
-        async function setMicrocosmosMode(enable) {
-            isMicroMode = !!enable;
-            if (enable && renderer) {
+        async function setMicrocosmosMode(enable, opts = {}) {
+            const wantEnable = !!enable;
+            const targetMacroMode = opts.targetMacroMode || 'EXTERNAL';
+            const skipCameraFly = Boolean(opts.skipCameraFly);
+
+            if (viewStateApi) {
+                viewState = viewStateApi.setViewMode(viewState, wantEnable ? 'MICROCOSMOS' : targetMacroMode);
+            }
+            isMicroMode = wantEnable;
+            syncViewAndLayerUI();
+
+            if (wantEnable && renderer) {
                 await ensureNeuralMicroLoaded();
+                // Abort if user switched back to a macro mode while loading
+                if (!isMicroMode) return;
             }
 
-            if (cnsAnatomy) cnsAnatomy.rootGroup.visible = !enable;
-            if (neuralMicro) neuralMicro.setVisible(enable, selectedStructureId);
+            if (cnsAnatomy) {
+                cnsAnatomy.rootGroup.visible = !wantEnable;
+                if (wantEnable) {
+                    cnsAnatomy.setMeningesVisible(false);
+                    if (typeof cnsAnatomy.setBodyShellVisible === 'function') {
+                        cnsAnatomy.setBodyShellVisible(false);
+                    }
+                }
+            }
+            if (neuralMicro) neuralMicro.setVisible(wantEnable, selectedStructureId);
 
-            document.getElementById('neuron-parts-bar').classList.toggle('visible', enable);
-            document.getElementById('btn-view-micro').classList.toggle('active', enable);
-            document.getElementById('btn-view-micro').setAttribute('aria-pressed', enable ? 'true' : 'false');
+            const neuronBar = document.getElementById('neuron-parts-bar');
+            if (neuronBar) neuronBar.classList.toggle('visible', wantEnable);
 
             const curDisease = pathologySelect ? pathologySelect.value : 'HEALTHY';
             const curSev = resolvePathologySeverityState(curDisease, pathologySeveritySlider ? pathologySeveritySlider.value : 75).normalized;
 
-            if (enable) {
-                setActiveTopViewBtn('btn-view-micro');
+            if (wantEnable) {
                 selectNeuronSubPart(selectedNeuronPartId || 'NEURON_SOMA', false, false);
                 if (neuralMicro) neuralMicro.setPathologySimulation(curDisease, curSev);
-                if (camera && controls && global.THREE) {
+                if (!skipCameraFly && camera && controls && global.THREE) {
                     flyCameraTo(new global.THREE.Vector3(0.0, 0.5, 0.0), new global.THREE.Vector3(0.0, 1.5, 22.5), 0.75);
                 }
             } else {
-                setActiveTopViewBtn('btn-view-external');
+                const macroMode = viewState.viewMode === 'MICROCOSMOS' ? 'EXTERNAL' : viewState.viewMode;
                 if (cnsAnatomy) {
-                    cnsAnatomy.setViewMode('EXTERNAL');
+                    cnsAnatomy.setViewMode(macroMode);
+                    cnsAnatomy.setMeningesVisible(Boolean(viewState.layers && viewState.layers.meninges));
+                    if (typeof cnsAnatomy.setBodyShellVisible === 'function') {
+                        cnsAnatomy.setBodyShellVisible(Boolean(viewState.layers && viewState.layers.bodyShell));
+                    }
                     cnsAnatomy.setPathologySimulation(curDisease, curSev);
                 }
                 const meta = ontologyMap.get(selectedStructureId) || MOZOK_ONTOLOGY[0];
+                resetRightPanelScroll();
                 updateHUDAndPopup(meta, false);
-                if (camera && controls && global.THREE) {
+                if (!skipCameraFly && camera && controls && global.THREE) {
                     flyCameraTo(new global.THREE.Vector3(0, -1.0, 0), new global.THREE.Vector3(0, 1.5, getDefaultCameraZ()), 0.75);
                 }
+            }
+
+            syncViewAndLayerUI();
+            if (camera && controls) {
+                evaluateContinuousMultiscaleZoom();
+            } else if (scaleTierLabel) {
+                scaleTierLabel.textContent = wantEnable
+                    ? (dictNow().scale_tier_neuron || '15 µm • Neurônio Camada V')
+                    : (dictNow().scale_tier_macro || '15 cm • Macro SNC');
+            }
+        }
+
+        async function applyViewMode(mode) {
+            const normalized = String(mode || 'EXTERNAL').toUpperCase();
+            if (normalized === 'MICROCOSMOS') {
+                await setMicrocosmosMode(true);
+                return;
+            }
+            if (isMicroMode) {
+                await setMicrocosmosMode(false, { targetMacroMode: normalized });
+                return;
+            }
+            if (viewStateApi) {
+                viewState = viewStateApi.setViewMode(viewState, normalized);
+            }
+            if (cnsAnatomy) {
+                cnsAnatomy.setViewMode(normalized);
+                cnsAnatomy.setMeningesVisible(Boolean(viewState.layers && viewState.layers.meninges));
+                if (typeof cnsAnatomy.setBodyShellVisible === 'function') {
+                    cnsAnatomy.setBodyShellVisible(Boolean(viewState.layers && viewState.layers.bodyShell));
+                }
+            }
+            syncViewAndLayerUI();
+        }
+
+        async function toggleAnatomicalLayer(layerKey, forceValue) {
+            if (!viewStateApi) return;
+            const preview = viewStateApi.toggleLayer(viewState, layerKey, forceValue);
+            const desired = Boolean(preview.layers[layerKey]);
+
+            if (isMicroMode && desired) {
+                await setMicrocosmosMode(false, { targetMacroMode: 'EXTERNAL', skipCameraFly: true });
+            }
+
+            viewState = viewStateApi.toggleLayer(viewState, layerKey, desired);
+
+            if (cnsAnatomy) {
+                if (layerKey === 'meninges') {
+                    cnsAnatomy.setMeningesVisible(viewState.layers.meninges);
+                } else if (layerKey === 'bodyShell' && typeof cnsAnatomy.setBodyShellVisible === 'function') {
+                    cnsAnatomy.setBodyShellVisible(viewState.layers.bodyShell);
+                }
+            }
+
+            syncViewAndLayerUI();
+
+            if (layerKey === 'meninges' && viewState.layers.meninges) {
+                selectMacroStructure('MENINGES_DURA_ARACHNOID_PIA', true, false);
+            }
+        }
+
+        function resetHomeView() {
+            cancelCameraFlight();
+            userWheelZoomActive = false;
+            setPopupHiddenState(false);
+
+            viewState = viewStateApi ? viewStateApi.resetHome() : {
+                viewMode: 'EXTERNAL',
+                layers: { meninges: false, bodyShell: false },
+                isolatedId: null
+            };
+
+            const wasMicro = isMicroMode;
+            isMicroMode = false;
+
+            if (neuralMicro) neuralMicro.setVisible(false);
+            const neuronBar = document.getElementById('neuron-parts-bar');
+            if (neuronBar) neuronBar.classList.remove('visible');
+
+            if (cnsAnatomy) {
+                cnsAnatomy.rootGroup.visible = true;
+                cnsAnatomy.setViewMode('EXTERNAL');
+                cnsAnatomy.setMeningesVisible(false);
+                if (typeof cnsAnatomy.setBodyShellVisible === 'function') {
+                    cnsAnatomy.setBodyShellVisible(false);
+                }
+                cnsAnatomy.setPathologySimulation(currentDiseaseKey, currentSeverity);
+            }
+
+            if (wasMicro) {
+                const meta = ontologyMap.get(selectedStructureId) || MOZOK_ONTOLOGY[0];
+                resetRightPanelScroll();
+                updateHUDAndPopup(meta, false);
+            }
+
+            syncViewAndLayerUI();
+
+            if (scaleSlider) {
+                scaleSlider.value = '18';
+                scaleSlider.setAttribute('aria-valuetext', '18%');
+            }
+            if (scaleTierLabel) {
+                scaleTierLabel.textContent = dictNow().scale_tier_macro || '15 cm • Macro SNC';
+            }
+
+            syncPanSlidersFromWorld(0.0, -1.0);
+
+            if (runtime.fallback2dActive) {
+                fallback2D.setTransform(0, -1.0, scaleSliderToZoom(18));
+            } else if (camera && controls && global.THREE) {
+                const defaultZ = getDefaultCameraZ();
+                controls.target.set(0, -1.0, 0);
+                camera.position.set(0, 1.5, defaultZ);
+                controls.update();
+                evaluateContinuousMultiscaleZoom();
+                if (renderer && scene) renderer.render(scene, camera);
             }
         }
 
@@ -953,17 +1302,23 @@
         function applyPathologySelection(diseaseKey, severityVal, focusCameraOnDiseaseChange = false) {
             const key = PATHOLOGY_PROFILES[diseaseKey] ? diseaseKey : 'HEALTHY';
             const profile = PATHOLOGY_PROFILES[key];
+            const pStrings = typeof getPathologyStrings === 'function' ? getPathologyStrings(key, currentLang) : null;
             const sevState = resolvePathologySeverityState(key, severityVal);
             const isHealthy = sevState.isHealthy;
             const sev = sevState.normalized;
 
             currentDiseaseKey = key;
             currentSeverity = sev;
+            currentSeverityTraceColor = sevState.traceColor || sevState.color || '#34d399';
             isStrokeActive = (key === 'ISCHEMIC_STROKE' && sev > 0.01);
             hypoxiaProgress = isStrokeActive ? sev : 0.0;
 
-            if (pathologySelect && pathologySelect.value !== key) {
-                pathologySelect.value = key;
+            if (pathologySelect) {
+                if (pathologySelect.value !== key) {
+                    pathologySelect.value = key;
+                }
+                const selectedOpt = pathologySelect.selectedOptions && pathologySelect.selectedOptions[0];
+                if (selectedOpt) pathologySelect.title = selectedOpt.text;
             }
 
             if (pathologySeveritySlider) {
@@ -974,6 +1329,7 @@
                     pathologySeveritySlider.removeAttribute('aria-disabled');
                 }
                 pathologySeveritySlider.value = String(sevState.percent);
+                pathologySeveritySlider.dataset.severityTier = sevState.tier;
                 pathologySeveritySlider.setAttribute('aria-valuetext', sevState.severityText);
             }
 
@@ -1004,13 +1360,16 @@
 
             if (focusCameraOnDiseaseChange && !isMicroMode) {
                 if (isHealthy) {
+                    if (viewStateApi) viewState = viewStateApi.setViewMode(viewState, 'EXTERNAL');
                     if (cnsAnatomy) cnsAnatomy.setViewMode('EXTERNAL');
+                    syncViewAndLayerUI();
                     if (camera && controls && global.THREE) {
                         flyCameraTo(new global.THREE.Vector3(0, -1.0, 0), new global.THREE.Vector3(0, 1.5, getDefaultCameraZ()), 0.75);
                     }
                 } else if (profile.targetStructure && ontologyMap.has(profile.targetStructure)) {
                     selectedStructureId = profile.targetStructure;
                     if (cnsAnatomy) cnsAnatomy.selectStructure(selectedStructureId);
+                    resetRightPanelScroll();
                     updateHUDAndPopup(ontologyMap.get(selectedStructureId), false);
                     document.querySelectorAll('.structure-item').forEach((el) => {
                         const isActive = el.dataset.id === selectedStructureId;
@@ -1037,38 +1396,46 @@
                 fallback2D.setSelectedStructure(selectedStructureId);
             }
 
+            const stageText = (pStrings && pStrings.stage) ? pStrings.stage : profile.stage;
+            const noteText = (pStrings && pStrings.note) ? pStrings.note : profile.note;
+            const abetaText = (pStrings && pStrings.abetaTau) ? pStrings.abetaTau : profile.abetaTau;
+            const nflText = (pStrings && pStrings.nflPrion) ? pStrings.nflPrion : profile.nflPrion;
+            const ocbText = (pStrings && pStrings.ocb) ? pStrings.ocb : profile.ocb;
+
             const stageBadge = document.getElementById('pathology-stage-badge');
             if (stageBadge) {
-                stageBadge.textContent = sevState.isHealthy ? profile.stage : `${sevState.badgeLabel} • ${profile.stage}`;
+                stageBadge.textContent = sevState.isHealthy ? stageText : `${sevState.badgeLabel} • ${stageText}`;
                 stageBadge.style.color = sevState.color;
                 stageBadge.dataset.severityTier = sevState.tier;
             }
             const noteEl = document.getElementById('pathology-clinical-note');
-            if (noteEl) noteEl.textContent = profile.note;
+            if (noteEl) noteEl.textContent = noteText;
 
             const pDoi = MOZOK_PATHOLOGY_DOIS[key] || MOZOK_PATHOLOGY_DOIS['HEALTHY'];
             const pDoiLink = document.getElementById('pathology-doi-link');
             const pDoiCit = document.getElementById('pathology-doi-citation');
             if (pDoiLink && pDoi) {
-                pDoiLink.href = `https://doi.org/${pDoi.doi}`;
-                pDoiLink.textContent = `DOI: ${pDoi.doi} ↗`;
+                formatDoiLinkElement(pDoiLink, pDoi.doi, `https://doi.org/${pDoi.doi}`);
             }
             if (pDoiCit && pDoi) pDoiCit.textContent = pDoi.citation;
 
-            document.getElementById('bm-abeta-tau').textContent = profile.abetaTau;
-            document.getElementById('bm-nfl-prion').textContent = profile.nflPrion;
-            document.getElementById('bm-ocb').textContent = profile.ocb;
+            const bmAbeta = document.getElementById('bm-abeta-tau');
+            const bmNfl = document.getElementById('bm-nfl-prion');
+            const bmOcb = document.getElementById('bm-ocb');
+            if (bmAbeta) bmAbeta.textContent = abetaText;
+            if (bmNfl) bmNfl.textContent = nflText;
+            if (bmOcb) bmOcb.textContent = ocbText;
         }
 
         // =====================================================================
-        // PROJEÇÃO 3D -> 2D DO POP-UP FLUTUANTE
+        // PROJEÇÃO 3D -> 2D DO POP-UP FLUTUANTE (COMPACT/MOBILE ONLY)
         // =====================================================================
         const tempProjVec = global.THREE ? new global.THREE.Vector3() : null;
 
         function updateFloatingPopupPosition() {
             const drawerOpen = (leftDrawer && leftDrawer.classList.contains('mobile-open')) ||
                                (rightDrawer && rightDrawer.classList.contains('mobile-open'));
-            if (!popupVisible || drawerOpen) {
+            if (!popupVisible || drawerOpen || global.innerWidth > 1180) {
                 if (!popupEl.hidden) setPopupHiddenState(false);
                 return;
             }
@@ -1076,21 +1443,21 @@
             const vw = global.innerWidth;
             const vh = global.innerHeight;
             const isPhoneLayout = vw <= 640;
-            const isTabletOrCompact = vw <= 1180;
+            const scaleHudEl = document.getElementById('mozok-scale-hud');
+            const scaleTop = scaleHudEl ? Math.floor(scaleHudEl.getBoundingClientRect().top) : (vh - 110);
+            const maxSafeBottom = Math.min(vh - 96, scaleTop - 12);
 
             if (isPhoneLayout || runtime.fallback2dActive || !camera || !tempProjVec || !cnsAnatomy) {
                 pinDotEl.classList.add('hidden');
                 leaderLineEl.style.display = 'none';
                 if (runtime.fallback2dActive && !isPhoneLayout) {
                     const popupW = popupEl.offsetWidth || 332;
-                    const popupH = popupEl.offsetHeight || 260;
-                    const boxX = isTabletOrCompact
-                        ? Math.max(16, Math.round((vw - popupW) * 0.5))
-                        : (vw <= 1440 ? 298 : 368);
+                    const popupH = popupEl.offsetHeight || 240;
+                    const boxX = Math.max(16, Math.round((vw - popupW) * 0.5));
                     const bannerEl = fallbackStageEl ? fallbackStageEl.querySelector('.fallback-2d-banner') : null;
-                    const bannerBottom = bannerEl ? Math.ceil(bannerEl.getBoundingClientRect().bottom) : 168;
-                    const minTop = Math.max(88, bannerBottom + 12);
-                    const boxY = Math.max(88, Math.min(vh - popupH - 80, minTop));
+                    const bannerBottom = bannerEl ? Math.ceil(bannerEl.getBoundingClientRect().bottom) : 140;
+                    const minTop = Math.max(82, bannerBottom + 10);
+                    const boxY = Math.max(82, Math.min(maxSafeBottom - popupH, minTop));
                     popupEl.style.left = `${Math.min(vw - popupW - 16, boxX)}px`;
                     popupEl.style.top = `${boxY}px`;
                 } else {
@@ -1122,21 +1489,8 @@
 
             const popupWidth = popupEl.offsetWidth || 300;
             const popupHeight = popupEl.offsetHeight || 220;
-            let boxX, boxY;
-
-            if (isTabletOrCompact) {
-                boxX = Math.max(10, Math.min(vw - popupWidth - 10, (vw - popupWidth) * 0.5));
-                boxY = Math.max(92, Math.min(vh - popupHeight - 74, vh - popupHeight - 78));
-            } else {
-                const leftPad = vw <= 1440 ? 296 : 368;
-                const rightPad = vw <= 1440 ? 326 : 392;
-                const minX = leftPad;
-                const maxX = Math.max(minX + 16, vw - rightPad - popupWidth - 12);
-                boxX = screenX + 42;
-                if (boxX > maxX) boxX = screenX - popupWidth - 42;
-                boxX = Math.max(minX, Math.min(maxX, boxX));
-                boxY = Math.max(82, Math.min(vh - popupHeight - 76, screenY - 90));
-            }
+            const boxX = Math.max(10, Math.min(vw - popupWidth - 10, (vw - popupWidth) * 0.5));
+            const boxY = Math.max(84, Math.min(maxSafeBottom - popupHeight, maxSafeBottom - popupHeight));
 
             popupEl.style.left = `${boxX}px`;
             popupEl.style.top = `${boxY}px`;
@@ -1167,10 +1521,15 @@
                 scaleSlider.setAttribute('aria-valuetext', `${scaleSlider.value}%`);
             }
             if (scaleTierLabel) {
+                const dict = dictNow();
                 if (isMicroMode) {
-                    scaleTierLabel.textContent = dist < 4.5 ? '50 nm • Organelas/Sinapse' : '15 µm • Neurônio Camada V';
+                    scaleTierLabel.textContent = dist < 4.5
+                        ? (dict.scale_tier_organelle || '50 nm • Organelas/Sinapse')
+                        : (dict.scale_tier_neuron || '15 µm • Neurônio Camada V');
                 } else {
-                    scaleTierLabel.textContent = dist < 8.0 ? '1.5 cm • Núcleos Subcorticais' : '15 cm • Macro SNC';
+                    scaleTierLabel.textContent = dist < 8.0
+                        ? (dict.scale_tier_subcortical || '1.5 cm • Subcortical')
+                        : (dict.scale_tier_macro || '15 cm • Macro SNC');
                 }
             }
             if (isMicroMode && neuralMicro && typeof neuralMicro.setMultiscaleDepth === 'function') {
@@ -1232,6 +1591,7 @@
 
         global.addEventListener('pagehide', () => {
             stopMainLoop();
+            stopAllNarration({ hideCaptions: true });
             if (camAnimId) {
                 global.cancelAnimationFrame(camAnimId);
                 camAnimId = null;
@@ -1260,7 +1620,6 @@
             const cbf = (isMicroMode && neuralMicro) ? neuralMicro.cbfPerfusion : electro.cbfPerfusion;
             const cond = (isMicroMode && neuralMicro) ? neuralMicro.conductionVelocityMs : electro.conductionVelocityMs;
 
-            const prof = PATHOLOGY_PROFILES[currentDiseaseKey] || PATHOLOGY_PROFILES['HEALTHY'];
             const mvEl = document.getElementById('spike-mv-readout');
             if (mvEl) mvEl.textContent = `${(Number.isFinite(mv) ? mv : -70.0).toFixed(1)} mV`;
             const fEl = document.getElementById('tel-firing-rate');
@@ -1270,7 +1629,8 @@
             const condEl = document.getElementById('tel-conduction');
             if (condEl) condEl.textContent = `${Number.isFinite(cond) ? cond : 110} m/s`;
 
-            electro.render(currentDiseaseKey === 'HEALTHY' ? '#00f2fe' : prof.color);
+            // Coherent clinical trace color: green for healthy, amber for warning, rose-red for critical
+            electro.render(currentSeverityTraceColor || '#34d399');
 
             if (popupVisible) {
                 updateFloatingPopupPosition();
@@ -1299,7 +1659,8 @@
             if (viewportOverlayEl) viewportOverlayEl.hidden = true;
             if (meshProgressPillEl) meshProgressPillEl.hidden = true;
             if (webglContainer) webglContainer.hidden = true;
-            fallback2D.mount(reasonMsg);
+            fallback2D.setLocale(currentLang);
+            fallback2D.mount(reasonMsg || dictNow().fallback_2d_msg);
             fallback2D.setSelectedStructure(selectedStructureId);
             fallback2D.setPathology(currentDiseaseKey, currentSeverity);
             syncPanSlidersFromWorld(lastPanX, lastWorldPanY);
@@ -1308,10 +1669,10 @@
         async function initWebGLEngine() {
             if (viewportOverlayEl) {
                 viewportOverlayEl.hidden = false;
-                if (viewportStatusMsgEl) viewportStatusMsgEl.textContent = 'Inicializando motor WebGL 3D...';
+                if (viewportStatusMsgEl) viewportStatusMsgEl.textContent = dictNow().status_webgl_init || 'Inicializando motor WebGL 3D...';
             }
             if (typeof global.THREE === 'undefined' || typeof global.CNSAnatomy3D !== 'function' || !hasWebGLSupport()) {
-                activate2DFallback('WebGL desativado ou sem suporte neste navegador — Modo Anatômico 2D ativo.');
+                activate2DFallback(dictNow().fallback_2d_msg || 'WebGL indisponível neste navegador — Modo Anatômico 2D ativo.');
                 return false;
             }
 
@@ -1354,7 +1715,7 @@
                 renderer.domElement.addEventListener('webglcontextlost', (e) => {
                     e.preventDefault();
                     runtime.webglContextLost = true;
-                    activate2DFallback('Contexto GPU/WebGL perdido — Alternado automaticamente para Modo 2D.');
+                    activate2DFallback(dictNow().fallback_2d_lost || 'Contexto GPU/WebGL perdido — Alternado para Modo 2D.');
                 });
 
                 renderer.domElement.addEventListener('webglcontextrestored', () => {
@@ -1391,7 +1752,7 @@
                 // Progressive binary mesh loading (LOD0 -> Full 81,924 vertices)
                 if (global.MozokMeshLoader) {
                     if (meshProgressPillEl) {
-                        meshProgressPillEl.textContent = '🧠 Carregando córtex MNI152 (LOD0 • 92 KB)...';
+                        meshProgressPillEl.textContent = dictNow().status_lod0 || '🧠 Carregando córtex MNI152 (LOD0 • 92 KB)...';
                         meshProgressPillEl.hidden = false;
                     }
                     try {
@@ -1402,7 +1763,7 @@
                             renderer.render(scene, camera);
                         }
                         if (meshProgressPillEl) {
-                            meshProgressPillEl.textContent = '🧠 Refinando 81.924 vértices MNI152...';
+                            meshProgressPillEl.textContent = dictNow().status_refining_full || '🧠 Refinando 81.924 vértices MNI152...';
                         }
                         const fullMesh = await global.MozokMeshLoader.loadFullMesh('./data');
                         if (cnsAnatomy && fullMesh) {
@@ -1412,7 +1773,7 @@
                             renderer.render(scene, camera);
                         }
                         if (meshProgressPillEl) {
-                            meshProgressPillEl.textContent = '✓ Córtex MNI152 (81.924 vértices)';
+                            meshProgressPillEl.textContent = dictNow().status_full_ready || '✓ Córtex MNI152 (81.924 vértices)';
                         }
                     } catch (err) {
                         console.warn('[MOZOK] Mesh progressive load warning:', err);
@@ -1422,7 +1783,7 @@
                 }
                 return true;
             } catch (_) {
-                activate2DFallback('WebGL desativado ou sem suporte neste navegador — Modo Anatômico 2D ativo.');
+                activate2DFallback(dictNow().fallback_2d_msg || 'WebGL indisponível neste navegador — Modo Anatômico 2D ativo.');
                 return false;
             }
         }
@@ -1477,29 +1838,36 @@
                 mouseNDC.y = -(e.clientY / global.innerHeight) * 2 + 1;
                 raycaster.setFromCamera(mouseNDC, camera);
 
+                const showCompactPopup = global.innerWidth <= 1180;
                 if (isMicroMode && neuralMicro) {
                     const hits = raycaster.intersectObjects(neuralMicro.interactiveParts, false);
                     if (hits.length > 0) {
                         const partId = neuralMicro.resolveRaycastHit(hits[0]);
-                        if (partId) selectNeuronSubPart(partId, true, true);
+                        if (partId) selectNeuronSubPart(partId, true, showCompactPopup);
                     }
                 } else if (cnsAnatomy) {
                     const hits = raycaster.intersectObjects(cnsAnatomy.getPickableMeshes(), false);
                     if (hits.length > 0) {
                         const structId = cnsAnatomy.resolveRaycastHit(hits[0]);
-                        if (structId) selectMacroStructure(structId, true, true);
+                        if (structId) selectMacroStructure(structId, true, showCompactPopup);
                     }
                 }
             });
         }
 
         // =====================================================================
-        // I18N (5 IDIOMAS)
+        // I18N (5 IDIOMAS — VISÍVEL + ATRIBUTOS ACESSÍVEIS + MODAIS + FALLBACK)
         // =====================================================================
         async function applyLanguage(lang) {
-            currentLang = lang;
-            const dict = UI_I18N[lang] || UI_I18N['pt-BR'];
-            document.documentElement.lang = lang;
+            const safeLang = UI_I18N[lang] ? lang : 'pt-BR';
+            currentLang = safeLang;
+            const dict = UI_I18N[safeLang];
+            document.documentElement.lang = safeLang;
+
+            const langSelectEl = document.getElementById('lang-select');
+            if (langSelectEl && langSelectEl.value !== safeLang) {
+                langSelectEl.value = safeLang;
+            }
 
             document.querySelectorAll('[data-i18n]').forEach((el) => {
                 const key = el.dataset.i18n;
@@ -1513,10 +1881,38 @@
                 const key = el.dataset.i18nHtml;
                 if (dict[key]) el.innerHTML = dict[key];
             });
+            document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+                const key = el.dataset.i18nAria;
+                if (dict[key]) el.setAttribute('aria-label', dict[key]);
+            });
+            document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+                const key = el.dataset.i18nTitle;
+                if (dict[key]) el.setAttribute('title', dict[key]);
+            });
 
-            if (lang !== 'pt-BR') {
-                const pack = await loadLanguagePack(lang);
-                if (pack) translatedListNames[lang] = pack;
+            fallback2D.setLocale(safeLang);
+            syncPanSlidersFromWorld(lastPanX, lastWorldPanY);
+            if (camera && controls) {
+                evaluateContinuousMultiscaleZoom();
+            } else if (scaleTierLabel) {
+                scaleTierLabel.textContent = isMicroMode
+                    ? (dict.scale_tier_neuron || '15 µm • Neurônio Camada V')
+                    : (dict.scale_tier_macro || '15 cm • Macro SNC');
+            }
+
+            applyPathologySelection(
+                currentDiseaseKey,
+                currentDiseaseKey === 'HEALTHY' ? 0 : Math.round(currentSeverity * 100),
+                false
+            );
+            syncViewAndLayerUI();
+            if (narration) {
+                renderNarrationUI(narration.getState());
+            }
+
+            if (safeLang !== 'pt-BR') {
+                const pack = await loadLanguagePack(safeLang);
+                if (pack) translatedListNames[safeLang] = pack;
             }
 
             const meta = isMicroMode
@@ -1530,59 +1926,33 @@
         // BINDINGS DE CONTROLES, MENUS E MÓDULOS SOB DEMANDA
         // =====================================================================
         document.getElementById('btn-view-external')?.addEventListener('click', () => {
-            if (isMicroMode) setMicrocosmosMode(false);
-            setActiveTopViewBtn('btn-view-external');
-            if (cnsAnatomy) cnsAnatomy.setViewMode('EXTERNAL');
+            applyViewMode('EXTERNAL');
         });
 
         document.getElementById('btn-view-xray')?.addEventListener('click', () => {
-            if (isMicroMode) setMicrocosmosMode(false);
-            setActiveTopViewBtn('btn-view-xray');
-            if (cnsAnatomy) cnsAnatomy.setViewMode('XRAY');
+            applyViewMode('XRAY');
         });
 
         document.getElementById('btn-view-vascular')?.addEventListener('click', () => {
-            if (isMicroMode) setMicrocosmosMode(false);
-            setActiveTopViewBtn('btn-view-vascular');
-            if (cnsAnatomy) cnsAnatomy.setViewMode('VASCULAR');
+            applyViewMode('VASCULAR');
         });
 
-        document.getElementById('btn-meninges')?.addEventListener('click', (e) => {
-            if (isMicroMode) setMicrocosmosMode(false);
-            if (!cnsAnatomy) return;
-            const nextState = !cnsAnatomy.meningesVisible;
-            cnsAnatomy.setMeningesVisible(nextState);
-            e.currentTarget.classList.toggle('active', nextState);
-            e.currentTarget.setAttribute('aria-pressed', nextState ? 'true' : 'false');
-            if (nextState) selectMacroStructure('MENINGES_DURA_ARACHNOID_PIA', true, false);
+        document.getElementById('btn-meninges')?.addEventListener('click', () => {
+            toggleAnatomicalLayer('meninges');
         });
 
         document.getElementById('btn-view-micro')?.addEventListener('click', () => {
+            stopAllNarration({ hideCaptions: true });
             setMicrocosmosMode(!isMicroMode);
         });
 
-        document.getElementById('btn-body-shell')?.addEventListener('click', (e) => {
-            if (!cnsAnatomy || typeof cnsAnatomy.setBodyShellVisible !== 'function') return;
-            const nextState = !cnsAnatomy.bodyShellVisible;
-            cnsAnatomy.setBodyShellVisible(nextState);
-            e.currentTarget.classList.toggle('active', nextState);
+        document.getElementById('btn-body-shell')?.addEventListener('click', () => {
+            toggleAnatomicalLayer('bodyShell');
             setTopbarMenuOpen(false);
         });
 
         document.getElementById('btn-home-view')?.addEventListener('click', () => {
-            if (runtime.fallback2dActive) {
-                setPanTargetXY(0, -1.0);
-                if (scaleSlider) scaleSlider.value = '18';
-                fallback2D.setTransform(0, -1.0, scaleSliderToZoom(18));
-                return;
-            }
-            if (isMicroMode) {
-                flyCameraTo(new global.THREE.Vector3(0.0, 0.5, 0.0), new global.THREE.Vector3(0.0, 1.5, 22.5), 0.75);
-            } else if (cnsAnatomy) {
-                cnsAnatomy.setViewMode('EXTERNAL');
-                setActiveTopViewBtn('btn-view-external');
-                flyCameraTo(new global.THREE.Vector3(0, -6.5, 0), new global.THREE.Vector3(0, -2.0, 34.0), 0.85);
-            }
+            resetHomeView();
         });
 
         if (moreBtn && moreMenu) {
@@ -1593,12 +1963,6 @@
             document.addEventListener('click', (e) => {
                 if (!moreMenu.hidden && !moreMenu.contains(e.target) && e.target !== moreBtn) {
                     setTopbarMenuOpen(false);
-                }
-            });
-            global.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && !moreMenu.hidden) {
-                    setTopbarMenuOpen(false);
-                    moreBtn.focus();
                 }
             });
         }
@@ -1624,6 +1988,7 @@
 
         if (scaleSlider) {
             scaleSlider.addEventListener('input', (e) => {
+                cancelCameraFlight();
                 userWheelZoomActive = true;
                 const pct = parseFloat(e.target.value) || 0;
                 scaleSlider.setAttribute('aria-valuetext', `${Math.round(pct)}%`);
@@ -1651,6 +2016,7 @@
                 return;
             }
             if (e.key === 'Escape' && moreMenu && !moreMenu.hidden) {
+                e.preventDefault();
                 setTopbarMenuOpen(false);
                 if (moreBtn) moreBtn.focus({ preventScroll: true });
                 return;
@@ -1658,6 +2024,8 @@
             if (document.activeElement && ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
             if (concicModuleApi && concicModuleApi.isActive && concicModuleApi.isActive() && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
             if (e.code === 'Space' && !spacePanActive && controls && renderer && global.THREE) {
+                // Only grab Space for 3D pan if focus is not on an interactive button
+                if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
                 spacePanActive = true;
                 controls.mouseButtons.LEFT = global.THREE.MOUSE.PAN;
                 renderer.domElement.style.cursor = 'move';
@@ -1685,16 +2053,70 @@
             }
         });
 
-        function toggleFullscreen() {
+        function syncFullscreenButtonState() {
+            const btnFs = document.getElementById('btn-fullscreen');
+            const isFs = Boolean(document.fullscreenElement) || document.body.classList.contains('focus-presentation-mode');
+            if (btnFs) {
+                btnFs.classList.toggle('active', isFs);
+                btnFs.setAttribute('aria-pressed', isFs ? 'true' : 'false');
+            }
+        }
+
+        function activateFocusPresentationFallback() {
+            const next = document.body.classList.toggle('focus-presentation-mode');
+            syncFullscreenButtonState();
+            showStatusToast(next
+                ? (dictNow().fullscreen_blocked || 'Tela cheia bloqueada pela permissão do navegador. Modo foco visual ativado.')
+                : (dictNow().btn_close || 'Fechar'));
+            syncWebGLViewportSize(true);
+        }
+
+        async function toggleFullscreen() {
             if (global.ipc && typeof global.ipc.postMessage === 'function') {
                 global.ipc.postMessage('TOGGLE_FULLSCREEN');
             }
-            if (!document.fullscreenElement) {
-                document.documentElement.requestFullscreen().catch(() => {});
-            } else {
-                document.exitFullscreen().catch(() => {});
+            if (document.fullscreenElement) {
+                try {
+                    await document.exitFullscreen();
+                } catch (_) {
+                    document.body.classList.remove('focus-presentation-mode');
+                }
+                syncFullscreenButtonState();
+                return;
             }
+            if (document.body.classList.contains('focus-presentation-mode')) {
+                document.body.classList.remove('focus-presentation-mode');
+                syncFullscreenButtonState();
+                syncWebGLViewportSize(true);
+                return;
+            }
+            if (document.fullscreenEnabled && typeof document.documentElement.requestFullscreen === 'function') {
+                try {
+                    await Promise.race([
+                        document.documentElement.requestFullscreen(),
+                        new Promise((_, reject) => setTimeout(() => reject(new Error('fullscreen-timeout')), 1200))
+                    ]);
+                    if (document.fullscreenElement) {
+                        syncFullscreenButtonState();
+                        showStatusToast(dictNow().fullscreen_active || 'Tela cheia ativada (pressione ESC para sair).', 3500);
+                        return;
+                    }
+                } catch (_) {
+                    // Permission denied, silently ignored, or headless restriction — fall through to visual focus mode
+                }
+            }
+            activateFocusPresentationFallback();
         }
+
+        document.addEventListener('fullscreenchange', () => {
+            if (document.fullscreenElement) {
+                document.body.classList.remove('focus-presentation-mode');
+                showStatusToast(dictNow().fullscreen_active || 'Tela cheia ativada (pressione ESC para sair).', 3500);
+            }
+            syncFullscreenButtonState();
+            syncWebGLViewportSize(true);
+        });
+
         document.getElementById('btn-fullscreen')?.addEventListener('click', () => {
             setTopbarMenuOpen(false);
             toggleFullscreen();
@@ -1708,20 +2130,12 @@
             if (voiceEnabled) {
                 narrateCurrentSelection();
             } else {
-                if (currentAudio) { currentAudio.pause(); currentAudio = null; }
-                if ('speechSynthesis' in global) global.speechSynthesis.cancel();
+                stopAllNarration({ hideCaptions: true });
             }
         });
 
         document.getElementById('lang-select')?.addEventListener('change', async (e) => {
-            activeSpeechId++;
-            if (currentAudio) {
-                try { currentAudio.pause(); currentAudio.currentTime = 0; } catch (_) {}
-                currentAudio = null;
-            }
-            if ('speechSynthesis' in global) {
-                try { global.speechSynthesis.cancel(); } catch (_) {}
-            }
+            stopAllNarration({ hideCaptions: true });
             await applyLanguage(e.target.value);
             if (voiceEnabled) narrateCurrentSelection();
         });
@@ -1741,7 +2155,16 @@
                 chip.classList.add('active');
                 chip.setAttribute('aria-pressed', 'true');
                 activeCategory = chip.dataset.cat;
-                if (!isMicroMode && cnsAnatomy) cnsAnatomy.filterByCategory(activeCategory);
+                if (!isMicroMode && cnsAnatomy) {
+                    cnsAnatomy.filterByCategory(activeCategory);
+                    if (viewStateApi) {
+                        viewState = viewStateApi.setViewMode(viewState, cnsAnatomy.viewMode || 'EXTERNAL');
+                        if (Boolean(cnsAnatomy.meningesVisible) !== viewState.layers.meninges) {
+                            viewState = viewStateApi.toggleLayer(viewState, 'meninges', Boolean(cnsAnatomy.meningesVisible));
+                        }
+                    }
+                    syncViewAndLayerUI();
+                }
                 renderStructureList();
             });
         });
@@ -1752,7 +2175,7 @@
         document.querySelectorAll('.neuron-part-btn').forEach((btn) => {
             btn.addEventListener('click', async () => {
                 if (!isMicroMode) await setMicrocosmosMode(true);
-                selectNeuronSubPart(btn.dataset.part, true, true);
+                selectNeuronSubPart(btn.dataset.part, true, global.innerWidth <= 1180);
             });
         });
 
@@ -1772,21 +2195,37 @@
         // Popup & Card Action Buttons
         document.getElementById('btn-close-popup')?.addEventListener('click', () => setPopupHiddenState(false));
 
+        function handleToggleIsolate() {
+            if (isMicroMode) {
+                setMicrocosmosMode(false);
+                return;
+            }
+            if (viewStateApi) {
+                viewState = viewStateApi.toggleIsolate(viewState, selectedStructureId);
+            }
+            if (cnsAnatomy) {
+                const isolated = cnsAnatomy.isolateStructure(selectedStructureId);
+                if (viewStateApi) {
+                    if (isolated && viewState.isolatedId !== selectedStructureId) {
+                        viewState = viewStateApi.toggleIsolate(viewState, selectedStructureId);
+                    } else if (!isolated && viewState.isolatedId) {
+                        viewState = viewStateApi.setViewMode(viewState, 'EXTERNAL');
+                    }
+                    if (Boolean(cnsAnatomy.meningesVisible) !== viewState.layers.meninges) {
+                        viewState = viewStateApi.toggleLayer(viewState, 'meninges', Boolean(cnsAnatomy.meningesVisible));
+                    }
+                }
+            }
+            syncViewAndLayerUI();
+        }
+
         if (btnPopupIsolate) {
             btnPopupIsolate.addEventListener('click', () => {
                 if (isMicroMode) {
                     electro.triggerManualSpike();
                     if (neuralMicro) neuralMicro.triggerManualSpike();
-                } else if (cnsAnatomy) {
-                    const hudDict = UI_I18N[currentLang] || UI_I18N['pt-BR'];
-                    const isolated = cnsAnatomy.isolateStructure(selectedStructureId);
-                    const labelTxt = isolated ? (hudDict.btn_restore || '🔄 Mostrar Tudo') : (hudDict.btn_isolate || '🧩 Isolar Peça 3D');
-                    btnPopupIsolate.textContent = labelTxt;
-                    const rightIso = document.getElementById('btn-isolate-piece');
-                    if (rightIso) {
-                        rightIso.textContent = labelTxt;
-                        rightIso.classList.toggle('active', isolated);
-                    }
+                } else {
+                    handleToggleIsolate();
                 }
             });
         }
@@ -1796,15 +2235,8 @@
         }
         document.getElementById('btn-popup-narrate')?.addEventListener('click', toggleNarrateCurrentSelection);
 
-        document.getElementById('btn-isolate-piece')?.addEventListener('click', (e) => {
-            if (isMicroMode) setMicrocosmosMode(false);
-            if (!cnsAnatomy) return;
-            const hudDict = UI_I18N[currentLang] || UI_I18N['pt-BR'];
-            const isolated = cnsAnatomy.isolateStructure(selectedStructureId);
-            const labelTxt = isolated ? (hudDict.btn_restore || '🔄 Mostrar Tudo') : (hudDict.btn_isolate || '🧩 Isolar Peça 3D');
-            e.currentTarget.classList.toggle('active', isolated);
-            e.currentTarget.textContent = labelTxt;
-            if (btnPopupIsolate) btnPopupIsolate.textContent = labelTxt;
+        document.getElementById('btn-isolate-piece')?.addEventListener('click', () => {
+            handleToggleIsolate();
         });
 
         document.getElementById('btn-card-dive')?.addEventListener('click', () => setMicrocosmosMode(!isMicroMode));
@@ -1850,6 +2282,7 @@
         // Mobile Drawers
         if (mobBtnAtlas) {
             mobBtnAtlas.addEventListener('click', () => {
+                stopAllNarration({ hideCaptions: true });
                 const willOpen = !leftDrawer.classList.contains('mobile-open');
                 closeMobileDrawers();
                 if (willOpen) {
@@ -1862,10 +2295,12 @@
         }
         if (mobBtnClinical) {
             mobBtnClinical.addEventListener('click', () => {
+                stopAllNarration({ hideCaptions: true });
                 const willOpen = !rightDrawer.classList.contains('mobile-open');
                 closeMobileDrawers();
                 if (willOpen) {
                     rightDrawer.classList.add('mobile-open');
+                    resetRightPanelScroll();
                     mobBtnClinical.classList.add('active');
                     mobBtnClinical.setAttribute('aria-expanded', 'true');
                 }
@@ -1874,9 +2309,9 @@
         }
         if (mobBtnNeurons) {
             mobBtnNeurons.addEventListener('click', async () => {
+                stopAllNarration({ hideCaptions: true });
                 closeMobileDrawers();
                 await setMicrocosmosMode(!isMicroMode);
-                mobBtnNeurons.classList.toggle('active', isMicroMode);
             });
         }
         if (mobBtnPan) {
@@ -1895,6 +2330,7 @@
         const aboutModal = document.getElementById('mozok-about-modal');
         const btnAbout = document.getElementById('btn-about');
         function openAboutModal() {
+            stopAllNarration({ hideCaptions: true });
             setTopbarMenuOpen(false);
             if (!aboutModal) return;
             aboutModal.hidden = false;
@@ -1904,11 +2340,12 @@
             if (closeBtn) closeBtn.focus();
         }
         function closeAboutModal() {
-            if (!aboutModal) return;
+            if (!aboutModal || aboutModal.hidden) return;
+            stopAllNarration({ hideCaptions: true });
             aboutModal.classList.add('hidden');
             aboutModal.hidden = true;
             aboutModal.setAttribute('inert', '');
-            if (btnAbout && !moreMenu.hidden) btnAbout.focus();
+            if (moreBtn) moreBtn.focus({ preventScroll: true });
         }
         btnAbout?.addEventListener('click', openAboutModal);
         document.getElementById('btn-close-about-modal')?.addEventListener('click', closeAboutModal);
@@ -1918,6 +2355,7 @@
         });
         global.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && aboutModal && !aboutModal.hidden) {
+                e.preventDefault();
                 closeAboutModal();
             }
         });
@@ -1938,55 +2376,75 @@
             applyPathologySelection,
             flyCameraTo,
             narrateCurrentSelection,
+            stopAllNarration,
             mozokTriggerVLibras,
             syncSpeechWithVLibras: mozokTriggerVLibras,
             toggleVLibras,
-            getCurrentAudio: () => currentAudio,
-            clearCurrentAudio: () => {
-                if (currentAudio) {
-                    try { currentAudio.pause(); } catch (_) {}
-                    currentAudio = null;
-                }
-            }
+            getCurrentAudio: () => null,
+            clearCurrentAudio: () => stopAllNarration({ hideCaptions: true })
         };
 
         async function launchIntroPresentation(startPaused = false) {
+            stopAllNarration({ hideCaptions: true });
             setTopbarMenuOpen(false);
             closeAboutModal();
-            await loadScriptOnce('./js/mozok-intro-cinematic.js');
-            if (!introModuleApi && global.MozokIntroCinematic) {
-                introModuleApi = global.MozokIntroCinematic.init(moduleBridge);
+            try {
+                await loadScriptOnce('./js/mozok-intro-cinematic.js');
+                if (!introModuleApi && global.MozokIntroCinematic) {
+                    introModuleApi = global.MozokIntroCinematic.init(moduleBridge);
+                }
+                if (introModuleApi && typeof introModuleApi.start === 'function') {
+                    introModuleApi.start(startPaused);
+                    return;
+                }
+                throw new Error('MozokIntroCinematic unavailable');
+            } catch (err) {
+                console.warn('[MOZOK] Presentation fallback:', err);
+                showStatusToast(dictNow().presentation_error || 'Não foi possível carregar o módulo cinemático. Exibindo resumo da apresentação.');
+                openAboutModal();
             }
-            if (introModuleApi) introModuleApi.start(startPaused);
         }
         document.getElementById('btn-tour')?.addEventListener('click', () => launchIntroPresentation(false));
         document.getElementById('btn-replay-cyber-intro')?.addEventListener('click', () => launchIntroPresentation(true));
 
         document.getElementById('btn-concic')?.addEventListener('click', async () => {
+            stopAllNarration({ hideCaptions: true });
             setTopbarMenuOpen(false);
-            await loadScriptOnce('./js/mozok-concic-deck.js');
-            if (!concicModuleApi && global.MozokConcicDeck) {
-                concicModuleApi = global.MozokConcicDeck.init(moduleBridge);
-            }
-            if (concicModuleApi) {
-                if (concicModuleApi.isActive()) concicModuleApi.close();
-                else concicModuleApi.start();
+            try {
+                await loadScriptOnce('./js/mozok-concic-deck.js');
+                if (!concicModuleApi && global.MozokConcicDeck) {
+                    concicModuleApi = global.MozokConcicDeck.init(moduleBridge);
+                }
+                if (concicModuleApi) {
+                    if (concicModuleApi.isActive()) concicModuleApi.close();
+                    else concicModuleApi.start();
+                }
+            } catch (err) {
+                console.warn('[MOZOK] CONCIC deck load warning:', err);
+                showStatusToast(dictNow().presentation_error || 'Não foi possível carregar o módulo cinemático.');
             }
         });
 
         document.getElementById('btn-research-eval')?.addEventListener('click', async () => {
+            stopAllNarration({ hideCaptions: true });
             setTopbarMenuOpen(false);
-            await loadScriptOnce('./js/mozok-research-eval.js');
-            if (!researchModuleApi && global.MozokResearchEval) {
-                researchModuleApi = global.MozokResearchEval.init();
+            try {
+                await loadScriptOnce('./js/mozok-research-eval.js');
+                if (!researchModuleApi && global.MozokResearchEval) {
+                    researchModuleApi = global.MozokResearchEval.init();
+                }
+                if (researchModuleApi) researchModuleApi.open();
+            } catch (err) {
+                console.warn('[MOZOK] Research eval load warning:', err);
             }
-            if (researchModuleApi) researchModuleApi.open();
         });
 
         // Window Resize
         global.addEventListener('resize', () => {
             syncResponsiveDrawerInert();
             syncWebGLViewportSize();
+            if (moreMenu && !moreMenu.hidden) positionTopbarMoreMenu();
+            if (global.innerWidth > 1180 && popupVisible) setPopupHiddenState(false);
         });
 
         // Studio API backward compatibility
@@ -2004,6 +2462,8 @@
             selectStructure: selectMacroStructure,
             applyPathology: applyPathologySelection,
             setPathologyState: applyPathologySelection,
+            resetHomeView,
+            getViewState: () => ({ ...viewState, layers: { ...viewState.layers } }),
             getOntology: () => MOZOK_ONTOLOGY,
             getPathologies: () => PATHOLOGY_PROFILES,
             captureFramePNG: (width = 1920, height = 1080) => {
@@ -2057,11 +2517,13 @@
         }
 
         // =====================================================================
-        // INICIALIZAÇÃO ORDENADA E RESILIENTE (ATLAS + OSCILOSCÓPIO -> WEBGL)
+        // INICIALIZAÇÃO ORDENADA E RESILIENTE (I18N + ATLAS + OSCILOSCÓPIO -> WEBGL)
         // =====================================================================
+        applyLanguage(currentLang);
         renderStructureList();
         selectMacroStructure('FRONTAL_LOBE', false, false);
         applyPathologySelection('HEALTHY', 0, false);
+        syncViewAndLayerUI();
         syncPanSlidersFromWorld(0.0, -1.0);
         setPopupHiddenState(false);
         setTopbarMenuOpen(false);
@@ -2075,3 +2537,4 @@
         setupServiceWorkerAndVersionCheck();
     });
 })(window);
+

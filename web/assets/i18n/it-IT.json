@@ -1,1 +1,1018 @@
-{"MENINGES_DURA_ARACHNOID_PIA":{"name":"Meningi (dura madre, aracnoide e pia madre)","badge":"MENINGI E SETTI DURALI • PROTEZIONE DEL SISTEMA NERVOSO CENTRALE","summary":"Tre membrane concentriche che rivestono e proteggono il sistema nervoso centrale: (1) Dura madre (paquimeninge fibrosa esterna con la falce cerebrale nella fessura interemisferica e il tentorio del cervelletto), (2) membrana aracnoidea trabecolare nello spazio subaracnoideo riempito da liquido cerebrospinale (LCR) e granulazioni aracnoidee di Pacchioni in prossimità del seno sagittale superiore, e (3) pia madre vascolare intima aderente alle circonvoluzioni e ai solchi corticali.","clinical":"Meningite batterica o virale (rigidità del collo, segni di Kernig e Brudzinski), ematoma epidurale (rottura dell’arteria meningea media), ematoma subdurale (rottura delle vene a ponte corticali) ed emorragia subaracnoidea.","functions":["Protezione meccanica contro i traumi cranio-encefalici e compartimentazione cranica (falce cerebrale e tentorio del cervelletto)","Sostegno idrostatico del cervello galleggiante nel liquido subaracnoideo (riducendo il peso effettivo da 1.400 g a circa 50 g)","Riassorbimento unidirezionale del liquido cerebrospinale (LCR) da parte delle granulazioni aracnoidee di Pacchioni verso il seno sagittale superiore","Barriera emato-liquorica e rivestimento piale perivascolare (Spazi di Virchow-Robin / Sistema glinfatico)"],"citation":"Louveau, A. et al. Structural and functional features of central nervous system lymphatic vessels. Nature 523, 337–341 (2015).","doi":"10.1038/nature14432"},"FRONTAL_LOBE":{"name":"Lobo Frontale","badge":"CORTEX TELENCEFALICO","summary":"Sede delle funzioni esecutive superiori, della pianificazione, del controllo inibitorio (corteccia prefrontale dorsolaterale e orbitofrontale), della motricità volontaria somatotopica (giro precentrale / Omuncolo motorio di Penfield) e dell’espressione motoria del linguaggio (area di Broca).","clinical":"Afasia motoria di Broca (linguaggio non fluente con comprensione preservata), emiparesi/emiplegia controlaterale, sindrome disesecutiva o apatia/disinibizione frontale (sindrome di Phineas Gage) e demenza frontotemporale.","functions":["Esecuzione motoria volontaria contralaterale attraverso il tratto corticospinale piramidale (area 4)","Pianificazione motoria complessa, coordinazione bimanuale e sguardo combinato (Aree 6 e 8)","Memoria di lavoro, astrazione, giudizio etico e regolazione del comportamento sociale (Aree 9–12)","Programmazione fonologica e sintattica del linguaggio parlato e scritto (Area di Broca — 44 e 45)"],"citation":"Miller, E. K. & Cohen, J. D. An integrative theory of prefrontal cortex function. Annu. Rev. Neurosci. 24, 167–202 (2001).","doi":"10.1146/annurev.neuro.24.1.167"},"PARIETAL_LOBE":{"name":"Lobo Parietale","badge":"CORTEX SOMATOSENSORIALE","summary":"Centro primario di integrazione somatosensoriale (tatto epicritico, propriocezione cosciente, dolore e temperatura nel giro post-centrale), percezione visuo-spaziale, schema corporeo e calcolo simbolico.","clinical":"Negligenza spaziale contralaterale (lesione parietale destra), astereognosia, aprassia ideomotoria e sindrome di Gerstmann (agnosia digitale, acalculia, agrafia e disorientamento destra-sinistra nel giro angolare dominante).","functions":["Somatotopia sensoriale primaria nel giro post-centrale (omuncolo sensoriale — aree 3, 1 e 2)","Stereognosia (riconoscimento tattile degli oggetti) e grafestesia nel lobo parietale superiore","Integrazione semantica multimodale, lettura e calcolo nei giri supramarginale (40) e angolare (39)","Attenzione spaziale tridimensionale e mappa egocentrica/alocentrica dello spazio peripersonale"],"citation":"Culham, J. C. & Kanwisher, N. G. Neuroimaging of cognitive functions in human parietal cortex. Curr. Opin. Neurobiol. 11, 157–163 (2001).","doi":"10.1016/S0959-4388(00)00191-4"},"TEMPORAL_LOBE":{"name":"Lobo Temporale","badge":"UDITO, LINGUAGGIO E MEMORIA","summary":"Elabora l’udito primario (giri trasversali di Heschl), la comprensione semantica del linguaggio (area di Wernicke), il riconoscimento visivo dei volti (giro fusiforme) e ospita, nella sua parte mediale, il complesso ippocampale-amigdaloide.","clinical":"Afasia sensoriale di Wernicke (linguaggio fluente ma parafasico/neologistico e senza comprensione), prosopagnosia (incapacità di riconoscere i volti) ed epilessia del lobo temporale con aure olfattive/déjà vu.","functions":["Tonotopia uditiva primaria e secondaria nei giri di Heschl (aree 41 e 42)","Decodifica fonemica e comprensione del linguaggio nell'area di Wernicke (area 22 posteriore)","Via visiva ventrale (“Cosa?”): riconoscimento di oggetti e volti nel giro fusiforme (area 37)","Integrazione uditivo-limbica e consolidamento dei ricordi semantici a lungo termine"],"citation":"Binder, J. R. et al. Human temporal lobe activation by speech and nonspeech sounds. Brain 123, 2371–2385 (2000).","doi":"10.1093/brain/123.12.2371"},"OCCIPITAL_LOBE":{"name":"Lobo Occipitale","badge":"ELABORAZIONE VISIVA","summary":"Dedicato interamente alla vista, riceve le proiezioni ottiche dal corpo genicolato laterale a livello dei bordi del solco calcario (V1 / Area 17 — Stria di Gennari) e le distribuisce alle aree associative V2–V5.","clinical":"Emianopsia omonima controlaterale con conservazione della macula (occlusione dell'arteria cerebrale posteriore), cecità corticale con sindrome di Anton (negazione della cecità e confabulazione visiva) e acromatopsia centrale.","functions":["Mappatura retinotopica punto a punto nella corteccia visiva primaria (V1 / Area 17)","Scomposizione dell’orientamento dei bordi, contrasto binoculare, disparità di profondità e colore (V2/V4)","Percezione del movimento e velocità ottica (Area V5 / MT)","Origine delle vie visive dorsali (parietali — «Dove/Come agire») e ventrali (temporali — «Che cos’è»)"],"citation":"Wandell, B. A., Dumoulin, S. O. & Brewer, A. A. Visual field maps in human cortex. Neuron 56, 366–383 (2007).","doi":"10.1016/j.neuron.2007.10.012"},"INSULAR_CORTEX":{"name":"Corteccia insulare (Insula di Reil)","badge":"INTEROCEZIONE ED EMPATIA","summary":"Quinto lobo cerebrale nascosto in profondità nel solco laterale di Silvius, responsabile dell'interocepzione cosciente (percezione dei battiti cardiaci, della respirazione, del dolore viscerale e della fame), del gusto primario e dell'empatia affettiva.","clinical":"Aritmie neurogeniche e inversione dell'onda T dopo ictus insulare destro, improvvisa perdita della fissura dovuta alla nicotina/dipendenza chimica in seguito a lesione insulare e alterazioni nella percezione del dolore (assimbolia del dolore).","functions":["Mappa interoceptiva viscerale consapevole (stato fisiologico interno del corpo)","Corteccia gustativa primaria e integrazione olfattivo-gustativa del gusto","Elaborazione della matrice affettiva del dolore, avversione al rischio, disgusto ed empatia emotiva","Controllo autonomo cardiovascolare (modulazione simpatica/parasimpatica della frequenza cardiaca)"],"citation":"Craig, A. D. How do you feel — now? The anterior insula and human awareness. Nat. Rev. Neurosci. 10, 59–70 (2009).","doi":"10.1038/nrn2555"},"CEREBELLUM":{"name":"Cerebellum (Foglia, Vermis e emisferi)","badge":"COORDINAZIONE E APPRENDIMENTO MOTORIO","summary":"Contiene più della metà di tutti i neuroni del cervello umano (~69 miliardi), organizzati in sottili strati orizzontali (folia) e cellule di Purkinje che confrontano l'intenzione motoria corticale con il feedback propriocettivo in tempo reale.","clinical":"Sindrome cerebellare ipsilaterale: atassia della deambulazione (base allargata), dismetria (test indice-naso), disdiadococinesia, tremore intenzionale, disartria scandita e nistagmo.","functions":["Coordinazione fine della forza, dell'ampiezza e della sincronizzazione muscolare (metria e diadococinesia)","Mantenimento dell'equilibrio assiale e del riflesso vestibolo-oculare (lobo floculonodulare e vermis)","Correzione istantanea degli errori motori tramite le fibre rampicanti dell’oliva inferiore sulle cellule di Purkinje","Apprendimento motorio procedurale e automatizzazione delle abilità cognitivo-motorie"],"citation":"Herculano-Houzel, S. The human brain in numbers: a linearly scaled-up primate brain. Front. Hum. Neurosci. 3, 31 (2009).","doi":"10.3389/neuro.09.031.2009"},"CORPUS_CALLOSUM":{"name":"Corpo calloso","badge":"COMMESSURA INTEREMISFERICA","summary":"La struttura di sostanza bianca più estesa del sistema nervoso (~200 milioni di assoni mielinizzati), che collega in modo omotopico ed eterotopico gli emisferi cerebrali sinistro e destro.","clinical":"Sindrome da disconnessione interemisferica (split-brain), sindrome della mano aliena (Alien Hand Syndrome), alessia senza agrafia (lesione dello splenio + corteccia occipitale sinistra) e agenesia del corpo calloso.","functions":["Trasferimento interemisferico ultraveloce di informazioni sensoriali, motorie e linguistiche","Unificazione dei campi visivi sinistro e destro attraverso lo splenio del corpo calloso","Coordinazione motoria bimanuale sincronizzata tramite il ginocchio e il corpo calloso","Integrazione della prosodia emotiva (emisfero destro) con la sintassi verbale (emisfero sinistro)"],"citation":"Gazzaniga, M. S. Cerebral specialization and interhemispheric communication: Does the corpus callosum enable the human condition? Brain 123, 1293–1326 (2000).","doi":"10.1093/brain/123.7.1293"},"THALAMUS":{"name":"Talamo (diencefalo dorsale)","badge":"PORTALE SENSORIALE E TALAMOCORTICALE","summary":"Stazione di ritrasmissione e filtraggio obbligatoria per tutte le vie sensoriali coscienti (ad eccezione dell’olfatto), oltre a integrare i circuiti motori dei nuclei della base del cervello e del cervelletto verso la corteccia.","clinical":"Sindrome del dolore talamico di Dejerine-Roussy (emi-ipoestesia seguita da dolore neuropatico allodino lancinante controlaterale post-ictus talamico posterolaterale) e insonnia familiare fatale.","functions":["Trasmissione somatosensoriale del corpo (nucleo VPL) e del viso/trigemino (nucleo VPM)","Trasmissione visiva (Corpo genicolato laterale — CGL) e uditiva (Corpo genicolato mediale — CGM)","Modulazione delle vie motorie dei nuclei della base del cervello e del cervelletto (nuclei ventrali anteriori e ventrali laterali)","Regolazione del ciclo veglia-sonno e dei ritmi alfa/a spillo del sonno da parte del nucleo reticolare talamico"],"citation":"Sherman, S. M. & Guillery, R. W. The role of the thalamus in the flow of information to the cortex. Philos. Trans. R. Soc. Lond. B 357, 1695–1708 (2002).","doi":"10.1098/rstb.2002.1161"},"HYPOTHALAMUS":{"name":"Ipotalamo e asse ipofisario","badge":"OMEOSTASI E NEUROENDOCRINOLOGIA","summary":"Maestro supremo dell'omeostasi corporea e del sistema nervoso autonomo, collegato all'ipofisi (ghiandola pituitaria) per tradurre i segnali neurali in controllo ormonale sistemico.","clinical":"Diabete insipido centrale (carenza di ADH), sindrome da secrezione inappropriata di ADH (SIADH), narcolessia (perdita di neuroni orexinergici) e gravi disturbi della termoregolazione.","functions":["Termoregolazione (l'ipotalamo anteriore dissipa il calore; quello posteriore lo conserva)","Pacemaker circadiano endogeno di 24 ore nel nucleo soprachiasmatico","Controllo della sete/osmolarità, della fame/sazietà (nuclei arcuato, ventromediale e laterale)","Sintesi dell’ossitocina e dell’ADH (vasopressina) nei nuclei sopraottico e paraventricolare e controllo dell’adenoipofisi"],"citation":"Saper, C. B. & Lowell, B. B. The hypothalamus. Curr. Biol. 24, R1111–R1116 (2014).","doi":"10.1016/j.cub.2014.10.023"},"HIPPOCAMPUS":{"name":"Ippocampo e fornice","badge":"MEMORIA EPISODICA E ORIENTAMENTO","summary":"L'arcocorteccia temporale mediale è essenziale per il consolidamento della memoria dichiarativa (episodica e semantica) e per la mappatura spaziale cognitiva (cellule di luogo / place cells).","clinical":"Amnesia anterograda grave (incapacità di formare nuovi ricordi dichiarativi, come nel classico caso del paziente H.M.), atrofia precoce dell'ippocampo nella malattia di Alzheimer e nella sclerosi mesiale temporale.","functions":["Consolidamento sinaptico dei ricordi a breve termine in ricordi a lungo termine tramite la potenziamento a lungo termine (LTP)","Circuito trissinaptico dell'ippocampo (corteccia entorinale → giro dentato → CA3 → CA1 → subiculum → fornice)","Navigazione spaziale e orientamento geografico tramite le “place cells” (ippocampo) e le “grid cells” (corteccia entorinale)","Neurogenesi adulta continua nella zona subgranulare del giro dentato"],"citation":"Scoville, W. B. & Milner, B. Loss of recent memory after bilateral hippocampal lesions. J. Neurol. Neurosurg. Psychiatry 20, 11–21 (1957).","doi":"10.1136/jnnp.20.1.11"},"AMYGDALA":{"name":"Amigdala cerebrale (complesso amigdaliano)","badge":"EMOZIONE, ALLERTA E VALENZA AFFETTIVA","summary":"Sentinella emotiva del sistema limbico situata nel polo temporale anteriore, che attribuisce una valenza affettiva immediata agli stimoli sensoriali e innesca la risposta autonomica di lotta o fuga.","clinical":"Disturbo da stress post-traumatico (PTSD), disturbi d’ansia/di panico (iperreattività dell’amigdala con ipofunzione prefrontale) e sindrome di Klüver-Bucy (placidità, iperoralità e assenza di paura in seguito a lesione bilaterale).","functions":["Condizionamento alla paura e rilevamento ultrarapido delle minacce ambientali (via talamo-amigdala)","Modulazione emotiva del consolidamento dei ricordi nell'ippocampo (ricordi emotivamente intensi)","Attivazione autonomica simpatica e neuroendocrina (asse HPA / cortisolo) attraverso il nucleo centrale dell'amigdala","Riconoscimento delle espressioni facciali di paura, rabbia e affidabilità sociale"],"citation":"LeDoux, J. E. Emotion circuits in the brain. Annu. Rev. Neurosci. 23, 155–184 (2000).","doi":"10.1146/annurev.neuro.23.1.155"},"BASAL_GANGLIA":{"name":"Nuclei della base (corpo striato e globo pallido)","badge":"SELEZIONE DELL'AZIONE E AUTOMATISMO MOTORIO","summary":"Complesso di nuclei subcorticali profondi che operano all’interno dei circuiti cortico-striato-pallido-talamo-corticali (via diretta facilitante e via indiretta inibitoria) per avviare i movimenti desiderati e sopprimere quelli parassiti.","clinical":"Morbo di Parkinson (degenerazione dopaminergica della sostanza nera -> bradicinesia, rigidità a ruota dentata e tremore a riposo), corea di Huntington ed emibalismo (lesione del nucleo subtalamico di Luys).","functions":["Via diretta (recettori D1): disinibisce il talamo e facilita l'inizio fluido dei movimenti volontari","Via indiretta (recettori D2): inibisce il talamo per sopprimere i movimenti involontari indesiderati","Modulazione dopaminergica nigro-striatale proveniente dalla sostanza nera pars compacta (SNpc)","Apprendimento per rinforzo, formazione delle abitudini e motivazione (Stria ventrale / Nucleo accumbens)"],"citation":"Alexander, G. E., DeLong, M. R. & Strick, P. L. Parallel organization of functionally segregated circuits linking basal ganglia and cortex. Annu. Rev. Neurosci. 9, 357–381 (1986).","doi":"10.1146/annurev.ne.09.030186.002041"},"MIDBRAIN":{"name":"Mesencefalo (tronco encefalico superiore)","badge":"TRONCO ENCEFALICO • RIFLESSI VISIVI/UDITIVI","summary":"Segmento superiore del tronco encefalico attraversato dall’acquedotto cerebrale di Silvius, contenente i peduncoli cerebrali, i colicoli superiori e inferiori, il nucleo rosso, la sostanza nera e l’area tegmentale ventrale (VTA).","clinical":"Sindrome di Weber (emiplegia controlaterale + paralisi del III paio ipsilaterale con ptosi e midriasi), sindrome di Parinaud (paralisi dello sguardo coniugato verticale superiore) e rigidità descerebrale.","functions":["Orientamento riflesso della testa e degli occhi verso stimoli visivi (colicoli superiori) e sonori (colicoli inferiori)","Origine dei nervi oculomotore (CN III — motricità oculare e riflesso fotomotorio pupillare di Edinger-Westphal) e troclear (CN IV)","Produzione di dopamina nella sostanza nera (via nigroestriatale) e nella VTA (vie mesolimbica e mesocorticale)","Analgesia endogena discendente attraverso la sostanza grigia periaqueduttale (PAG)"],"citation":"Roeper, J. Dissecting the diversity of midbrain dopamine neurons. Physiol. Rev. 93, 281–320 (2013).","doi":"10.1152/physrev.00029.2012"},"PONS":{"name":"Ponte di Varolio (protuberanza anulare)","badge":"TRONCO ENCEFALICO • COLLEGAMENTO CORTICO-CEREBELARE","summary":"Prominenza ventrale del tronco encefalico situata tra il mesencefalo e il bulbo, che funge da grande ponte di fibre trasversali tra la corteccia cerebrale e il cervelletto e ospita i nuclei dei nervi V, VI, VII e VIII.","clinical":"Sindrome da prigionia / Locked-in Syndrome (infarto ventrale della base del ponte dovuto a occlusione basilare -> tetraplegia e anartria con coscienza intatta e movimento oculare verticale preservato) e mielinolisi pontina centrale.","functions":["Trasmissione massiccia di comandi corticali al cervelletto attraverso i nuclei pontini e il peduncolo cerebellare medio","Centri pneumotassico e apneustico (regolazione fine della transizione inspirazione-espirazione)","Nuclei dei nervi trigemino (CN V), abducente (CN VI), facciale (CN VII) e vestibolocochleare (CN VIII)","La principale fonte di noradrenalina per l'intero cervello è il locus coeruleus (vigilanza e attenzione)"],"citation":"Schmahmann, J. D. & Pandya, D. N. Anatomic organization of the basilar pontine projections from prefrontal cortices. Brain 120, 1609–1639 (1997).","doi":"10.1093/brain/120.9.1609"},"MEDULLA_OBLONGATA":{"name":"Bulbo rachidiano (midollo allungato)","badge":"CENTRI VITALI CARDIORESPIRATORI","summary":"Segmento caudale del tronco encefalico che si prolunga nel forame magno fino al midollo spinale, contenente la decussazione delle piramidi (incrocio motorio dell'85% delle fibre corticospinali) e i centri vitali autonomi.","clinical":"Sindrome bulbare laterale di Wallenberg (occlusione della PICA → disfagia, raucedine, sindrome di Horner ipsilaterale, vertigini e perdita termoalgica incrociata) e arresto cardiorespiratorio in caso di erniazione tonsillare.","functions":["Controllo automatico della generazione del ritmo respiratorio (gruppi respiratori dorsale e ventrale / complesso di Pre-Bötzinger)","Regolazione battito per battito della pressione arteriosa e della frequenza cardiaca (nucleo del tratto solitario e bulbo rostroventrolaterale)","Decussazione motoria delle piramidi (tratto corticospinale laterale) e decussazione sensoriale del lemnisco mediale (gracile e cuneiforme)","Nuclei dei nervi glossofaringeo (IX), vago (X), accessorio (XI) e ipoglosso (XII) — deglutizione, fonazione, tosse e vomito"],"citation":"Smith, J. C., Ellenberger, H. H., Ballanyi, K., Richter, D. W. & Feldman, J. L. Pre-Bötzinger complex: a brainstem region that may generate respiratory rhythm in mammals. Science 254, 726–729 (1991).","doi":"10.1126/science.1683005"},"SPINAL_CORD":{"name":"Midollo spinale, cono midollare e coda equina","badge":"SISTEMA NERVOSO CENTRALE • VIE MOTORIE E SENSITIVE","summary":"Asse cilindrico del sistema nervoso centrale protetto dal canale vertebrale, che presenta la medulla spinale costituita da sostanza grigia (corna dorsali sensoriali, corna intermedie autonome e corna ventrali motorie) circondato dai funicoli di sostanza bianca e che termina nel cono midollare (L1/L2) e nella coda equina.","clinical":"Sindrome da emissezione midollare di Brown-Séquard (paralisi e perdita propriocettiva ipsilaterale + perdita termoalgésica controlaterale), sindrome della coda di cavallo (anestesia a sella e ritenzione urinaria) e sclerosi laterale amiotrofica (SLA).","functions":["Conduzione motoria discendente attraverso i tratti corticospinale laterale/anteriore, rubrospinale, reticolospinale e vestibolospinale","Conduzione sensoriale ascendente attraverso le colonne dorsali (gracile/cuneiforme: tatto epicritico e propriocezione) e il tratto spinotalamico (dolore e temperatura)","Integrazione dei riflessi spinali (riflesso miotatico rotuleo/achilleo e riflesso flessorio di ritiro)","Origine del sistema simpatico toracolombare (T1–L2) e del sistema parasimpatico sacrale (S2–S4) e delle radici della coda equina"],"citation":"Lemon, R. N. Descending pathways in motor control. Annu. Rev. Neurosci. 31, 195–218 (2008).","doi":"10.1146/annurev.neuro.31.060407.125547"},"OLFACTORY_NERVE_CN1":{"name":"Nervo olfattivo (I paio cranico)","badge":"I CRANIO • L'OLFATTO RAGGIUNGE DIRETTAMENTE LA CORTEX","summary":"Prima coppia cranica, puramente sensoriale speciale (aferente viscerale speciale), che costituisce l'unica via sensoriale umana che raggiunge direttamente la corteccia olfattiva primaria (piriforme e amigdala) senza passare prima per il talamo.","clinical":"Anosmia o iposmia post-traumatica (frattura della lamina cribriforme con fistola liquorale / rinorrea di liquido cerebrospinale), iposmia prodromica precoce nella malattia di Parkinson e nella sindrome di Foster-Kennedy.","functions":["Trasduzione chimica delle molecole odorose da parte delle ciglia dei neuroni bipolari della mucosa olfattiva superiore","Passaggio dei filetti olfattivi attraverso i forami della lamina cribriforme dell'osso etmoide fino ai glomeruli del bulbo olfattivo","Collegamento diretto con la corteccia piriforme, l’amigdala e la corteccia entorinale (evocazione immediata di ricordi emotivi attraverso l’olfatto)"],"citation":"Buck, L. & Axel, R. A novel multigene family may encode odorant receptors: a molecular basis for odor recognition. Cell 65, 175–187 (1991).","doi":"10.1016/0092-8674(91)90418-X"},"OPTIC_NERVE_CN2":{"name":"Nervo ottico, chiasma e tratto ottico (II parte)","badge":"II PAIO CRANICO • VIA RETINOCALCARINA","summary":"È costituito dagli assoni delle cellule gangliari della retina (mielinizzati dagli oligodendrociti, costituendo un vero e proprio tratto del diencefalo), le cui fibre nasali si incrociano nel chiasma ottico lungo il percorso verso il corpo genicolato laterale.","clinical":"Neurite ottica retrobulbare (spesso manifestazione iniziale della sclerosi multipla, con deficit pupillare afferente relativo di Marcus Gunn), emianopsia bitemporale eteronoma (compressione del chiasma ottico da adenoma ipofisario) e papiledema.","functions":["Acquisizione ad alta risoluzione dell'immagine retinica foveale (macula) e periferica","Decussazione delle fibre dell'emiretina nasale nel chiasma ottico (che unisce gli emicampi visivi sinistro e destro)","Valutazione del riflesso fotomotorio pupillare diretto e consensuale verso l'area pre-tettale del mesencefalo"],"citation":"Toosy, A. T., Mason, D. F. & Miller, D. H. Optic neuritis. Lancet Neurol. 13, 83–99 (2014).","doi":"10.1016/S1474-4422(13)70259-X"},"OCULOMOTOR_NERVES_CN3_4_6":{"name":"Nervo oculomotore (III), nervo trocleare (IV) e nervo abducente (VI)","badge":"III, IV e VI PAIA • MOTRICITÀ OCULARE ESTRINSECA E INTRINSECA","summary":"Trio di nervi cranici motori che attraversano il seno cavernoso e la fessura orbitale superiore per controllare con precisione micrometrica i 6 muscoli extraoculari, il muscolo elevatore della palpebra e lo sfintere della pupilla.","clinical":"Paralisi del III paio (occhio deviato verso l’esterno e verso il basso, ptosi palpebrale e midriasi fissa dovute ad aneurisma dell’arteria comunicante posteriore), diplopia verticale quando si scendono le scale (lesione del IV paio) e strabismo convergente (lesione del VI paio).","functions":["CN III (oculomotore): innerva il dritto superiore, il dritto inferiore, il dritto mediale, l’obliquo inferiore, il levatore della palpebra e la miosi pupillare (Edinger-Westphal)","CN IV (Troclear): unico nervo che emerge dalla faccia dorsale del tronco e innerva il muscolo obliquo superiore (intorsione e depressione dell'occhio)","CN VI (abducente): innerva il muscolo retto laterale, determinando l'abduzione orizzontale del bulbo oculare"],"citation":"Büttner-Ennever, J. A. The extraocular motor nuclei: organization and functional neuroanatomy. Prog. Brain Res. 151, 95–125 (2006).","doi":"10.1016/S0079-6123(05)51004-5"},"TRIGEMINAL_NERVE_CN5":{"name":"Nervo trigemino (V paio: rami V1, V2 e V3)","badge":"V NERVO CRANICO • SENSIBILITÀ DEL VISO E MASTICAZIONE","summary":"Il più grosso dei nervi cranici, che emerge dalla faccia antero-laterale del ponte e si dirama nel ganglio del trigemino (semilunare di Gasser) nei tre grandi rami: oftalmico (V1), mascellare (V2) e mandibolare (V3).","clinical":"Nevralgia del trigemino (parossismi di dolore lancinante simile a una scossa elettrica nei territori V2/V3, spesso causati da compressione neurovascolare da parte dell’arteria cerebellare superiore), fisiopatologia dell’emicrania (sistema trigeminovascolare) e herpes zoster oftalmico.","functions":["Sensibilità tattile, termica e dolorosa di tutto il viso, della cornea, dei seni paranasali, dei denti, della parte anteriore della lingua (2/3) e della dura madre","Inervazione motoria branchiale (ramo V3) dei muscoli masticatori (massetere, temporale, pterigoideo mediale e laterale)","Valutazione del riflesso corneopalpebrale (V1) e del riflesso mentoniano/masseterico (V3)"],"citation":"Cruccu, G. et al. Trigeminal neuralgia: New classification and diagnostic grading for practice and research. Neurology 87, 220–228 (2016).","doi":"10.1212/WNL.0000000000002840"},"FACIAL_VESTIBULOCOCHLEAR_CN7_8":{"name":"Nervo facciale (VII) e nervo vestibolocochleare (VIII)","badge":"VII e VIII PAIA • MIMICA FACCIALE, UDITO E EQUILIBRIO","summary":"Emergono insieme dall'angolo pontocerebellare e penetrano nel meato acustico interno: il VII paio controlla la mimica facciale, la lacrimazione, la salivazione e il gusto anteriore; l'VIII paio è responsabile dell'udito (coclea) e dell'equilibrio (labirinto vestibolare).","clinical":"Paralisi facciale periferica di Bell (che colpisce i muscoli superiori e inferiori dell’emifaccia ipsilaterale con segno di Bell), vertigine parossistica posizionale benigna (VPPB), malattia di Ménière e schwannoma vestibolare.","functions":["CN VII (facciale): motricità di tutti i muscoli dell'espressione facciale, senso del gusto nei 2/3 anteriori della lingua (corda del timpano) e ghiandole lacrimali, sottomandibolari e sublinguali","CN VIII (Divisione cocleare): trasduzione sonora dall'organo di Corti ai nuclei cocleari","CN VIII (Divisione vestibolare): rilevamento dell'accelerazione angolare (canali semicircolari) e lineare (utricolo e sacculo)"],"citation":"Eviston, T. J. et al. Bell's palsy: aetiology, clinical features and multidisciplinary care. J. Neurol. Neurosurg. Psychiatry 86, 1356–1361 (2015).","doi":"10.1136/jnnp-2014-309563"},"VAGUS_NERVE_CN10":{"name":"Nervo vago (X pari) e asse parasimpatico","badge":"PAR CRANICO X • MAESTRO PARASIMPATICO TORACOABDOMINALE","summary":"Il nervo cranico con il percorso più lungo, che scende lungo il collo (guaina carotidea), il mediastino e lo iato esofageo per fornire circa il 75% di tutte le fibre parasimpatiche del corpo umano fino al colon trasverso.","clinical":"Raucedine/disfonia da paralisi delle corde vocali (lesione del nervo laringeo ricorrente), sincope vasovagale, gastroparesi diabetica e stimolazione del nervo vago (VNS) per l'epilessia refrattaria e la depressione resistente.","functions":["Riduzione della frequenza cardiaca (effetto cronotropico negativo sul nodo senoatriale) e broncocostrizione fisiologica","Stimolazione della peristalsi gastrointestinale, della secrezione acida gastrica, biliare e pancreatica (asse intestino-cervello)","Inervazione motoria della laringe (nervo laringeo ricorrente — fonazione) e del palato molle, oltre al riflesso barorecettore","Via antinfiammatoria colinergica (modulazione vagale della risposta immunitaria sistemica)"],"citation":"Tracey, K. J. The inflammatory reflex. Nature 420, 853–859 (2002).","doi":"10.1038/nature01321"},"GLOSSOPHARYNGEAL_ACCESSORY_HYPOGLOSSAL_CN9_11_12":{"name":"Nervi glossofaringeo (IX), accessorio (XI) e ipoglosso (XII)","badge":"IX, XI e XII PAIA • DEGLUTIZIONE, FONOARTICOLAZIONE E COLLO","summary":"Nervi bulbari inferiori che coordinano la sensibilità faringea e del seno carotideo (IX), la rotazione cervicale e il sollevamento delle spalle (XI) e la motricità intrinseca ed estrinseca della lingua (XII).","clinical":"Nevralgia glossofaringea, sindrome del forame giugulare (Vernet — IX, X e XI), abbassamento della spalla dovuto a lesione dell’XI paio e deviazione della lingua verso il lato della lesione con atrofia e fascicolazioni in caso di lesione del XII paio.","functions":["CN IX (glossofaringeo): senso del gusto e sensibilità del terzo posteriore della lingua, riflesso del vomito, ghiandola parotide e chemo/barorecettori del seno carotideo","CN XI (ramo spinale): innervazione motoria dei muscoli sternocleidomastoideo e trapezio","CN XII (ipoglosso): controllo motorio di tutti i muscoli della lingua (genioglosso, ipoglosso, stiloglosso)"],"citation":"Erman, A. B., Kejner, A. E., Hogikyan, N. D. & Feldman, E. L. Disorders of cranial nerves IX and X. Semin. Neurol. 29, 85–92 (2009).","doi":"10.1055/s-0028-1124027"},"CERVICAL_PLEXUS_PHRENIC":{"name":"Plesso cervicale e nervo frenico (C1–C5)","badge":"SNP CERVICALE • INERVAZIONE DEL DIAFRAGMA","summary":"Formato dai rami ventrali da C1 a C4 (con un contributo da C5), dà origine all’ansa cervicale che innerva i muscoli infraioidei e al fondamentale nervo frenico (C3, C4, C5), unico responsabile della contrazione del muscolo diaframma.","clinical":"Paralisi diaframmatica con elevazione paradossale dell'emicupola diaframmatica (lesione del nervo frenico) o arresto respiratorio meccanico in caso di trauma midollare cervicale alto (sopra C3).","functions":["Controllo ritmico e volontario del diaframma da parte del nervo frenico (\"C3, C4, C5 mantengono vivo il diaframma\")","Sensibilità cutanea del cuoio capelluto occipitale, del padiglione auricolare, della parte anteriore del collo e della regione sopraclaveare","Sensibilità dolorosa riferito del pericardio, della pleura mediastinica e del peritoneo subdiaphragmatico (dolore riferito alla spalla — Segno di Kehr)"],"citation":"Kim, J. S. et al. Anatomy and Pathology of the Cervical Plexus and Phrenic Nerve. RadioGraphics 38, 1153–1171 (2018).","doi":"10.1148/rg.2018170196"},"BRACHIAL_PLEXUS":{"name":"Plesso brachiale (radici C5–T1, tronchi e fasci)","badge":"SNP DELL'ARTO SUPERIORE • RETE ASCELLARE","summary":"Complessa rete anastomotica formata dai rami anteriori da C5 a T1 che attraversa la gola interscalenica e si divide in tronchi (superiore, medio, inferiore), divisioni e fasci (laterale, mediale e posteriore) per innervare l’intero arto superiore.","clinical":"Paralisi di Erb-Duchenne (lesione a livello di C5–C6 -> postura a «colletto da cameriere»), paralisi di Klumpke (lesione a livello di C8–T1 -> mano a artiglio + sindrome di Horner) e sindrome dello stretto toracico.","functions":["Parte superiore del tronco (C5–C6): abduzione della spalla (nervo ascellare / deltoide) e flessione del gomito (nervo muscolocutaneo / bicipite)","Fascio posteriore: estensione dell’intero arto superiore tramite il nervo radiale","Fascicoli laterale e mediale: motricità flessoria e intrinseca fine della mano tramite il nervo mediano e il nervo ulnare"],"citation":"Ferrante, M. A. Brachial plexopathies: classification, causes, and consequences. Muscle Nerve 30, 547–568 (2004).","doi":"10.1002/mus.20131"},"MEDIAN_ULNAR_RADIAL_NERVES":{"name":"Nervi mediano, ulnare e radiale (braccio, avambraccio e mano)","badge":"SNP BRACHIALE • MOTRICITÀ FINE DELLA MANO","summary":"Triade di grandi nervi terminali del plesso brachiale che attraversano il braccio, il gomito, l'avambraccio e il polso (canale carpale e canale di Guyon) per controllare la presa, la pinza fine e l'estensione delle dita.","clinical":"Sindrome del tunnel carpale / Mano scimmiesca (lesione del nervo mediano), mano a artiglio ulnare (segno di Froment nella lesione del nervo ulnare) e mano cadente / wrist drop (lesione del nervo radiale nel solco spirale dell’omero).","functions":["Nervo mediano (C5–T1): pronazione dell’avambraccio, opposizione del pollice (eminenza tenar) e sensibilità palmare dal 1° al 3° dito","Nervo ulnare (C8–T1): muscoli intrinseci della mano (interossei, adduttore del pollice e ipotenari) e sensibilità del quinto dito","Nervo radiale (C5–T1): estensione del gomito (tricipite), del polso e delle dita (compartimento posteriore)"],"citation":"Padua, L. et al. Carpal tunnel syndrome: clinical features, diagnosis, and management. Lancet Neurol. 15, 1273–1284 (2016).","doi":"10.1016/S1474-4422(16)30231-9"},"INTERCOSTAL_SYMPATHETIC_CHAIN":{"name":"Nervi intercostali (T1–T12) e catena simpatica toracolombare","badge":"SNP TORACICO E TRONCO SIMPATICO","summary":"Insieme dei 12 paia di nervi toracici segmentari (dermatomi T1–T12) associati ai gangli paravertebrali del tronco simpatico che coordinano la risposta adrenergica sistemica.","clinical":"Nevralgia post-erpetica (riattivazione del virus varicella-zoster in un ganglio della radice dorsale toracica), sindrome di Horner (lesione simpatica a livello di T1 / ganglio stellato) e iperidrosi primaria.","functions":["Inervazione motoria dei muscoli intercostali interni ed esterni nella meccanica ventilatoria toracica","Sensibilità esteroceptiva nell'area dei dermatomi toracici e della parete addominale (T4 = capezzolo; T10 = cicatrice ombelicale)","Catena simpatica: broncodilatazione, tachicardia, vasocostrizione splancnica, piloerezione e sudorazione (nervi splancnici)"],"citation":"Wehrwein, E. A., Orer, H. S. & Barman, S. M. Overview of the Anatomy, Physiology, and Pharmacology of the Autonomic Nervous System. Compr. Physiol. 6, 1239–1278 (2016).","doi":"10.1002/cphy.c150037"},"LUMBOSACRAL_PLEXUS":{"name":"Plesso lombo-sacrale e nervo femorale (L1–S4)","badge":"SNP LOMBOSACRALE • BACA e parte anteriore della coscia","summary":"Unione anatomica e funzionale dei plessi lombare (L1–L4, all’interno del muscolo grande psoas) e sacrale (L4–S4, nella parete pelvica posteriore), da cui hanno origine i nervi femorale, otturatorio, pudendo e sciatico.","clinical":"Neuropatia femorale (debolezza nel salire le scale/alzarsi dalla sedia, assenza del riflesso rotuleo e ipoestesia nel territorio del nervo safeno) e meralgia parestetica (compressione del nervo cutaneo femorale laterale).","functions":["Nervo femorale (L2–L4): flessione dell'anca (ileopsoas), estensione potente del ginocchio (quadricipite femorale) e riflesso rotuleo (L4)","Nervo otturatorio (L2–L4): adduzione della coscia e sensibilità della faccia mediale della coscia","Plesso sacrale e nervo pudendo (S2–S4): continenza urinaria/fecale e sensibilità perineale"],"citation":"Dyck, P. J. B. & Thaisetthawatkul, P. Lumbosacral plexopathy. Continuum (Minneap. Minn.) 20, 1343–1358 (2014).","doi":"10.1212/01.CON.0000455877.60932.d3"},"SCIATIC_TIBIAL_FIBULAR_NERVES":{"name":"Nervo sciatico (ischiatico), tibiale e peroneale comune (L4–S3)","badge":"IL NERVO PIÙ GRANDE DEL CORPO UMANO • ARTO INFERIORE","summary":"Il nervo più lungo e più grosso del corpo umano (radici L4–S3), che emerge dal forame ischiatico maggiore al di sotto del muscolo piriforme e si divide nella fossa poplitea nei nervi tibiale e peroneo comune fino al piede.","clinical":"Ciatalgia / Radicolopatia L5–S1 da ernia discale lombare (segno di Lasègue positivo), sindrome del muscolo piriforme e piede cadente / andatura a scavo (lesione del nervo fibulare comune a livello del collo del perone).","functions":["Tronco sciatico: flessione del ginocchio da parte dei muscoli ischiotibiali (bicipite femorale, semitendinoso e semimembranoso)","Nervo tibiale (L4–S3): flessione plantare del piede (gastrocnemio e soleo), riflesso achilleo (S1) e sensibilità della pianta del piede","Nervo peroneo comune (L4–S2): dorsiflessione della caviglia (muscolo tibiale anteriore), eversione del piede ed estensione delle dita del piede"],"citation":"Ropper, A. H. & Zafonte, R. D. Sciatica. N. Engl. J. Med. 372, 1240–1248 (2015).","doi":"10.1056/NEJMra1410151"},"INTERNAL_CAROTID_ARTERIES":{"name":"Arterie carotidee interne (circolazione anteriore)","badge":"VASCOLARE • L'80% DEL FLUSSO SANGUIGNO CEREBRALE","summary":"Principali tronchi arteriosi della circolazione cerebrale anteriore, che penetrano nella base del cranio attraverso il canale carotideo, attraversano il seno cavernoso (sifone carotideo) e si biforcano nelle arterie cerebrali anteriori e medie.","clinical":"Stenosi carotidea aterosclerotica con amaurosi fugace ipsilaterale (embolia nell'arteria centrale della retina) e ictus ischemico emisferico, dissezione carotidea (dolore cervicale + sindrome di Horner) e aneurismi paraclinoidi.","functions":["Fornisce circa l'80% dell'intero flusso sanguigno cerebrale (circa 750 mL/min a riposo)","Rami dell'arteria oftalmica (irrorazione della retina e del nervo ottico) e dell'arteria coroidea anteriore (capsula interna e ippocampo)","Collegamento con la circolazione posteriore tramite l'arteria comunicante posteriore"],"citation":"Brott, T. G. et al. Stenting versus Endarterectomy for Treatment of Carotid-Artery Stenosis. N. Engl. J. Med. 363, 11–23 (2010).","doi":"10.1056/NEJMoa0912321"},"VERTEBRAL_BASILAR_ARTERIES":{"name":"Arterie vertebrali e arteria basilare (circolazione posteriore)","badge":"VASCOLARE • IRRUGAZIONE DEL TRONCO E DEL CEREBELLO","summary":"Le due arterie vertebrali risalgono attraverso i forami trasversali da C6 a C1, penetrano nel forame magno e si uniscono alla giunzione bulbopontina per formare l'arteria basilare sul canale basilare del ponte.","clinical":"Insufficienza vertebrobasilare (vertigini, diplopia, disartria, atassia e drop attacks) e trombosi dell’arteria basilare (emergenza neurologica devastante che causa la sindrome da locked-in).","functions":["Irrorazione sanguigna vitale del bulbo, del ponte, del mesencefalo, del cervelletto (PICA, AICA e ACS), del talamo posteriore e del lobo occipitale","Orizione dell'arteria spinale anteriore e delle arterie cerebellari inferiori posteriori (PICA)","Biforcazione terminale dell'arteria basilare nelle due arterie cerebrali posteriori (ACP)"],"citation":"Savitz, S. I. & Caplan, L. R. Vertebrobasilar Disease. N. Engl. J. Med. 352, 2618–2626 (2005).","doi":"10.1056/NEJMra041544"},"CIRCLE_OF_WILLIS":{"name":"Poligono di Willis (circolo arterioso cerebrale)","badge":"ANASTOMOSI COLLATERALE DELLA BASE DEL CRANIO","summary":"Anello arterioso anastomotico eptagonale situato nella cisterna interpeduncolare attorno al chiasma ottico e all’infundibolo ipofisario, che collega la circolazione carotidea (anteriore) e quella vertebro-basilare (posteriore).","clinical":"Sede dell'85% degli aneurismi sacculari intracranici (in particolare nelle arterie comunicanti anteriore e posteriore), la cui rottura provoca un'emorragia subaracnoidea (ESA — \"il peggior mal di testa della vita\").","functions":["Ridistribuzione collaterale immediata del flusso sanguigno in caso di occlusione di una carotide o di una vertebra","Equalizzazione emodinamica della pressione di perfusione cerebrale tra i due emisferi","Origine delle arterie perforanti centrali (lenticolestriate e talamoperforanti) dirette al diencefalo e alla capsula interna"],"citation":"van Gijn, J., Kerr, R. S. & Rinkel, G. J. Subarachnoid haemorrhage. Lancet 369, 306–318 (2007).","doi":"10.1016/S0140-6736(07)60153-6"},"MIDDLE_CEREBRAL_ARTERY":{"name":"Arterie cerebrali media (ACM), anteriore (ACA) e posteriore (ACP)","badge":"TERRITORI VASCOLARI CORTICALI E PROFONDI","summary":"Le tre grandi coppie di arterie cerebrali che irrorano l’intera corteccia telencefalica e i nuclei profondi: l’ACM irrorano la convessità laterale (aree motorie/sensoriali del viso e del braccio, di Broca e di Wernicke); l’ACA irrorano la faccia mediale (gamba); l’ACP irrorano il lobo occipitale.","clinical":"Sede più comune dell'ictus ischemico: l'occlusione dell'ACM provoca emiplegia/emi-ipoestesia facio-brachiale contralaterale, deviazione dello sguardo verso la lesione e afasia (se a sinistra) o eminegligenza (se a destra).","functions":["Arteria cerebrale media (ACM): irrorazione di 2/3 della faccia dorsolaterale dei lobi frontale, parietale, temporale e dell’insula + arterie lenticolostriate","Arteria cerebrale anteriore (ACA): irrorazione della faccia mediale dei lobi frontale e parietale (area motoria e sensoriale dell'arto inferiore)","Arteria cerebrale posteriore (ACP): irrorazione della corteccia calcarina (lobo occipitale), dello splenio del corpo calloso e della regione temporale inferiore"],"citation":"Campbell, B. C. V. et al. Ischaemic stroke. Nat. Rev. Dis. Primers 5, 70 (2019).","doi":"10.1038/s41572-019-0118-8"},"DURAL_VENOUS_SINUSES":{"name":"Vene della dura madre e vene giugulari interne","badge":"DRENAGGIO VENOSO ENCEFALICO E RIASSORBIMENTO DEL LIQUIDO CEFALORACHIDIANO","summary":"Canali venosi endoteliali privi di valvole, scolpiti tra i foglietti periostale e meningeo della dura madre, responsabili del drenaggio di tutto il sangue venoso del cervello e del liquido cerebrospinale riassorbito verso le vene giugulari interne.","clinical":"Trombosi venosa cerebrale (TVC — cefalea refrattaria, papiledema, convulsioni e infarti venosi emorragici) e trombosi settica del seno cavernoso.","functions":["Drenaggio venoso corticale e subcorticale verso la confluenza dei seni (torcula di Erofilo), i seni trasversali e il seno sigmoideo","Riassorbimento continuo del liquido cerebrospinale (LCR) attraverso le granulazioni aracnoidee di Pacchioni nel seno sagittale superiore","Regolazione della pressione venosa intracranica (teoria di Monro-Kellie)"],"citation":"Stam, J. Thrombosis of the Cerebral Veins and Sinuses. N. Engl. J. Med. 352, 1791–1798 (2005).","doi":"10.1056/NEJMra042354"},"LATERAL_VENTRICLES":{"name":"Ventricoli laterali e plessi corioidi","badge":"SISTEMA VENTRICOLARE • PRODUZIONE DEL LIQUIDO CEFALORACHIDIANO (LCR)","summary":"Coppia di ampie cavità ependimarie a forma di \"C\" all'interno di ciascun emisfero cerebrale, che ospitano i plessi coroidi, i quali filtrano il plasma per produrre circa 500 mL di liquido cerebrospinale (LCR) al giorno.","clinical":"Idrocefalo comunicante o non comunicante (ventricolomegalia), idrocefalo a pressione normale dell'anziano (triade di Hakim-Adams: andatura aprassica, incontinenza urinaria e declino cognitivo).","functions":["Produzione attiva di liquido cerebrospinale (LCR) da parte degli ependimociti specializzati dei plessi corioidi","Drenaggio del liquido cerebrospinale verso il terzo ventricolo attraverso i forami interventricolari di Monro","Smorzamento idraulico-meccanico del cervello e depurazione metabolica (sistema glinfatico durante il sonno profondo)"],"citation":"Iliff, J. J. et al. A paravascular pathway facilitates CSF flow through the brain parenchyma and the clearance of interstitial solutes. Sci. Transl. Med. 4, 147ra111 (2012).","doi":"10.1126/scitranslmed.3003748"},"THIRD_FOURTH_VENTRICLES":{"name":"Terzo ventricolo, acquedotto di Silvio e quarto ventricolo","badge":"CIRCOLAZIONE DEL LIQUIDO CEFALORACHIDIANO E CISTERNE SUBARACNOIDEE","summary":"Via mediana di circolazione del liquido cerebrospinale che attraversa il diencefalo (3° ventricolo), scende attraverso lo stretto acquedotto cerebrale di Silvio nel mesencefalo fino al 4° ventricolo (tra ponte/bulbo e cervelletto), uscendo attraverso i forami di Luschka e Magendie.","clinical":"Idrocefalo ostruttivo acuto dovuto a stenosi dell'acquedotto di Silvius o compressione del quarto ventricolo causata da tumori della fossa posteriore (meduloblastoma, ependimoma) e malformazione di Arnold-Chiari.","functions":["Conduzione unidirezionale pulsatile del liquido cerebrospinale, guidata dalla sistole arteriosa corioidea e dalle ciglia ependimarie","Passaggio del liquido cerebrospinale (LCR) dal quarto ventricolo allo spazio subaracnoideo e alla cisterna magna attraverso i forami di Magendie (mediano) e di Luschka (laterali)","Comunicazione chimica con gli organi circoventricolari (Area Postrema, OVLT e Organo subfornicale)"],"citation":"Kahle, K. T., Kulkarni, A. V., Limbrick, D. D. & Warf, B. C. Hydrocephalus in children. Lancet 387, 788–799 (2016).","doi":"10.1016/S0140-6736(15)60694-8"},"BROCA_AREA_BA44_45":{"name":"Area di Broca (giro frontale inferiore — pars opercularis e triangularis)","badge":"AREA DI BRODMANN 44 E 45 • ESPRESSIONE DEL LINGUAGGIO","summary":"Centro corticale motorio del linguaggio situato nelle porzioni opercolare (BA 44) e triangolare (BA 45) del giro frontale inferiore dell’emisfero dominante (generalmente quello sinistro, circa il 95% dei destrimani). Coordina la pianificazione fonologica, la strutturazione sintattico-grammaticale e la programmazione motoria articolatoria prima di inviare i comandi alla corteccia motoria primaria orofacciale (Area 4).","clinical":"Afasia di Broca (afasia espressiva o non fluente dovuta all’occlusione del ramo superiore M2 dell’arteria cerebrale media sinistra): linguaggio telegrafico, agrammatismo, intenso sforzo articolatorio e difficoltà nella ripetizione, ma con comprensione uditiva ampiamente preservata e dolorosa consapevolezza del deficit.","functions":["Codifica fonologica e assemblaggio sequenziale di morfemi e fonemi nelle parole articolate (Pars Opercularis — BA 44)","Elaborazione sintattico-grammaticale complessa e selezione lessico-semantica esecutiva (Pars Triangularis — BA 45)","Coordinamento diretto con la corteccia motoria della laringe, della lingua, delle labbra e del palato (giro precentrale inferiore) e con l’insula anteriore (giro di Dronkers)","Integrazione bidirezionale con l’area di Wernicke (BA 22) attraverso il fascio arcuato e il fascio longitudinale superiore"],"citation":"Dronkers, N. F., Plaisant, O., Iba-Zizen, M. T. & Cabanis, E. A. Paul Broca's historic cases: high resolution MR imaging of the brains of Leborgne and Lelong. Brain 130, 1432–1441 (2007).","doi":"10.1093/brain/awm042"},"WERNICKE_AREA_BA22":{"name":"Area di Wernicke (giro temporale superiore posteriore)","badge":"AREA DI BRODMANN 22 • COMPRENSIONE DEL LINGUAGGIO","summary":"Centro corticale di decodifica fonemica e comprensione lessico-semantica situato nel terzo posteriore del giro temporale superiore sinistro (Area 22 di Brodmann / Planum Temporale), adiacente alla corteccia uditiva primaria (Giri di Heschl — BA 41/42).","clinical":"Afasia di Wernicke (afasia ricettiva o fluente dovuta all’occlusione del ramo inferiore M2 dell’arteria cerebrale media sinistra): discorso fluente nel ritmo e nella melodia (“insalata di parole” / gergo afasico), ricco di parafasie fonemiche, parafasie semantiche e neologismi, accompagnato da una grave incapacità di comprendere il linguaggio parlato/scritto e da anosognosia del proprio deficit.","functions":["Riconoscimento acustico-fonologico dei suoni del parlato percepiti dai giri trasversali di Heschl (BA 41/42)","Accesso al lessico semantico mentale: conversione di sequenze sonore o grafemi in significato concettuale comprensibile","Monitoraggio in tempo reale del proprio discorso (feedback uditivo-verbale) per evitare parafasi fonemiche e semantiche","Proiezione delle rappresentazioni semantiche decodificate verso l’area di Broca attraverso il fascio arcuato"],"citation":"Hickok, G. & Poeppel, D. The cortical organization of speech processing. Nat. Rev. Neurosci. 8, 393–402 (2007).","doi":"10.1038/nrn2113"},"ARCUATE_FASCICULUS_BA39_40":{"name":"Fascicolo arcuato e territorio di Geschwind (giri supramarginale e angolare)","badge":"CONNETTOMA DORSALE DEL LINGUAGGIO • BRODMANN 39 E 40","summary":"Fascio associativo di sostanza bianca a forma di arco che circonda la fessura laterale di Sylvius per collegare l’area di Wernicke (BA 22) all’area di Broca (BA 44/45), integrandosi nel lobo parietale inferiore — il giro supramarginale (BA 40) e il giro angolare (BA 39, territorio di Geschwind).","clinical":"Afasia di conduzione (lesione del fascio arcuato / giro supramarginale): comprensione preservata e linguaggio fluente, ma grave incapacità di ripetere le parole ascoltate e parafasie fonemiche con “condotta di approssimazione” (“conduite d’approche”). Una lesione del giro angolare dominante (BA 39) causa la sindrome di Gerstmann (acalculia, agrafia, agnosia digitale e disorientamento destra-sinistra) e alexia con agrafia.","functions":["Via dorsale fonologica (fascicolo arcuato): trasmissione somato-uditiva ultrarapida per la ripetizione fedele delle parole e l'apprendimento di nuovi vocaboli","Giro supramarginale (BA 40): circuito fonologico della memoria operativa verbale e integrazione somatosensoriale dell'articolazione","Giro Angolare (BA 39): hub multimodale visivo-uditivo-tattile essenziale per la lettura (conversione grafema-fonema), la scrittura e il calcolo simbolico"],"citation":"Catani, M., Jones, D. K. & ffytche, D. H. Perisylvian language networks of the human brain. Ann. Neurol. 57, 8–16 (2005).","doi":"10.1002/ana.20319"},"PREFRONTAL_DLPFC_BA9_46":{"name":"Corteccia prefrontale dorsolaterale e orbitofrontale (funzioni esecutive)","badge":"AREE DI BRODMANN 9, 10, 11 E 46 • CONTROLLO ESECUTIVO","summary":"Regione associativa multimodale anteriore del lobo frontale, l’ultima a completare la mielinizzazione ontogenetica nell’essere umano (~25 anni). Si suddivide nel circuito dorsolaterale (BA 9/46 — funzioni esecutive «fredde»: memoria di lavoro, pianificazione e flessibilità) e nel circuito orbitofrontale/ventromediale (BA 10/11/12 — funzioni esecutive «calde»: regolazione affettiva, etica e inibizione degli impulsi).","clinical":"Sindrome disesecutiva dorsolaterale (deficit dell'attenzione esecutiva, perseverazione nel test del Wisconsin e incapacità di pianificare) e sindrome orbitofrontale (\"Phineas Gage\": disinibizione comportamentale, infantilismo/moria, labilità emotiva e sociopatia acquisita).","functions":["Mantenimento e elaborazione attiva delle informazioni nella memoria di lavoro (buffer esecutivo centrale di Baddeley nella BA 9/46)","Controllo inibitorio top-down sull’amigdala e sul sistema limbico, che sopprime le risposte impulsive inappropriate","Flessibilità cognitiva, alternanza di strategie (set-shifting) e ragionamento ipotetico-deduttivo astratto","Processo decisionale basato sul valore, empatia cognitiva (Teoria della Mente) e giudizio morale (corteccia orbitofrontale BA 11)"],"citation":"Baddeley, A. Working memory: looking back and looking forward. Nat. Rev. Neurosci. 4, 829–839 (2003).","doi":"10.1038/nrn1201"},"PRIMARY_MOTOR_M1_BA4":{"name":"Corteccia motoria primaria M1 (giro precentrale e omuncolo di Penfield)","badge":"AREA DI BRODMANN 4 • MOTRICITÀ VOLONTARIA (STRATO V)","summary":"Fascia corticale agranulare situata nel giro precentrale, immediatamente anteriormente al solco centrale di Rolando. Ospita nello strato V le cellule piramidali giganti di Betz, i cui assoni scendono lungo la corona radiante e il braccio posteriore della capsula interna formando il tratto corticospinale e il tratto corticonucleare.","clinical":"Sindrome del motoneurone superiore (emiparesi/emiplegia controlaterale, spasticità a coltello, iperreflessia profonda, clono e segno di Babinski positivo), crisi epilettiche focali motorie con marcia di Jackson e degenerazione selettiva nella sclerosi laterale amiotrofica (SLA).","functions":["Rappresentazione somatotopica invertita e sproporzionata del corpo umano (Omuncolo motorio di Penfield: mano/pollice e faccia/lingua nella convessità laterale irrorata dall’ACM; gamba/piede nel lobo paracentrale mediale irrorato dall’ACA)","Misurazione della forza, della direzione e della velocità della contrazione muscolare volontaria fine e distale (in particolare la pinza digitale e la mimica/il parlato)","Proiezione diretta dai motoneuroni superiori dello strato V ai motoneuroni alfa del midollo spinale contralaterale"],"citation":"Gordon, E. M. et al. A somato-cognitive action network alternates with effector regions in motor cortex (Penfield Homunculus & Betz Layer V). Nature 617, 351–359 (2023).","doi":"10.1038/s41586-023-05964-2"},"PRIMARY_SOMATOSENSORY_S1_BA312":{"name":"Corteccia somatosensoriale primaria S1 (giro postcentrale)","badge":"AREE DI BRODMANN 3, 1 E 2 • OMUNCOLO SENSORIALE","summary":"Fascia corticale granulare (coniocorteccia con strato IV iper-sviluppato) situata nel giro post-centrale, posteriormente al solco centrale di Rolando. Riceve le proiezioni talamiche dai nuclei VPL (corpo: colonne dorsali/lemnisco mediale e tratto spinotalamico) e VPM (faccia e cavità orale tramite il lemnisco trigeminale).","clinical":"Emi-ipoestesia o emianestesia controlaterale, perdita della propriocezione cosciente (atassia sensoriale), astereognosia (incapacità di identificare gli oggetti al tatto con gli occhi chiusi), agrafestesia e fenomeno dell'arto fantasma dovuto alla riorganizzazione plastica somatotopica.","functions":["Area 3a: ricezione delle informazioni propriocettive consce provenienti dai fusi neuromuscolari e dagli organi tendinei di Golgi","Area 3b e Area 1: discriminazione tattile epicritica di due punti, consistenza e vibrazione cutanea (corpicelli di Meissner, Merkel e Pacini)","Area 2: integrazione tattile-proprioceptiva della forma e delle dimensioni tridimensionali degli oggetti palpati (stereognosia)","Mappatura somatotopica dell'omuncolo sensoriale di Penfield (labbra, lingua e polpe digitali con massima densità corticale)"],"citation":"Abraira, V. E. & Ginty, D. D. The sensory neurons of touch. Neuron 79, 618–639 (2013).","doi":"10.1016/j.neuron.2013.07.051"},"PRIMARY_AUDITORY_A1_BA41_42":{"name":"Corteccia uditiva primaria A1 (giri trasversali di Heschl)","badge":"AREE DI BRODMANN 41 E 42 • MAPPA TONOTOPICA AUDITIVA","summary":"Situato sulla parete superiore del giro temporale superiore (piano sopratemporale), nascosto in profondità nella fessura laterale di Silvius. Riceve le radiazioni acustiche provenienti dal corpo genicolato mediale del talamo, preservando la mappa tonotopica della membrana basilare della coclea.","clinical":"Poiché ciascuna corteccia uditiva primaria riceve afferenze bilaterali da entrambe le orecchie (tramite il corpo trapezoidale e il lemnisco laterale), le lesioni unilaterali causano solo una lieve difficoltà nella localizzazione del suono; le lesioni bilaterali nei giri di Heschl provocano sordità corticale o agnosia uditiva verbale pura.","functions":["Organizzazione tonotopica precisa: le frequenze acute vengono elaborate nella porzione posteromediale e quelle gravi nella porzione anterolaterale","Analisi temporale dei transienti acustici rapidi, fondamentali per distinguere le consonanti occlusive del parlato","Localizzazione binaurale della sorgente sonora nello spazio orizzontale tramite la differenza interaurale di tempo e intensità","Trasmissione immediata all'area di Wernicke (BA 22) per la decodifica fonologica del linguaggio"],"citation":"Moerel, M., De Martino, F. & Formisano, E. An anatomical and functional topography of human auditory cortical areas. Front. Neurosci. 8, 225 (2014).","doi":"10.3389/fnins.2014.00225"},"PRIMARY_VISUAL_V1_BA17":{"name":"Corteccia visiva primaria V1 (corteccia calcarina / stria di Gennari)","badge":"AREA DI BRODMANN 17 • CORTEX STRIAATO RETINOTOPICO","summary":"Situato sui margini superiore (cuneo) e inferiore (giro linguale) del solco calcarino, sulla faccia mediale del lobo occipitale. È denominata corteccia striata a causa della prominente fascia mielinizzata visibile ad occhio nudo nello strato IVb (stria di Gennari), che riceve le radiazioni ottiche di Gratiolet provenienti dal corpo genicolato laterale (CGL).","clinical":"Emianopsia omonima controlaterale con conservazione maculare (occlusione dell’arteria cerebrale posteriore), quadrantopsia superiore (“Pie in the Sky” — lesione dell’ansa di Meyer temporale) o inferiore (“Pie on the Floor” — lesione della radiazione parietale) e cecità corticale con sindrome di Anton.","functions":["Mappa retinotopica con ingrandimento foveale: la macula (visione centrale ad alta acuità) occupa il terzo posteriore del polo occipitale; il quadrante visivo superiore si proietta sul labbro calcarino inferiore e quello inferiore sul labbro superiore","Colonne di dominanza oculare e colonne di orientamento (Hubel & Wiesel: cellule semplici, complesse e ipercomplesse)","Estrazione primaria di orientamento dei bordi, frequenza spaziale, contrasto luminoso, colore (blob di citocromo ossidasi) e disparità binoculare","Distribuzione alla via dorsale occipito-parietale (“Dove/Come agire”) e alla via ventrale occipito-temporale (“Che cos’è”)"],"citation":"Hubel, D. H. & Wiesel, T. N. Receptive fields, binocular interaction and functional architecture in the cat's visual cortex. J. Physiol. 160, 106–154 (1962).","doi":"10.1113/jphysiol.1962.sp006837"},"NEURON_SOMA":{"name":"Corpo cellulare (Soma / Pericario)","badge":"Centro metabolico e integrazione sinaptica","summary":"Centro trofico e genomico del neurone piramidale dello strato V neocorticale. Contiene il nucleo eucromatico sferico, corpuscoli di Nissl densi (reticolo endoplasmatico rugoso iperattivo) e un complesso di Golgi altamente attivo.","clinical":"La degenerazione del soma con cromatolisi centrale è il marcatore classico dell'assotomia retrograda e dell'apoptosi nella sclerosi laterale amiotrofica (SLA) e nell'ischemia cerebrale acuta.","functions":[],"citation":"Spruston, N. Pyramidal neurons: dendritic structure and synaptic integration. Nat. Rev. Neurosci. 9, 206–221 (2008).","doi":"10.1038/nrn2286"},"NEURON_NUCLEUS":{"name":"Nucleo eucromatico e nucleolo","badge":"Trascrizione e sintesi proteica","summary":"Nucleo vescicolare con predominanza di eucromatina decondensata, che riflette un tasso costante di trascrizione dei canali ionici, dei recettori postsinaptici e delle tubuline per il mantenimento assonale.","clinical":"Le inclusioni intranucleari anomale (TDP-43 nella SLA/demenza frontotemporale, coda poliQ nella malattia di Huntington) sequestrano il meccanismo di splicing e provocano il collasso della trascrizione neuronale.","functions":[],"citation":"Yap, E. L. & Greenberg, M. E. Activity-Regulated Transcription: Bridging the Gap between Neural Activity and Behavior. Neuron 100, 330–348 (2018).","doi":"10.1016/j.neuron.2018.09.044"},"NEURON_DENDRITES":{"name":"Albero dendritico e spine","badge":"Ricezione postsinaptica e plasticità LTP","summary":"Albero ramificato con un lungo dendrito apicale ascendente e dendriti basali. Ricoperto da migliaia di spine dendritiche riccamente dotate di recettori glutamatergici AMPA e NMDA.","clinical":"Perdita precoce delle spine dendritiche indotta da oligomeri solubili di β-amiloide (Aβ42) nella malattia di Alzheimer; alla base del deficit di plasticità sinaptica e della mancata potenziazione a lungo termine (LTP).","functions":[],"citation":"Rall, W. Branching dendritic trees and motoneuron membrane resistivity (Rall's 3/2 Power Law). Exp. Neurol. 1, 491–527 (1959).","doi":"10.1016/0014-4886(59)90046-9"},"NEURON_AXON_HILLOCK":{"name":"Cono di impianto e zona di innesco (AIS)","badge":"Generazione del potenziale d'azione","summary":"Segmento iniziale dell'assone (AIS - Axon Initial Segment). Presenta la più alta densità di canali del sodio voltaggio-dipendenti (NaV1.6) e funge da sommatore digitale e da trigger elettrico del potenziale d'azione.","clinical":"Le canalopatie caratterizzate da mutazioni nei canali NaV (gene SCN1A nella sindrome di Dravet) destabilizzano la soglia di attivazione, causando ipereccitabilità e crisi epilettiche farmacoresistenti.","functions":[],"citation":"Kole, M. H. P. et al. Action potential generation requires a high sodium channel density in the axon initial segment. Nat. Neurosci. 11, 178–186 (2008).","doi":"10.1038/nn2040"},"NEURON_MYELIN":{"name":"Guaina mielinica (oligodendrociti)","badge":"Isolamento lipidico e conduzione saltatoria","summary":"Molteplici strati concentrici di membrana plasmatica ricca di sfingomielina e cerebrosidi, formati dagli oligodendrociti nel SNC. Riduce la capacità della membrana e aumenta la resistenza transmembranaria.","clinical":"Attacco autoimmune mediato dai linfociti T contro la proteina basica della mielina (MBP) e la MOG nella sclerosi multipla; provoca il blocco della conduzione saltatoria, il rallentamento assonale e deficit neurologici multifocali.","functions":[],"citation":"Nave, K. A. & Werner, H. B. Myelination of the nervous system: mechanisms and functions. Annu. Rev. Cell Dev. Biol. 30, 503–533 (2014).","doi":"10.1146/annurev-cellbio-100913-013101"},"NEURON_SCHWANN":{"name":"Cellula di Schwann (SNP della mielinizzazione)","badge":"Supporto e rigenerazione nel sistema nervoso periferico","summary":"Cellula gliale periferica responsabile della formazione della mielina negli assoni del SNP (un solo segmento per cellula) e della secrezione di neurotrofine (NGF, BDNF) durante il processo rigenerativo.","clinical":"La polirradicoloneuropatia infiammatoria demielinizzante (sindrome di Guillain-Barré) colpisce la mielina periferica e le cellule di Schwann in seguito a infezioni, provocando una tetraparesi flaccida arreflessa di tipo ascendente.","functions":[],"citation":"Fünfschilling, U. et al. Glycolytic oligodendrocytes maintain myelin and long-term axonal integrity. Nature 485, 517–521 (2012).","doi":"10.1038/nature11007"},"NEURON_NODE_RANVIER":{"name":"Noduli di Ranvier","badge":"Propagazione saltatoria e canali NaV1.6","summary":"Discontinuità periodiche (1–2 µm) tra i segmenti mielinizzati. Presentano un’altissima densità di canali NaV1.6 ancorati dall’anchirina-G, consentendo la rigenerazione del potenziale d’azione fino a 120 m/s.","clinical":"Gli anticorpi anti-neurofascina 155/186 o anti-contactina attaccano la giunzione paranodale nelle neuropatie nodopate autoimmuni, interrompendo l'isolamento nodale e causando un blocco acuto della conduzione motoria.","functions":[],"citation":"Rasband, M. N. & Peles, E. Mechanisms of node of Ranvier assembly. Nat. Rev. Neurosci. 22, 7–20 (2021).","doi":"10.1038/s41583-020-00406-8"},"NEURON_TERMINAL":{"name":"Punto terminale e terminazione assonale","badge":"Canali CaV2.1 ed esocitosi vescicolare","summary":"Dilatazione terminale dell'assone contenente mitocondri in abbondanza, complessi SNARE (sinaptobrevina, sintaxina, SNAP-25) e canali del calcio voltaggio-dipendenti di tipo P/Q (CaV2.1).","clinical":"Le tossine batteriche (tossina botulinica, tetano) scindono in modo irreversibile le proteine SNARE, bloccando l'esocitosi dell'acetilcolina o del GABA e provocando una paralisi flaccida o spastica fulminante.","functions":[],"citation":"Südhof, T. C. Neurotransmitter release: the last millisecond in the life of a synaptic vesicle. Neuron 80, 675–690 (2013).","doi":"10.1016/j.neuron.2013.10.022"},"NEURON_SYNAPSE":{"name":"Fessura sinaptica e densità postsinaptica","badge":"Trasmissione neurochimica e recettori","summary":"Spazio extracellulare di 20 nm tra la membrana pre- e post-sinaptica. L'afflusso di calcio innesca il rilascio di glutammato nella fessura sinaptica, legandosi ai recettori AMPA, NMDA e mGluR presenti nella densità post-sinaptica (PSD-95).","clinical":"L'eccessiva esposizione al glutammato nell'ischemia acuta provoca un afflusso massiccio e incontrollato di calcio attraverso i recettori NMDA iperattivati, generando eccitotossicità, disfunzione mitocondriale e apoptosi a cascata.","functions":[],"citation":"Kano, M. et al. Endocannabinoid-mediated control of synaptic transmission. Physiol. Rev. 89, 309–380 (2009).","doi":"10.1152/physrev.00019.2008"},"NEURON_AXON":{"name":"Cono di impianto e zona di innesco (AIS)","badge":"Generazione del potenziale d'azione","summary":"Segmento iniziale dell'assone (AIS - Axon Initial Segment). Presenta la più alta densità di canali del sodio voltaggio-dipendenti (NaV1.6) e funge da sommatore digitale e da trigger elettrico del potenziale d'azione.","clinical":"Le canalopatie caratterizzate da mutazioni nei canali NaV (gene SCN1A nella sindrome di Dravet) destabilizzano la soglia di attivazione, causando ipereccitabilità e crisi epilettiche farmacoresistenti.","functions":[],"citation":"Kole, M. H. P. et al. Action potential generation requires a high sodium channel density in the axon initial segment. Nat. Neurosci. 11, 178–186 (2008).","doi":"10.1038/nn2040"},"NEURON_RANVIER":{"name":"Noduli di Ranvier","badge":"Propagazione saltatoria e canali NaV1.6","summary":"Discontinuità periodiche (1–2 µm) tra i segmenti mielinizzati. Presentano un’altissima densità di canali NaV1.6 ancorati dall’anchirina-G, consentendo la rigenerazione del potenziale d’azione fino a 120 m/s.","clinical":"Gli anticorpi anti-neurofascina 155/186 o anti-contactina attaccano la giunzione paranodale nelle neuropatie nodopate autoimmuni, interrompendo l'isolamento nodale e causando un blocco acuto della conduzione motoria.","functions":[],"citation":"Rasband, M. N. & Peles, E. Mechanisms of node of Ranvier assembly. Nat. Rev. Neurosci. 22, 7–20 (2021).","doi":"10.1038/s41583-020-00406-8"}}
+{
+  "MENINGES_DURA_ARACHNOID_PIA": {
+    "name": "Meningi (dura madre, aracnoide e pia madre)",
+    "badge": "MENINGI E SETTI DURALI • PROTEZIONE DEL SISTEMA NERVOSO CENTRALE",
+    "summary": "Tre membrane concentriche che rivestono e proteggono il sistema nervoso centrale: (1) Dura madre (paquimeninge fibrosa esterna con la falce cerebrale nella fessura interemisferica e il tentorio del cervelletto), (2) membrana aracnoidea trabecolare nello spazio subaracnoideo riempito da liquido cerebrospinale (LCS) e granulazioni aracnoidee di Pacchioni in prossimità del seno sagittale superiore, e (3) pia madre vascolare intima aderente alle circonvoluzioni e ai solchi corticali.",
+    "clinical": "Meningite batterica o virale (rigidità del collo, segni di Kernig e Brudzinski), ematoma epidurale (rottura dell’arteria meningea media), ematoma subdurale (rottura delle vene a ponte corticali) ed emorragia subaracnoidea.",
+    "functions": [
+      "Protezione meccanica contro i traumi cranio-encefalici e compartimentazione cranica (falce cerebrale e tentorio del cervelletto)",
+      "Sostegno idrostatico del cervello galleggiante nel liquido subaracnoideo (riducendo il peso effettivo da 1.400 g a circa 50 g)",
+      "Riassorbimento unidirezionale del liquido cerebrospinale (LCS) da parte delle granulazioni aracnoidee di Pacchioni verso il seno sagittale superiore",
+      "Barriera emato-liquorica e rivestimento piale perivascolare (Spazi di Virchow-Robin / Sistema glinfatico)"
+    ],
+    "citation": "Louveau, A. et al. Structural and functional features of central nervous system lymphatic vessels. Nature 523, 337–341 (2015).",
+    "doi": "10.1038/nature14432",
+    "neurotransmitters": [
+      "CGRP e Sostanza P (Innervazione Meningea Trigeminovascolare V1/V2/V3)",
+      "Ossido Nitrico"
+    ]
+  },
+  "FRONTAL_LOBE": {
+    "name": "Lobo Frontale",
+    "badge": "CORTEX TELENCEFALICO",
+    "summary": "Sede delle funzioni esecutive superiori, della pianificazione, del controllo inibitorio (corteccia prefrontale dorsolaterale e orbitofrontale), della motricità volontaria somatotopica (giro precentrale / Omuncolo motorio di Penfield) e dell’espressione motoria del linguaggio (area di Broca).",
+    "clinical": "Afasia motoria di Broca (linguaggio non fluente con comprensione preservata), emiparesi/emiplegia controlaterale, sindrome disesecutiva o apatia/disinibizione frontale (sindrome di Phineas Gage) e demenza frontotemporale.",
+    "functions": [
+      "Esecuzione motoria volontaria contralaterale attraverso il tratto corticospinale piramidale (area 4)",
+      "Pianificazione motoria complessa, coordinazione bimanuale e sguardo combinato (Aree 6 e 8)",
+      "Memoria di lavoro, astrazione, giudizio etico e regolazione del comportamento sociale (Aree 9–12)",
+      "Programmazione fonologica e sintattica del linguaggio parlato e scritto (Area di Broca — 44 e 45)"
+    ],
+    "citation": "Miller, E. K. & Cohen, J. D. An integrative theory of prefrontal cortex function. Annu. Rev. Neurosci. 24, 167–202 (2001).",
+    "doi": "10.1146/annurev.neuro.24.1.167",
+    "neurotransmitters": [
+      "Glutammato (Piramidale)",
+      "Dopamina (Via Mesocorticale D1)",
+      "GABA (Interneuroni)",
+      "Noradrenalina"
+    ]
+  },
+  "PARIETAL_LOBE": {
+    "name": "Lobo Parietale",
+    "badge": "CORTEX SOMATOSENSORIALE",
+    "summary": "Centro primario di integrazione somatosensoriale (tatto epicritico, propriocezione cosciente, dolore e temperatura nel giro post-centrale), percezione visuo-spaziale, schema corporeo e calcolo simbolico.",
+    "clinical": "Negligenza spaziale contralaterale (lesione parietale destra), astereognosia, aprassia ideomotoria e sindrome di Gerstmann (agnosia digitale, acalculia, agrafia e disorientamento destra-sinistra nel giro angolare dominante).",
+    "functions": [
+      "Somatotopia sensoriale primaria nel giro post-centrale (omuncolo sensoriale — aree 3, 1 e 2)",
+      "Stereognosia (riconoscimento tattile degli oggetti) e grafestesia nel lobo parietale superiore",
+      "Integrazione semantica multimodale, lettura e calcolo nei giri supramarginale (40) e angolare (39)",
+      "Attenzione spaziale tridimensionale e mappa egocentrica/alocentrica dello spazio peripersonale"
+    ],
+    "citation": "Culham, J. C. & Kanwisher, N. G. Neuroimaging of cognitive functions in human parietal cortex. Curr. Opin. Neurobiol. 11, 157–163 (2001).",
+    "doi": "10.1016/S0959-4388(00)00191-4",
+    "neurotransmitters": [
+      "Glutammato",
+      "Acetilcolina (Attenzione Corticale)",
+      "GABA"
+    ]
+  },
+  "TEMPORAL_LOBE": {
+    "name": "Lobo Temporale",
+    "badge": "UDITO, LINGUAGGIO E MEMORIA",
+    "summary": "Elabora l’udito primario (giri trasversali di Heschl), la comprensione semantica del linguaggio (area di Wernicke), il riconoscimento visivo dei volti (giro fusiforme) e ospita, nella sua parte mediale, il complesso ippocampale-amigdaloide.",
+    "clinical": "Afasia sensoriale di Wernicke (linguaggio fluente ma parafasico/neologistico e senza comprensione), prosopagnosia (incapacità di riconoscere i volti) ed epilessia del lobo temporale con aure olfattive/déjà vu.",
+    "functions": [
+      "Tonotopia uditiva primaria e secondaria nei giri di Heschl (aree 41 e 42)",
+      "Decodifica fonemica e comprensione del linguaggio nell'area di Wernicke (area 22 posteriore)",
+      "Via visiva ventrale (“Cosa?”): riconoscimento di oggetti e volti nel giro fusiforme (area 37)",
+      "Integrazione uditivo-limbica e consolidamento dei ricordi semantici a lungo termine"
+    ],
+    "citation": "Binder, J. R. et al. Human temporal lobe activation by speech and nonspeech sounds. Brain 123, 2371–2385 (2000).",
+    "doi": "10.1093/brain/123.12.2371",
+    "neurotransmitters": [
+      "Glutammato (NMDA/AMPA)",
+      "Acetilcolina",
+      "Dopamina",
+      "GABA"
+    ]
+  },
+  "OCCIPITAL_LOBE": {
+    "name": "Lobo Occipitale",
+    "badge": "ELABORAZIONE VISIVA",
+    "summary": "Dedicato interamente alla vista, riceve le proiezioni ottiche dal corpo genicolato laterale a livello dei bordi del solco calcario (V1 / Area 17 — Stria di Gennari) e le distribuisce alle aree associative V2–V5.",
+    "clinical": "Emianopsia omonima controlaterale con conservazione della macula (occlusione dell'arteria cerebrale posteriore), cecità corticale con sindrome di Anton (negazione della cecità e confabulazione visiva) e acromatopsia centrale.",
+    "functions": [
+      "Mappatura retinotopica punto a punto nella corteccia visiva primaria (V1 / Area 17)",
+      "Scomposizione dell’orientamento dei bordi, contrasto binoculare, disparità di profondità e colore (V2/V4)",
+      "Percezione del movimento e velocità ottica (Area V5 / MT)",
+      "Origine delle vie visive dorsali (parietali — «Dove/Come agire») e ventrali (temporali — «Che cos’è»)"
+    ],
+    "citation": "Wandell, B. A., Dumoulin, S. O. & Brewer, A. A. Visual field maps in human cortex. Neuron 56, 366–383 (2007).",
+    "doi": "10.1016/j.neuron.2007.10.012",
+    "neurotransmitters": [
+      "Glutammato",
+      "GABA (Cellule a Canestro Parvalbumina+)",
+      "Acetilcolina"
+    ]
+  },
+  "INSULAR_CORTEX": {
+    "name": "Corteccia insulare (Insula di Reil)",
+    "badge": "INTEROCEZIONE ED EMPATIA",
+    "summary": "Quinto lobo cerebrale nascosto in profondità nel solco laterale di Silvius, responsabile dell'interocepzione cosciente (percezione dei battiti cardiaci, della respirazione, del dolore viscerale e della fame), del gusto primario e dell'empatia affettiva.",
+    "clinical": "Aritmie neurogeniche e inversione dell'onda T dopo ictus insulare destro, improvvisa perdita della fissura dovuta alla nicotina/dipendenza chimica in seguito a lesione insulare e alterazioni nella percezione del dolore (assimbolia del dolore).",
+    "functions": [
+      "Mappa interoceptiva viscerale consapevole (stato fisiologico interno del corpo)",
+      "Corteccia gustativa primaria e integrazione olfattivo-gustativa del gusto",
+      "Elaborazione della matrice affettiva del dolore, avversione al rischio, disgusto ed empatia emotiva",
+      "Controllo autonomo cardiovascolare (modulazione simpatica/parasimpatica della frequenza cardiaca)"
+    ],
+    "citation": "Craig, A. D. How do you feel — now? The anterior insula and human awareness. Nat. Rev. Neurosci. 10, 59–70 (2009).",
+    "doi": "10.1038/nrn2555",
+    "neurotransmitters": [
+      "Glutammato",
+      "Serotonina (5-HT)",
+      "Dopamina",
+      "Peptidi Oppioidi"
+    ]
+  },
+  "CEREBELLUM": {
+    "name": "Cerebellum (Foglia, Vermis e emisferi)",
+    "badge": "COORDINAZIONE E APPRENDIMENTO MOTORIO",
+    "summary": "Contiene più della metà di tutti i neuroni del cervello umano (~69 miliardi), organizzati in sottili strati orizzontali (folia) e cellule di Purkinje che confrontano l'intenzione motoria corticale con il feedback propriocettivo in tempo reale.",
+    "clinical": "Sindrome cerebellare ipsilaterale: atassia della deambulazione (base allargata), dismetria (test indice-naso), disdiadococinesia, tremore intenzionale, disartria scandita e nistagmo.",
+    "functions": [
+      "Coordinazione fine della forza, dell'ampiezza e della sincronizzazione muscolare (metria e diadococinesia)",
+      "Mantenimento dell'equilibrio assiale e del riflesso vestibolo-oculare (lobo floculonodulare e vermis)",
+      "Correzione istantanea degli errori motori tramite le fibre rampicanti dell’oliva inferiore sulle cellule di Purkinje",
+      "Apprendimento motorio procedurale e automatizzazione delle abilità cognitivo-motorie"
+    ],
+    "citation": "Herculano-Houzel, S. The human brain in numbers: a linearly scaled-up primate brain. Front. Hum. Neurosci. 3, 31 (2009).",
+    "doi": "10.3389/neuro.09.031.2009",
+    "neurotransmitters": [
+      "GABA (Cellule di Purkinje)",
+      "Glutammato (Cellule Granulari e Fibre Muscoidi)"
+    ]
+  },
+  "CORPUS_CALLOSUM": {
+    "name": "Corpo calloso",
+    "badge": "COMMESSURA INTEREMISFERICA",
+    "summary": "La struttura di sostanza bianca più estesa del sistema nervoso (~200 milioni di assoni mielinizzati), che collega in modo omotopico ed eterotopico gli emisferi cerebrali sinistro e destro.",
+    "clinical": "Sindrome da disconnessione interemisferica (split-brain), sindrome della mano aliena (Alien Hand Syndrome), alessia senza agrafia (lesione dello splenio + corteccia occipitale sinistra) e agenesia del corpo calloso.",
+    "functions": [
+      "Trasferimento interemisferico ultraveloce di informazioni sensoriali, motorie e linguistiche",
+      "Unificazione dei campi visivi sinistro e destro attraverso lo splenio del corpo calloso",
+      "Coordinazione motoria bimanuale sincronizzata tramite il ginocchio e il corpo calloso",
+      "Integrazione della prosodia emotiva (emisfero destro) con la sintassi verbale (emisfero sinistro)"
+    ],
+    "citation": "Gazzaniga, M. S. Cerebral specialization and interhemispheric communication: Does the corpus callosum enable the human condition? Brain 123, 1293–1326 (2000).",
+    "doi": "10.1093/brain/123.7.1293",
+    "neurotransmitters": [
+      "Glutammato (Assoni Commissurali Mielinizzati)"
+    ]
+  },
+  "THALAMUS": {
+    "name": "Talamo (diencefalo dorsale)",
+    "badge": "PORTALE SENSORIALE E TALAMOCORTICALE",
+    "summary": "Stazione di ritrasmissione e filtraggio obbligatoria per tutte le vie sensoriali coscienti (ad eccezione dell’olfatto), oltre a integrare i circuiti motori dei nuclei della base del cervello e del cervelletto verso la corteccia.",
+    "clinical": "Sindrome del dolore talamico di Dejerine-Roussy (emi-ipoestesia seguita da dolore neuropatico allodino lancinante controlaterale post-ictus talamico posterolaterale) e insonnia familiare fatale.",
+    "functions": [
+      "Trasmissione somatosensoriale del corpo (nucleo VPL) e del viso/trigemino (nucleo VPM)",
+      "Trasmissione visiva (Corpo genicolato laterale — CGL) e uditiva (Corpo genicolato mediale — CGM)",
+      "Modulazione delle vie motorie dei nuclei della base del cervello e del cervelletto (nuclei ventrali anteriori e ventrali laterali)",
+      "Regolazione del ciclo veglia-sonno e dei ritmi alfa/a spillo del sonno da parte del nucleo reticolare talamico"
+    ],
+    "citation": "Sherman, S. M. & Guillery, R. W. The role of the thalamus in the flow of information to the cortex. Philos. Trans. R. Soc. Lond. B 357, 1695–1708 (2002).",
+    "doi": "10.1098/rstb.2002.1161",
+    "neurotransmitters": [
+      "Glutammato (Talamocorticale)",
+      "GABA (Nucleo Reticolare)",
+      "Acetilcolina"
+    ]
+  },
+  "HYPOTHALAMUS": {
+    "name": "Ipotalamo e asse ipofisario",
+    "badge": "OMEOSTASI E NEUROENDOCRINOLOGIA",
+    "summary": "Maestro supremo dell'omeostasi corporea e del sistema nervoso autonomo, collegato all'ipofisi (ghiandola pituitaria) per tradurre i segnali neurali in controllo ormonale sistemico.",
+    "clinical": "Diabete insipido centrale (carenza di ADH), sindrome da secrezione inappropriata di ADH (SIADH), narcolessia (perdita di neuroni orexinergici) e gravi disturbi della termoregolazione.",
+    "functions": [
+      "Termoregolazione (l'ipotalamo anteriore dissipa il calore; quello posteriore lo conserva)",
+      "Pacemaker circadiano endogeno di 24 ore nel nucleo soprachiasmatico",
+      "Controllo della sete/osmolarità, della fame/sazietà (nuclei arcuato, ventromediale e laterale)",
+      "Sintesi dell’ossitocina e dell’ADH (vasopressina) nei nuclei sopraottico e paraventricolare e controllo dell’adenoipofisi"
+    ],
+    "citation": "Saper, C. B. & Lowell, B. B. The hypothalamus. Curr. Biol. 24, R1111–R1116 (2014).",
+    "doi": "10.1016/j.cub.2014.10.023",
+    "neurotransmitters": [
+      "Oressina (Ipocretina)",
+      "Dopamina (Tuberoinfundibolare)",
+      "Ossitocina",
+      "Vasopressina (ADH)"
+    ]
+  },
+  "HIPPOCAMPUS": {
+    "name": "Ippocampo e fornice",
+    "badge": "MEMORIA EPISODICA E ORIENTAMENTO",
+    "summary": "L'arcocorteccia temporale mediale è essenziale per il consolidamento della memoria dichiarativa (episodica e semantica) e per la mappatura spaziale cognitiva (cellule di luogo / place cells).",
+    "clinical": "Amnesia anterograda grave (incapacità di formare nuovi ricordi dichiarativi, come nel classico caso del paziente H.M.), atrofia precoce dell'ippocampo nella malattia di Alzheimer e nella sclerosi mesiale temporale.",
+    "functions": [
+      "Consolidamento sinaptico dei ricordi a breve termine in ricordi a lungo termine tramite la potenziamento a lungo termine (LTP)",
+      "Circuito trissinaptico dell'ippocampo (corteccia entorinale → giro dentato → CA3 → CA1 → subiculum → fornice)",
+      "Navigazione spaziale e orientamento geografico tramite le “place cells” (ippocampo) e le “grid cells” (corteccia entorinale)",
+      "Neurogenesi adulta continua nella zona subgranulare del giro dentato"
+    ],
+    "citation": "Scoville, W. B. & Milner, B. Loss of recent memory after bilateral hippocampal lesions. J. Neurol. Neurosurg. Psychiatry 20, 11–21 (1957).",
+    "doi": "10.1136/jnnp.20.1.11",
+    "neurotransmitters": [
+      "Glutammato (Recettori NMDA e AMPA)",
+      "Acetilcolina (Setto Mediale)",
+      "GABA"
+    ]
+  },
+  "AMYGDALA": {
+    "name": "Amigdala cerebrale (complesso amigdaliano)",
+    "badge": "EMOZIONE, ALLERTA E VALENZA AFFETTIVA",
+    "summary": "Sentinella emotiva del sistema limbico situata nel polo temporale anteriore, che attribuisce una valenza affettiva immediata agli stimoli sensoriali e innesca la risposta autonomica di lotta o fuga.",
+    "clinical": "Disturbo da stress post-traumatico (PTSD), disturbi d’ansia/di panico (iperreattività dell’amigdala con ipofunzione prefrontale) e sindrome di Klüver-Bucy (placidità, iperoralità e assenza di paura in seguito a lesione bilaterale).",
+    "functions": [
+      "Condizionamento alla paura e rilevamento ultrarapido delle minacce ambientali (via talamo-amigdala)",
+      "Modulazione emotiva del consolidamento dei ricordi nell'ippocampo (ricordi emotivamente intensi)",
+      "Attivazione autonomica simpatica e neuroendocrina (asse HPA / cortisolo) attraverso il nucleo centrale dell'amigdala",
+      "Riconoscimento delle espressioni facciali di paura, rabbia e affidabilità sociale"
+    ],
+    "citation": "LeDoux, J. E. Emotion circuits in the brain. Annu. Rev. Neurosci. 23, 155–184 (2000).",
+    "doi": "10.1146/annurev.neuro.23.1.155",
+    "neurotransmitters": [
+      "Noradrenalina",
+      "Glutammato",
+      "GABA (Interneuroni Inibitori)",
+      "Serotonina",
+      "CRH"
+    ]
+  },
+  "BASAL_GANGLIA": {
+    "name": "Nuclei della base (corpo striato e globo pallido)",
+    "badge": "SELEZIONE DELL'AZIONE E AUTOMATISMO MOTORIO",
+    "summary": "Complesso di nuclei subcorticali profondi che operano all’interno dei circuiti cortico-striato-pallido-talamo-corticali (via diretta facilitante e via indiretta inibitoria) per avviare i movimenti desiderati e sopprimere quelli parassiti.",
+    "clinical": "Morbo di Parkinson (degenerazione dopaminergica della sostanza nera -> bradicinesia, rigidità a ruota dentata e tremore a riposo), corea di Huntington ed emibalismo (lesione del nucleo subtalamico di Luys).",
+    "functions": [
+      "Via diretta (recettori D1): disinibisce il talamo e facilita l'inizio fluido dei movimenti volontari",
+      "Via indiretta (recettori D2): inibisce il talamo per sopprimere i movimenti involontari indesiderati",
+      "Modulazione dopaminergica nigro-striatale proveniente dalla sostanza nera pars compacta (SNpc)",
+      "Apprendimento per rinforzo, formazione delle abitudini e motivazione (Stria ventrale / Nucleo accumbens)"
+    ],
+    "citation": "Alexander, G. E., DeLong, M. R. & Strick, P. L. Parallel organization of functionally segregated circuits linking basal ganglia and cortex. Annu. Rev. Neurosci. 9, 357–381 (1986).",
+    "doi": "10.1146/annurev.ne.09.030186.002041",
+    "neurotransmitters": [
+      "Dopamina (Via Nigrostriatale)",
+      "GABA (Neuroni Spinosi Medi)",
+      "Acetilcolina",
+      "Glutammato"
+    ]
+  },
+  "MIDBRAIN": {
+    "name": "Mesencefalo (tronco encefalico superiore)",
+    "badge": "TRONCO ENCEFALICO • RIFLESSI VISIVI/UDITIVI",
+    "summary": "Segmento superiore del tronco encefalico attraversato dall’acquedotto cerebrale di Silvius, contenente i peduncoli cerebrali, i colicoli superiori e inferiori, il nucleo rosso, la sostanza nera e l’area tegmentale ventrale (VTA).",
+    "clinical": "Sindrome di Weber (emiplegia controlaterale + paralisi del III paio ipsilaterale con ptosi e midriasi), sindrome di Parinaud (paralisi dello sguardo coniugato verticale superiore) e rigidità descerebrale.",
+    "functions": [
+      "Orientamento riflesso della testa e degli occhi verso stimoli visivi (colicoli superiori) e sonori (colicoli inferiori)",
+      "Origine dei nervi oculomotore (CN III — motricità oculare e riflesso fotomotorio pupillare di Edinger-Westphal) e trocleare (CN IV)",
+      "Produzione di dopamina nella sostanza nera (via nigroestriatale) e nella VTA (vie mesolimbica e mesocorticale)",
+      "Analgesia endogena discendente attraverso la sostanza grigia periaqueduttale (PAG)"
+    ],
+    "citation": "Roeper, J. Dissecting the diversity of midbrain dopamine neurons. Physiol. Rev. 93, 281–320 (2013).",
+    "doi": "10.1152/physrev.00029.2012",
+    "neurotransmitters": [
+      "Dopamina",
+      "Acetilcolina",
+      "GABA",
+      "Encefaline / Endorfine"
+    ]
+  },
+  "PONS": {
+    "name": "Ponte di Varolio (protuberanza anulare)",
+    "badge": "TRONCO ENCEFALICO • COLLEGAMENTO CORTICO-CEREBELARE",
+    "summary": "Prominenza ventrale del tronco encefalico situata tra il mesencefalo e il bulbo, che funge da grande ponte di fibre trasversali tra la corteccia cerebrale e il cervelletto e ospita i nuclei dei nervi V, VI, VII e VIII.",
+    "clinical": "Sindrome da prigionia / Locked-in Syndrome (infarto ventrale della base del ponte dovuto a occlusione basilare -> tetraplegia e anartria con coscienza intatta e movimento oculare verticale preservato) e mielinolisi pontina centrale.",
+    "functions": [
+      "Trasmissione massiccia di comandi corticali al cervelletto attraverso i nuclei pontini e il peduncolo cerebellare medio",
+      "Centri pneumotassico e apneustico (regolazione fine della transizione inspirazione-espirazione)",
+      "Nuclei dei nervi trigemino (CN V), abducente (CN VI), facciale (CN VII) e vestibolocochleare (CN VIII)",
+      "La principale fonte di noradrenalina per l'intero cervello è il locus coeruleus (vigilanza e attenzione)"
+    ],
+    "citation": "Schmahmann, J. D. & Pandya, D. N. Anatomic organization of the basilar pontine projections from prefrontal cortices. Brain 120, 1609–1639 (1997).",
+    "doi": "10.1093/brain/120.9.1609",
+    "neurotransmitters": [
+      "Noradrenalina (Locus Coeruleus)",
+      "Glutammato",
+      "Acetilcolina",
+      "Serotonina (Nuclei del Rafe)"
+    ]
+  },
+  "MEDULLA_OBLONGATA": {
+    "name": "Bulbo rachidiano (midollo allungato)",
+    "badge": "CENTRI VITALI CARDIORESPIRATORI",
+    "summary": "Segmento caudale del tronco encefalico che si prolunga nel forame magno fino al midollo spinale, contenente la decussazione delle piramidi (incrocio motorio dell'85% delle fibre corticospinali) e i centri vitali autonomi.",
+    "clinical": "Sindrome bulbare laterale di Wallenberg (occlusione della PICA → disfagia, raucedine, sindrome di Horner ipsilaterale, vertigini e perdita termoalgica incrociata) e arresto cardiorespiratorio in caso di erniazione tonsillare.",
+    "functions": [
+      "Controllo automatico della generazione del ritmo respiratorio (gruppi respiratori dorsale e ventrale / complesso di Pre-Bötzinger)",
+      "Regolazione battito per battito della pressione arteriosa e della frequenza cardiaca (nucleo del tratto solitario e bulbo rostroventrolaterale)",
+      "Decussazione motoria delle piramidi (tratto corticospinale laterale) e decussazione sensoriale del lemnisco mediale (gracile e cuneiforme)",
+      "Nuclei dei nervi glossofaringeo (IX), vago (X), accessorio (XI) e ipoglosso (XII) — deglutizione, fonazione, tosse e vomito"
+    ],
+    "citation": "Smith, J. C., Ellenberger, H. H., Ballanyi, K., Richter, D. W. & Feldman, J. L. Pre-Bötzinger complex: a brainstem region that may generate respiratory rhythm in mammals. Science 254, 726–729 (1991).",
+    "doi": "10.1126/science.1683005",
+    "neurotransmitters": [
+      "Acetilcolina",
+      "Glutammato",
+      "GABA",
+      "Serotonina",
+      "Noradrenalina"
+    ]
+  },
+  "SPINAL_CORD": {
+    "name": "Midollo spinale, cono midollare e coda equina",
+    "badge": "SISTEMA NERVOSO CENTRALE • VIE MOTORIE E SENSITIVE",
+    "summary": "Asse cilindrico del sistema nervoso centrale protetto dal canale vertebrale, che presenta la medulla spinale costituita da sostanza grigia (corna dorsali sensoriali, corna intermedie autonome e corna ventrali motorie) circondato dai funicoli di sostanza bianca e che termina nel cono midollare (L1/L2) e nella coda equina.",
+    "clinical": "Sindrome da emissezione midollare di Brown-Séquard (paralisi e perdita propriocettiva ipsilaterale + perdita termoalgésica controlaterale), sindrome della coda di cavallo (anestesia a sella e ritenzione urinaria) e sclerosi laterale amiotrofica (SLA).",
+    "functions": [
+      "Conduzione motoria discendente attraverso i tratti corticospinale laterale/anteriore, rubrospinale, reticolospinale e vestibolospinale",
+      "Conduzione sensoriale ascendente attraverso le colonne dorsali (gracile/cuneiforme: tatto epicritico e propriocezione) e il tratto spinotalamico (dolore e temperatura)",
+      "Integrazione dei riflessi spinali (riflesso miotatico rotuleo/achilleo e riflesso flessorio di ritiro)",
+      "Origine del sistema simpatico toracolombare (T1–L2) e del sistema parasimpatico sacrale (S2–S4) e delle radici della coda equina"
+    ],
+    "citation": "Lemon, R. N. Descending pathways in motor control. Annu. Rev. Neurosci. 31, 195–218 (2008).",
+    "doi": "10.1146/annurev.neuro.31.060407.125547",
+    "neurotransmitters": [
+      "Acetilcolina (Motoneuroni Alfa e Gamma)",
+      "Glutammato",
+      "Glicina (Cellule di Renshaw)",
+      "GABA",
+      "Sostanza P (Dolore)"
+    ]
+  },
+  "OLFACTORY_NERVE_CN1": {
+    "name": "Nervo olfattivo (I paio cranico)",
+    "badge": "I CRANIO • L'OLFATTO RAGGIUNGE DIRETTAMENTE LA CORTEX",
+    "summary": "Prima coppia cranica, puramente sensoriale speciale (aferente viscerale speciale), che costituisce l'unica via sensoriale umana che raggiunge direttamente la corteccia olfattiva primaria (piriforme e amigdala) senza passare prima per il talamo.",
+    "clinical": "Anosmia o iposmia post-traumatica (frattura della lamina cribriforme con fistola liquorale / rinorrea di liquido cerebrospinale), iposmia prodromica precoce nella malattia di Parkinson e nella sindrome di Foster-Kennedy.",
+    "functions": [
+      "Trasduzione chimica delle molecole odorose da parte delle ciglia dei neuroni bipolari della mucosa olfattiva superiore",
+      "Passaggio dei filetti olfattivi attraverso i forami della lamina cribriforme dell'osso etmoide fino ai glomeruli del bulbo olfattivo",
+      "Collegamento diretto con la corteccia piriforme, l’amigdala e la corteccia entorinale (evocazione immediata di ricordi emotivi attraverso l’olfatto)"
+    ],
+    "citation": "Buck, L. & Axel, R. A novel multigene family may encode odorant receptors: a molecular basis for odor recognition. Cell 65, 175–187 (1991).",
+    "doi": "10.1016/0092-8674(91)90418-X",
+    "neurotransmitters": [
+      "Glutammato (Neuroni Olfattivi e Cellule Mitrali)",
+      "Dopamina e GABA (Cellule Periglomerulari)"
+    ]
+  },
+  "OPTIC_NERVE_CN2": {
+    "name": "Nervo ottico, chiasma e tratto ottico (II parte)",
+    "badge": "II PAIO CRANICO • VIA RETINOCALCARINA",
+    "summary": "È costituito dagli assoni delle cellule gangliari della retina (mielinizzati dagli oligodendrociti, costituendo un vero e proprio tratto del diencefalo), le cui fibre nasali si incrociano nel chiasma ottico lungo il percorso verso il corpo genicolato laterale.",
+    "clinical": "Neurite ottica retrobulbare (spesso manifestazione iniziale della sclerosi multipla, con deficit pupillare afferente relativo di Marcus Gunn), emianopsia bitemporale eteronoma (compressione del chiasma ottico da adenoma ipofisario) e papiledema.",
+    "functions": [
+      "Acquisizione ad alta risoluzione dell'immagine retinica foveale (macula) e periferica",
+      "Decussazione delle fibre dell'emiretina nasale nel chiasma ottico (che unisce gli emicampi visivi sinistro e destro)",
+      "Valutazione del riflesso fotomotorio pupillare diretto e consensuale verso l'area pre-tettale del mesencefalo"
+    ],
+    "citation": "Toosy, A. T., Mason, D. F. & Miller, D. H. Optic neuritis. Lancet Neurol. 13, 83–99 (2014).",
+    "doi": "10.1016/S1474-4422(13)70259-X",
+    "neurotransmitters": [
+      "Glutammato (Cellule Gangliari della Retina)"
+    ]
+  },
+  "OCULOMOTOR_NERVES_CN3_4_6": {
+    "name": "Nervo oculomotore (III), nervo trocleare (IV) e nervo abducente (VI)",
+    "badge": "III, IV e VI PAIA • MOTRICITÀ OCULARE ESTRINSECA E INTRINSECA",
+    "summary": "Trio di nervi cranici motori che attraversano il seno cavernoso e la fessura orbitale superiore per controllare con precisione micrometrica i 6 muscoli extraoculari, il muscolo elevatore della palpebra e lo sfintere della pupilla.",
+    "clinical": "Paralisi del III paio (occhio deviato verso l’esterno e verso il basso, ptosi palpebrale e midriasi fissa dovute ad aneurisma dell’arteria comunicante posteriore), diplopia verticale quando si scendono le scale (lesione del IV paio) e strabismo convergente (lesione del VI paio).",
+    "functions": [
+      "CN III (oculomotore): innerva il dritto superiore, il dritto inferiore, il dritto mediale, l’obliquo inferiore, il levatore della palpebra e la miosi pupillare (Edinger-Westphal)",
+      "CN IV (Trocleare): unico nervo che emerge dalla faccia dorsale del tronco e innerva il muscolo obliquo superiore (intorsione e depressione dell'occhio)",
+      "CN VI (abducente): innerva il muscolo retto laterale, determinando l'abduzione orizzontale del bulbo oculare"
+    ],
+    "citation": "Büttner-Ennever, J. A. The extraocular motor nuclei: organization and functional neuroanatomy. Prog. Brain Res. 151, 95–125 (2006).",
+    "doi": "10.1016/S0079-6123(05)51004-5",
+    "neurotransmitters": [
+      "Acetilcolina (Giunzione Neuromuscolare Extraoculare e Ganglio Ciliare Parasimpatico)"
+    ]
+  },
+  "TRIGEMINAL_NERVE_CN5": {
+    "name": "Nervo trigemino (V paio: rami V1, V2 e V3)",
+    "badge": "V NERVO CRANICO • SENSIBILITÀ DEL VISO E MASTICAZIONE",
+    "summary": "Il più grosso dei nervi cranici, che emerge dalla faccia antero-laterale del ponte e si dirama nel ganglio del trigemino (semilunare di Gasser) nei tre grandi rami: oftalmico (V1), mascellare (V2) e mandibolare (V3).",
+    "clinical": "Nevralgia del trigemino (parossismi di dolore lancinante simile a una scossa elettrica nei territori V2/V3, spesso causati da compressione neurovascolare da parte dell’arteria cerebellare superiore), fisiopatologia dell’emicrania (sistema trigeminovascolare) e herpes zoster oftalmico.",
+    "functions": [
+      "Sensibilità tattile, termica e dolorosa di tutto il viso, della cornea, dei seni paranasali, dei denti, della parte anteriore della lingua (2/3) e della dura madre",
+      "Inervazione motoria branchiale (ramo V3) dei muscoli masticatori (massetere, temporale, pterigoideo mediale e laterale)",
+      "Valutazione del riflesso corneopalpebrale (V1) e del riflesso mentoniano/masseterico (V3)"
+    ],
+    "citation": "Cruccu, G. et al. Trigeminal neuralgia: New classification and diagnostic grading for practice and research. Neurology 87, 220–228 (2016).",
+    "doi": "10.1212/WNL.0000000000002840",
+    "neurotransmitters": [
+      "Glutammato",
+      "Acetilcolina (Radice Motoria V3)",
+      "CGRP e Sostanza P (Via Trigeminovascolare)"
+    ]
+  },
+  "FACIAL_VESTIBULOCOCHLEAR_CN7_8": {
+    "name": "Nervo facciale (VII) e nervo vestibolocochleare (VIII)",
+    "badge": "VII e VIII PAIA • MIMICA FACCIALE, UDITO E EQUILIBRIO",
+    "summary": "Emergono insieme dall'angolo pontocerebellare e penetrano nel meato acustico interno: il VII paio controlla la mimica facciale, la lacrimazione, la salivazione e il gusto anteriore; l'VIII paio è responsabile dell'udito (coclea) e dell'equilibrio (labirinto vestibolare).",
+    "clinical": "Paralisi facciale periferica di Bell (che colpisce i muscoli superiori e inferiori dell’emifaccia ipsilaterale con segno di Bell), vertigine parossistica posizionale benigna (VPPB), malattia di Ménière e schwannoma vestibolare.",
+    "functions": [
+      "CN VII (facciale): motricità di tutti i muscoli dell'espressione facciale, senso del gusto nei 2/3 anteriori della lingua (corda del timpano) e ghiandole lacrimali, sottomandibolari e sublinguali",
+      "CN VIII (Divisione cocleare): trasduzione sonora dall'organo di Corti ai nuclei cocleari",
+      "CN VIII (Divisione vestibolare): rilevamento dell'accelerazione angolare (canali semicircolari) e lineare (utricolo e sacculo)"
+    ],
+    "citation": "Eviston, T. J. et al. Bell's palsy: aetiology, clinical features and multidisciplinary care. J. Neurol. Neurosurg. Psychiatry 86, 1356–1361 (2015).",
+    "doi": "10.1136/jnnp-2014-309563",
+    "neurotransmitters": [
+      "Acetilcolina (NC VII)",
+      "Glutammato (Cellule Ciliate del NC VIII)"
+    ]
+  },
+  "VAGUS_NERVE_CN10": {
+    "name": "Nervo vago (X pari) e asse parasimpatico",
+    "badge": "PAR CRANICO X • MAESTRO PARASIMPATICO TORACOABDOMINALE",
+    "summary": "Il nervo cranico con il percorso più lungo, che scende lungo il collo (guaina carotidea), il mediastino e lo iato esofageo per fornire circa il 75% di tutte le fibre parasimpatiche del corpo umano fino al colon trasverso.",
+    "clinical": "Raucedine/disfonia da paralisi delle corde vocali (lesione del nervo laringeo ricorrente), sincope vasovagale, gastroparesi diabetica e stimolazione del nervo vago (VNS) per l'epilessia refrattaria e la depressione resistente.",
+    "functions": [
+      "Riduzione della frequenza cardiaca (effetto cronotropico negativo sul nodo senoatriale) e broncocostrizione fisiologica",
+      "Stimolazione della peristalsi gastrointestinale, della secrezione acida gastrica, biliare e pancreatica (asse intestino-cervello)",
+      "Inervazione motoria della laringe (nervo laringeo ricorrente — fonazione) e del palato molle, oltre al riflesso barorecettore",
+      "Via antinfiammatoria colinergica (modulazione vagale della risposta immunitaria sistemica)"
+    ],
+    "citation": "Tracey, K. J. The inflammatory reflex. Nature 420, 853–859 (2002).",
+    "doi": "10.1038/nature01321",
+    "neurotransmitters": [
+      "Acetilcolina (Recettori Muscarinici M2/M3 e Nicotinici α7)"
+    ]
+  },
+  "GLOSSOPHARYNGEAL_ACCESSORY_HYPOGLOSSAL_CN9_11_12": {
+    "name": "Nervi glossofaringeo (IX), accessorio (XI) e ipoglosso (XII)",
+    "badge": "IX, XI e XII PAIA • DEGLUTIZIONE, FONOARTICOLAZIONE E COLLO",
+    "summary": "Nervi bulbari inferiori che coordinano la sensibilità faringea e del seno carotideo (IX), la rotazione cervicale e il sollevamento delle spalle (XI) e la motricità intrinseca ed estrinseca della lingua (XII).",
+    "clinical": "Nevralgia glossofaringea, sindrome del forame giugulare (Vernet — IX, X e XI), abbassamento della spalla dovuto a lesione dell’XI paio e deviazione della lingua verso il lato della lesione con atrofia e fascicolazioni in caso di lesione del XII paio.",
+    "functions": [
+      "CN IX (glossofaringeo): senso del gusto e sensibilità del terzo posteriore della lingua, riflesso del vomito, ghiandola parotide e chemo/barorecettori del seno carotideo",
+      "CN XI (ramo spinale): innervazione motoria dei muscoli sternocleidomastoideo e trapezio",
+      "CN XII (ipoglosso): controllo motorio di tutti i muscoli della lingua (genioglosso, ipoglosso, stiloglosso)"
+    ],
+    "citation": "Erman, A. B., Kejner, A. E., Hogikyan, N. D. & Feldman, E. L. Disorders of cranial nerves IX and X. Semin. Neurol. 29, 85–92 (2009).",
+    "doi": "10.1055/s-0028-1124027",
+    "neurotransmitters": [
+      "Acetilcolina",
+      "Glutammato"
+    ]
+  },
+  "CERVICAL_PLEXUS_PHRENIC": {
+    "name": "Plesso cervicale e nervo frenico (C1–C5)",
+    "badge": "SNP CERVICALE • INERVAZIONE DEL DIAFRAGMA",
+    "summary": "Formato dai rami ventrali da C1 a C4 (con un contributo da C5), dà origine all’ansa cervicale che innerva i muscoli infraioidei e al fondamentale nervo frenico (C3, C4, C5), unico responsabile della contrazione del muscolo diaframma.",
+    "clinical": "Paralisi diaframmatica con elevazione paradossale dell'emicupola diaframmatica (lesione del nervo frenico) o arresto respiratorio meccanico in caso di trauma midollare cervicale alto (sopra C3).",
+    "functions": [
+      "Controllo ritmico e volontario del diaframma da parte del nervo frenico (\"C3, C4, C5 mantengono vivo il diaframma\")",
+      "Sensibilità cutanea del cuoio capelluto occipitale, del padiglione auricolare, della parte anteriore del collo e della regione sopraclaveare",
+      "Sensibilità dolorosa riferito del pericardio, della pleura mediastinica e del peritoneo subdiaphragmatico (dolore riferito alla spalla — Segno di Kehr)"
+    ],
+    "citation": "Kim, J. S. et al. Anatomy and Pathology of the Cervical Plexus and Phrenic Nerve. RadioGraphics 38, 1153–1171 (2018).",
+    "doi": "10.1148/rg.2018170196",
+    "neurotransmitters": [
+      "Acetilcolina (Placca Motrice Diaframmatica)"
+    ]
+  },
+  "BRACHIAL_PLEXUS": {
+    "name": "Plesso brachiale (radici C5–T1, tronchi e fasci)",
+    "badge": "SNP DELL'ARTO SUPERIORE • RETE ASCELLARE",
+    "summary": "Complessa rete anastomotica formata dai rami anteriori da C5 a T1 che attraversa la gola interscalenica e si divide in tronchi (superiore, medio, inferiore), divisioni e fasci (laterale, mediale e posteriore) per innervare l’intero arto superiore.",
+    "clinical": "Paralisi di Erb-Duchenne (lesione a livello di C5–C6 -> postura a «colletto da cameriere»), paralisi di Klumpke (lesione a livello di C8–T1 -> mano a artiglio + sindrome di Horner) e sindrome dello stretto toracico.",
+    "functions": [
+      "Parte superiore del tronco (C5–C6): abduzione della spalla (nervo ascellare / deltoide) e flessione del gomito (nervo muscolocutaneo / bicipite)",
+      "Fascio posteriore: estensione dell’intero arto superiore tramite il nervo radiale",
+      "Fascicoli laterale e mediale: motricità flessoria e intrinseca fine della mano tramite il nervo mediano e il nervo ulnare"
+    ],
+    "citation": "Ferrante, M. A. Brachial plexopathies: classification, causes, and consequences. Muscle Nerve 30, 547–568 (2004).",
+    "doi": "10.1002/mus.20131",
+    "neurotransmitters": [
+      "Acetilcolina",
+      "Glutammato (Afferenze Propriocettive)"
+    ]
+  },
+  "MEDIAN_ULNAR_RADIAL_NERVES": {
+    "name": "Nervi mediano, ulnare e radiale (braccio, avambraccio e mano)",
+    "badge": "SNP BRACHIALE • MOTRICITÀ FINE DELLA MANO",
+    "summary": "Triade di grandi nervi terminali del plesso brachiale che attraversano il braccio, il gomito, l'avambraccio e il polso (canale carpale e canale di Guyon) per controllare la presa, la pinza fine e l'estensione delle dita.",
+    "clinical": "Sindrome del tunnel carpale / Mano scimmiesca (lesione del nervo mediano), mano a artiglio ulnare (segno di Froment nella lesione del nervo ulnare) e mano cadente / wrist drop (lesione del nervo radiale nel solco spirale dell’omero).",
+    "functions": [
+      "Nervo mediano (C5–T1): pronazione dell’avambraccio, opposizione del pollice (eminenza tenar) e sensibilità palmare dal 1° al 3° dito",
+      "Nervo ulnare (C8–T1): muscoli intrinseci della mano (interossei, adduttore del pollice e ipotenari) e sensibilità del quinto dito",
+      "Nervo radiale (C5–T1): estensione del gomito (tricipite), del polso e delle dita (compartimento posteriore)"
+    ],
+    "citation": "Padua, L. et al. Carpal tunnel syndrome: clinical features, diagnosis, and management. Lancet Neurol. 15, 1273–1284 (2016).",
+    "doi": "10.1016/S1474-4422(16)30231-9",
+    "neurotransmitters": [
+      "Acetilcolina (Giunzione Neuromuscolare)",
+      "Glutammato"
+    ]
+  },
+  "INTERCOSTAL_SYMPATHETIC_CHAIN": {
+    "name": "Nervi intercostali (T1–T12) e catena simpatica toracolombare",
+    "badge": "SNP TORACICO E TRONCO SIMPATICO",
+    "summary": "Insieme dei 12 paia di nervi toracici segmentari (dermatomi T1–T12) associati ai gangli paravertebrali del tronco simpatico che coordinano la risposta adrenergica sistemica.",
+    "clinical": "Nevralgia post-erpetica (riattivazione del virus varicella-zoster in un ganglio della radice dorsale toracica), sindrome di Horner (lesione simpatica a livello di T1 / ganglio stellato) e iperidrosi primaria.",
+    "functions": [
+      "Inervazione motoria dei muscoli intercostali interni ed esterni nella meccanica ventilatoria toracica",
+      "Sensibilità esteroceptiva nell'area dei dermatomi toracici e della parete addominale (T4 = capezzolo; T10 = cicatrice ombelicale)",
+      "Catena simpatica: broncodilatazione, tachicardia, vasocostrizione splancnica, piloerezione e sudorazione (nervi splancnici)"
+    ],
+    "citation": "Wehrwein, E. A., Orer, H. S. & Barman, S. M. Overview of the Anatomy, Physiology, and Pharmacology of the Autonomic Nervous System. Compr. Physiol. 6, 1239–1278 (2016).",
+    "doi": "10.1002/cphy.c150037",
+    "neurotransmitters": [
+      "Acetilcolina (Fibre Pregangliari e Intercostali)",
+      "Noradrenalina (Fibre Postgangliari Simpatiche)"
+    ]
+  },
+  "LUMBOSACRAL_PLEXUS": {
+    "name": "Plesso lombo-sacrale e nervo femorale (L1–S4)",
+    "badge": "SNP LOMBOSACRALE • BACA e parte anteriore della coscia",
+    "summary": "Unione anatomica e funzionale dei plessi lombare (L1–L4, all’interno del muscolo grande psoas) e sacrale (L4–S4, nella parete pelvica posteriore), da cui hanno origine i nervi femorale, otturatorio, pudendo e sciatico.",
+    "clinical": "Neuropatia femorale (debolezza nel salire le scale/alzarsi dalla sedia, assenza del riflesso rotuleo e ipoestesia nel territorio del nervo safeno) e meralgia parestetica (compressione del nervo cutaneo femorale laterale).",
+    "functions": [
+      "Nervo femorale (L2–L4): flessione dell'anca (ileopsoas), estensione potente del ginocchio (quadricipite femorale) e riflesso rotuleo (L4)",
+      "Nervo otturatorio (L2–L4): adduzione della coscia e sensibilità della faccia mediale della coscia",
+      "Plesso sacrale e nervo pudendo (S2–S4): continenza urinaria/fecale e sensibilità perineale"
+    ],
+    "citation": "Dyck, P. J. B. & Thaisetthawatkul, P. Lumbosacral plexopathy. Continuum (Minneap. Minn.) 20, 1343–1358 (2014).",
+    "doi": "10.1212/01.CON.0000455877.60932.d3",
+    "neurotransmitters": [
+      "Acetilcolina",
+      "Glutammato"
+    ]
+  },
+  "SCIATIC_TIBIAL_FIBULAR_NERVES": {
+    "name": "Nervo sciatico (ischiatico), tibiale e peroneale comune (L4–S3)",
+    "badge": "IL NERVO PIÙ GRANDE DEL CORPO UMANO • ARTO INFERIORE",
+    "summary": "Il nervo più lungo e più grosso del corpo umano (radici L4–S3), che emerge dal forame ischiatico maggiore al di sotto del muscolo piriforme e si divide nella fossa poplitea nei nervi tibiale e peroneo comune fino al piede.",
+    "clinical": "Ciatalgia / Radicolopatia L5–S1 da ernia discale lombare (segno di Lasègue positivo), sindrome del muscolo piriforme e piede cadente / andatura a scavo (lesione del nervo fibulare comune a livello del collo del perone).",
+    "functions": [
+      "Tronco sciatico: flessione del ginocchio da parte dei muscoli ischiotibiali (bicipite femorale, semitendinoso e semimembranoso)",
+      "Nervo tibiale (L4–S3): flessione plantare del piede (gastrocnemio e soleo), riflesso achilleo (S1) e sensibilità della pianta del piede",
+      "Nervo peroneo comune (L4–S2): dorsiflessione della caviglia (muscolo tibiale anteriore), eversione del piede ed estensione delle dita del piede"
+    ],
+    "citation": "Ropper, A. H. & Zafonte, R. D. Sciatica. N. Engl. J. Med. 372, 1240–1248 (2015).",
+    "doi": "10.1056/NEJMra1410151",
+    "neurotransmitters": [
+      "Acetilcolina",
+      "Glutammato"
+    ]
+  },
+  "INTERNAL_CAROTID_ARTERIES": {
+    "name": "Arterie carotidee interne (circolazione anteriore)",
+    "badge": "VASCOLARE • L'80% DEL FLUSSO SANGUIGNO CEREBRALE",
+    "summary": "Principali tronchi arteriosi della circolazione cerebrale anteriore, che penetrano nella base del cranio attraverso il canale carotideo, attraversano il seno cavernoso (sifone carotideo) e si biforcano nelle arterie cerebrali anteriori e medie.",
+    "clinical": "Stenosi carotidea aterosclerotica con amaurosi fugace ipsilaterale (embolia nell'arteria centrale della retina) e ictus ischemico emisferico, dissezione carotidea (dolore cervicale + sindrome di Horner) e aneurismi paraclinoidi.",
+    "functions": [
+      "Fornisce circa l'80% dell'intero flusso sanguigno cerebrale (circa 750 mL/min a riposo)",
+      "Rami dell'arteria oftalmica (irrorazione della retina e del nervo ottico) e dell'arteria coroidea anteriore (capsula interna e ippocampo)",
+      "Collegamento con la circolazione posteriore tramite l'arteria comunicante posteriore"
+    ],
+    "citation": "Brott, T. G. et al. Stenting versus Endarterectomy for Treatment of Carotid-Artery Stenosis. N. Engl. J. Med. 363, 11–23 (2010).",
+    "doi": "10.1056/NEJMoa0912321",
+    "neurotransmitters": [
+      "Ossido Nitrico (NO — Vasodilatazione Endoteliale)",
+      "CGRP",
+      "Acetilcolina Perivascolare"
+    ]
+  },
+  "VERTEBRAL_BASILAR_ARTERIES": {
+    "name": "Arterie vertebrali e arteria basilare (circolazione posteriore)",
+    "badge": "VASCOLARE • IRRUGAZIONE DEL TRONCO E DEL CEREBELLO",
+    "summary": "Le due arterie vertebrali risalgono attraverso i forami trasversali da C6 a C1, penetrano nel forame magno e si uniscono alla giunzione bulbopontina per formare l'arteria basilare sul canale basilare del ponte.",
+    "clinical": "Insufficienza vertebrobasilare (vertigini, diplopia, disartria, atassia e drop attacks) e trombosi dell’arteria basilare (emergenza neurologica devastante che causa la sindrome da locked-in).",
+    "functions": [
+      "Irrorazione sanguigna vitale del bulbo, del ponte, del mesencefalo, del cervelletto (PICA, AICA e ACS), del talamo posteriore e del lobo occipitale",
+      "Orizione dell'arteria spinale anteriore e delle arterie cerebellari inferiori posteriori (PICA)",
+      "Biforcazione terminale dell'arteria basilare nelle due arterie cerebrali posteriori (ACP)"
+    ],
+    "citation": "Savitz, S. I. & Caplan, L. R. Vertebrobasilar Disease. N. Engl. J. Med. 352, 2618–2626 (2005).",
+    "doi": "10.1056/NEJMra041544",
+    "neurotransmitters": [
+      "Ossido Nitrico (NO)",
+      "Prostaciclina (PGI2) — Autoregolazione del Flusso Sanguigno"
+    ]
+  },
+  "CIRCLE_OF_WILLIS": {
+    "name": "Poligono di Willis (circolo arterioso cerebrale)",
+    "badge": "ANASTOMOSI COLLATERALE DELLA BASE DEL CRANIO",
+    "summary": "Anello arterioso anastomotico eptagonale situato nella cisterna interpeduncolare attorno al chiasma ottico e all’infundibolo ipofisario, che collega la circolazione carotidea (anteriore) e quella vertebro-basilare (posteriore).",
+    "clinical": "Sede dell'85% degli aneurismi sacculari intracranici (in particolare nelle arterie comunicanti anteriore e posteriore), la cui rottura provoca un'emorragia subaracnoidea (ESA — \"il peggior mal di testa della vita\").",
+    "functions": [
+      "Ridistribuzione collaterale immediata del flusso sanguigno in caso di occlusione di una carotide o di una vertebra",
+      "Equalizzazione emodinamica della pressione di perfusione cerebrale tra i due emisferi",
+      "Origine delle arterie perforanti centrali (lenticolestriate e talamoperforanti) dirette al diencefalo e alla capsula interna"
+    ],
+    "citation": "van Gijn, J., Kerr, R. S. & Rinkel, G. J. Subarachnoid haemorrhage. Lancet 369, 306–318 (2007).",
+    "doi": "10.1016/S0140-6736(07)60153-6",
+    "neurotransmitters": [
+      "Autoregolazione Miogenica e Metabolica (CO2 / pH / Ossido Nitrico)"
+    ]
+  },
+  "MIDDLE_CEREBRAL_ARTERY": {
+    "name": "Arterie cerebrali media (ACM), anteriore (ACA) e posteriore (ACP)",
+    "badge": "TERRITORI VASCOLARI CORTICALI E PROFONDI",
+    "summary": "Le tre grandi coppie di arterie cerebrali che irrorano l’intera corteccia telencefalica e i nuclei profondi: l’ACM irrorano la convessità laterale (aree motorie/sensoriali del viso e del braccio, di Broca e di Wernicke); l’ACA irrorano la faccia mediale (gamba); l’ACP irrorano il lobo occipitale.",
+    "clinical": "Sede più comune dell'ictus ischemico: l'occlusione dell'ACM provoca emiplegia/emi-ipoestesia facio-brachiale contralaterale, deviazione dello sguardo verso la lesione e afasia (se a sinistra) o eminegligenza (se a destra).",
+    "functions": [
+      "Arteria cerebrale media (ACM): irrorazione di 2/3 della faccia dorsolaterale dei lobi frontale, parietale, temporale e dell’insula + arterie lenticolostriate",
+      "Arteria cerebrale anteriore (ACA): irrorazione della faccia mediale dei lobi frontale e parietale (area motoria e sensoriale dell'arto inferiore)",
+      "Arteria cerebrale posteriore (ACP): irrorazione della corteccia calcarina (lobo occipitale), dello splenio del corpo calloso e della regione temporale inferiore"
+    ],
+    "citation": "Campbell, B. C. V. et al. Ischaemic stroke. Nat. Rev. Dis. Primers 5, 70 (2019).",
+    "doi": "10.1038/s41572-019-0118-8",
+    "neurotransmitters": [
+      "Accoppiamento Neurovascolare (Iperemia Funzionale mediata da Astrociti, K+ e NO)"
+    ]
+  },
+  "DURAL_VENOUS_SINUSES": {
+    "name": "Vene della dura madre e vene giugulari interne",
+    "badge": "DRENAGGIO VENOSO ENCEFALICO E RIASSORBIMENTO DEL LIQUIDO CEFALORACHIDIANO",
+    "summary": "Canali venosi endoteliali privi di valvole, scolpiti tra i foglietti periostale e meningeo della dura madre, responsabili del drenaggio di tutto il sangue venoso del cervello e del liquido cerebrospinale riassorbito verso le vene giugulari interne.",
+    "clinical": "Trombosi venosa cerebrale (TVC — cefalea refrattaria, papiledema, convulsioni e infarti venosi emorragici) e trombosi settica del seno cavernoso.",
+    "functions": [
+      "Drenaggio venoso corticale e subcorticale verso la confluenza dei seni (torcula di Erofilo), i seni trasversali e il seno sigmoideo",
+      "Riassorbimento continuo del liquido cerebrospinale (LCS) attraverso le granulazioni aracnoidee di Pacchioni nel seno sagittale superiore",
+      "Regolazione della pressione venosa intracranica (teoria di Monro-Kellie)"
+    ],
+    "citation": "Stam, J. Thrombosis of the Cerebral Veins and Sinuses. N. Engl. J. Med. 352, 1791–1798 (2005).",
+    "doi": "10.1056/NEJMra042354",
+    "neurotransmitters": [
+      "Barocezione Durale e Regolazione Idrodinamica"
+    ]
+  },
+  "LATERAL_VENTRICLES": {
+    "name": "Ventricoli laterali e plessi corioidi",
+    "badge": "SISTEMA VENTRICOLARE • PRODUZIONE DEL LIQUIDO CEFALORACHIDIANO (LCS)",
+    "summary": "Coppia di ampie cavità ependimarie a forma di \"C\" all'interno di ciascun emisfero cerebrale, che ospitano i plessi coroidi, i quali filtrano il plasma per produrre circa 500 mL di liquido cerebrospinale (LCS) al giorno.",
+    "clinical": "Idrocefalo comunicante o non comunicante (ventricolomegalia), idrocefalo a pressione normale dell'anziano (triade di Hakim-Adams: andatura aprassica, incontinenza urinaria e declino cognitivo).",
+    "functions": [
+      "Produzione attiva di liquido cerebrospinale (LCS) da parte degli ependimociti specializzati dei plessi corioidi",
+      "Drenaggio del liquido cerebrospinale verso il terzo ventricolo attraverso i forami interventricolari di Monro",
+      "Smorzamento idraulico-meccanico del cervello e depurazione metabolica (sistema glinfatico durante il sonno profondo)"
+    ],
+    "citation": "Iliff, J. J. et al. A paravascular pathway facilitates CSF flow through the brain parenchyma and the clearance of interstitial solutes. Sci. Transl. Med. 4, 147ra111 (2012).",
+    "doi": "10.1126/scitranslmed.3003748",
+    "neurotransmitters": [
+      "Acquaporina-1 (AQP1) e Anidrasi Carbonica (Secrezione di LCS)"
+    ]
+  },
+  "THIRD_FOURTH_VENTRICLES": {
+    "name": "Terzo ventricolo, acquedotto di Silvio e quarto ventricolo",
+    "badge": "CIRCOLAZIONE DEL LIQUIDO CEFALORACHIDIANO E CISTERNE SUBARACNOIDEE",
+    "summary": "Via mediana di circolazione del liquido cerebrospinale che attraversa il diencefalo (3° ventricolo), scende attraverso lo stretto acquedotto cerebrale di Silvio nel mesencefalo fino al 4° ventricolo (tra ponte/bulbo e cervelletto), uscendo attraverso i forami di Luschka e Magendie.",
+    "clinical": "Idrocefalo ostruttivo acuto dovuto a stenosi dell'acquedotto di Silvius o compressione del quarto ventricolo causata da tumori della fossa posteriore (meduloblastoma, ependimoma) e malformazione di Arnold-Chiari.",
+    "functions": [
+      "Conduzione unidirezionale pulsatile del liquido cerebrospinale, guidata dalla sistole arteriosa corioidea e dalle ciglia ependimarie",
+      "Passaggio del liquido cerebrospinale (LCS) dal quarto ventricolo allo spazio subaracnoideo e alla cisterna magna attraverso i forami di Magendie (mediano) e di Luschka (laterali)",
+      "Comunicazione chimica con gli organi circoventricolari (Area Postrema, OVLT e Organo subfornicale)"
+    ],
+    "citation": "Kahle, K. T., Kulkarni, A. V., Limbrick, D. D. & Warf, B. C. Hydrocephalus in children. Lancet 387, 788–799 (2016).",
+    "doi": "10.1016/S0140-6736(15)60694-8",
+    "neurotransmitters": [
+      "Segnalazione Neuroendocrina Liquorale e Chemiorecezione Centrale H+/CO2"
+    ]
+  },
+  "BROCA_AREA_BA44_45": {
+    "name": "Area di Broca (giro frontale inferiore — pars opercularis e triangularis)",
+    "badge": "AREA DI BRODMANN 44 E 45 • ESPRESSIONE DEL LINGUAGGIO",
+    "summary": "Centro corticale motorio del linguaggio situato nelle porzioni opercolare (BA 44) e triangolare (BA 45) del giro frontale inferiore dell’emisfero dominante (generalmente quello sinistro, circa il 95% dei destrimani). Coordina la pianificazione fonologica, la strutturazione sintattico-grammaticale e la programmazione motoria articolatoria prima di inviare i comandi alla corteccia motoria primaria orofacciale (Area 4).",
+    "clinical": "Afasia di Broca (afasia espressiva o non fluente dovuta all’occlusione del ramo superiore M2 dell’arteria cerebrale media sinistra): linguaggio telegrafico, agrammatismo, intenso sforzo articolatorio e difficoltà nella ripetizione, ma con comprensione uditiva ampiamente preservata e dolorosa consapevolezza del deficit.",
+    "functions": [
+      "Codifica fonologica e assemblaggio sequenziale di morfemi e fonemi nelle parole articolate (Pars Opercularis — BA 44)",
+      "Elaborazione sintattico-grammaticale complessa e selezione lessico-semantica esecutiva (Pars Triangularis — BA 45)",
+      "Coordinamento diretto con la corteccia motoria della laringe, della lingua, delle labbra e del palato (giro precentrale inferiore) e con l’insula anteriore (giro di Dronkers)",
+      "Integrazione bidirezionale con l’area di Wernicke (BA 22) attraverso il fascio arcuato e il fascio longitudinale superiore"
+    ],
+    "citation": "Dronkers, N. F., Plaisant, O., Iba-Zizen, M. T. & Cabanis, E. A. Paul Broca's historic cases: high resolution MR imaging of the brains of Leborgne and Lelong. Brain 130, 1432–1441 (2007).",
+    "doi": "10.1093/brain/awm042",
+    "neurotransmitters": [
+      "Glutammato (Neuroni Piramidali Strati III/V)",
+      "GABA (Interneuroni Parvalbumina+)",
+      "Dopamina (Via Mesocorticale D1)",
+      "Acetilcolina"
+    ]
+  },
+  "WERNICKE_AREA_BA22": {
+    "name": "Area di Wernicke (giro temporale superiore posteriore)",
+    "badge": "AREA DI BRODMANN 22 • COMPRENSIONE DEL LINGUAGGIO",
+    "summary": "Centro corticale di decodifica fonemica e comprensione lessico-semantica situato nel terzo posteriore del giro temporale superiore sinistro (Area 22 di Brodmann / Planum Temporale), adiacente alla corteccia uditiva primaria (Giri di Heschl — BA 41/42).",
+    "clinical": "Afasia di Wernicke (afasia ricettiva o fluente dovuta all’occlusione del ramo inferiore M2 dell’arteria cerebrale media sinistra): discorso fluente nel ritmo e nella melodia (“insalata di parole” / gergo afasico), ricco di parafasie fonemiche, parafasie semantiche e neologismi, accompagnato da una grave incapacità di comprendere il linguaggio parlato/scritto e da anosognosia del proprio deficit.",
+    "functions": [
+      "Riconoscimento acustico-fonologico dei suoni del parlato percepiti dai giri trasversali di Heschl (BA 41/42)",
+      "Accesso al lessico semantico mentale: conversione di sequenze sonore o grafemi in significato concettuale comprensibile",
+      "Monitoraggio in tempo reale del proprio discorso (feedback uditivo-verbale) per evitare parafasi fonemiche e semantiche",
+      "Proiezione delle rappresentazioni semantiche decodificate verso l’area di Broca attraverso il fascio arcuato"
+    ],
+    "citation": "Hickok, G. & Poeppel, D. The cortical organization of speech processing. Nat. Rev. Neurosci. 8, 393–402 (2007).",
+    "doi": "10.1038/nrn2113",
+    "neurotransmitters": [
+      "Glutammato (Recettori AMPA/NMDA)",
+      "GABA",
+      "Acetilcolina (Nucleo Basale di Meynert)"
+    ]
+  },
+  "ARCUATE_FASCICULUS_BA39_40": {
+    "name": "Fascicolo arcuato e territorio di Geschwind (giri supramarginale e angolare)",
+    "badge": "CONNETTOMA DORSALE DEL LINGUAGGIO • BRODMANN 39 E 40",
+    "summary": "Fascio associativo di sostanza bianca a forma di arco che circonda la fessura laterale di Sylvius per collegare l’area di Wernicke (BA 22) all’area di Broca (BA 44/45), integrandosi nel lobo parietale inferiore — il giro supramarginale (BA 40) e il giro angolare (BA 39, territorio di Geschwind).",
+    "clinical": "Afasia di conduzione (lesione del fascio arcuato / giro supramarginale): comprensione preservata e linguaggio fluente, ma grave incapacità di ripetere le parole ascoltate e parafasie fonemiche con “condotta di approssimazione” (“conduite d’approche”). Una lesione del giro angolare dominante (BA 39) causa la sindrome di Gerstmann (acalculia, agrafia, agnosia digitale e disorientamento destra-sinistra) e alexia con agrafia.",
+    "functions": [
+      "Via dorsale fonologica (fascicolo arcuato): trasmissione somato-uditiva ultrarapida per la ripetizione fedele delle parole e l'apprendimento di nuovi vocaboli",
+      "Giro supramarginale (BA 40): circuito fonologico della memoria operativa verbale e integrazione somatosensoriale dell'articolazione",
+      "Giro Angolare (BA 39): hub multimodale visivo-uditivo-tattile essenziale per la lettura (conversione grafema-fonema), la scrittura e il calcolo simbolico"
+    ],
+    "citation": "Catani, M., Jones, D. K. & ffytche, D. H. Perisylvian language networks of the human brain. Ann. Neurol. 57, 8–16 (2005).",
+    "doi": "10.1002/ana.20319",
+    "neurotransmitters": [
+      "Glutammato (Assoni Associativi Lunghi Mielinizzati)",
+      "Acetilcolina"
+    ]
+  },
+  "PREFRONTAL_DLPFC_BA9_46": {
+    "name": "Corteccia prefrontale dorsolaterale e orbitofrontale (funzioni esecutive)",
+    "badge": "AREE DI BRODMANN 9, 10, 11 E 46 • CONTROLLO ESECUTIVO",
+    "summary": "Regione associativa multimodale anteriore del lobo frontale, l’ultima a completare la mielinizzazione ontogenetica nell’essere umano (~25 anni). Si suddivide nel circuito dorsolaterale (BA 9/46 — funzioni esecutive «fredde»: memoria di lavoro, pianificazione e flessibilità) e nel circuito orbitofrontale/ventromediale (BA 10/11/12 — funzioni esecutive «calde»: regolazione affettiva, etica e inibizione degli impulsi).",
+    "clinical": "Sindrome disesecutiva dorsolaterale (deficit dell'attenzione esecutiva, perseverazione nel test del Wisconsin e incapacità di pianificare) e sindrome orbitofrontale (\"Phineas Gage\": disinibizione comportamentale, infantilismo/moria, labilità emotiva e sociopatia acquisita).",
+    "functions": [
+      "Mantenimento e elaborazione attiva delle informazioni nella memoria di lavoro (buffer esecutivo centrale di Baddeley nella BA 9/46)",
+      "Controllo inibitorio top-down sull’amigdala e sul sistema limbico, che sopprime le risposte impulsive inappropriate",
+      "Flessibilità cognitiva, alternanza di strategie (set-shifting) e ragionamento ipotetico-deduttivo astratto",
+      "Processo decisionale basato sul valore, empatia cognitiva (Teoria della Mente) e giudizio morale (corteccia orbitofrontale BA 11)"
+    ],
+    "citation": "Baddeley, A. Working memory: looking back and looking forward. Nat. Rev. Neurosci. 4, 829–839 (2003).",
+    "doi": "10.1038/nrn1201",
+    "neurotransmitters": [
+      "Dopamina (Via Mesocorticale — Recettori D1)",
+      "Noradrenalina (Recettori α2A)",
+      "Glutammato",
+      "GABA"
+    ]
+  },
+  "PRIMARY_MOTOR_M1_BA4": {
+    "name": "Corteccia motoria primaria M1 (giro precentrale e omuncolo di Penfield)",
+    "badge": "AREA DI BRODMANN 4 • MOTRICITÀ VOLONTARIA (STRATO V)",
+    "summary": "Fascia corticale agranulare situata nel giro precentrale, immediatamente anteriormente al solco centrale di Rolando. Ospita nello strato V le cellule piramidali giganti di Betz, i cui assoni scendono lungo la corona radiante e il braccio posteriore della capsula interna formando il tratto corticospinale e il tratto corticonucleare.",
+    "clinical": "Sindrome del motoneurone superiore (emiparesi/emiplegia controlaterale, spasticità a coltello, iperreflessia profonda, clono e segno di Babinski positivo), crisi epilettiche focali motorie con marcia di Jackson e degenerazione selettiva nella sclerosi laterale amiotrofica (SLA).",
+    "functions": [
+      "Rappresentazione somatotopica invertita e sproporzionata del corpo umano (Omuncolo motorio di Penfield: mano/pollice e faccia/lingua nella convessità laterale irrorata dall’ACM; gamba/piede nel lobo paracentrale mediale irrorato dall’ACA)",
+      "Misurazione della forza, della direzione e della velocità della contrazione muscolare volontaria fine e distale (in particolare la pinza digitale e la mimica/il parlato)",
+      "Proiezione diretta dai motoneuroni superiori dello strato V ai motoneuroni alfa del midollo spinale contralaterale"
+    ],
+    "citation": "Gordon, E. M. et al. A somato-cognitive action network alternates with effector regions in motor cortex (Penfield Homunculus & Betz Layer V). Nature 617, 351–359 (2023).",
+    "doi": "10.1038/s41586-023-05964-2",
+    "neurotransmitters": [
+      "Glutammato (Neuroni Piramidali Giganti di Betz)",
+      "GABA (Cellule a Candelabro e a Canestro)"
+    ]
+  },
+  "PRIMARY_SOMATOSENSORY_S1_BA312": {
+    "name": "Corteccia somatosensoriale primaria S1 (giro postcentrale)",
+    "badge": "AREE DI BRODMANN 3, 1 E 2 • OMUNCOLO SENSORIALE",
+    "summary": "Fascia corticale granulare (coniocorteccia con strato IV iper-sviluppato) situata nel giro post-centrale, posteriormente al solco centrale di Rolando. Riceve le proiezioni talamiche dai nuclei VPL (corpo: colonne dorsali/lemnisco mediale e tratto spinotalamico) e VPM (faccia e cavità orale tramite il lemnisco trigeminale).",
+    "clinical": "Emi-ipoestesia o emianestesia controlaterale, perdita della propriocezione cosciente (atassia sensoriale), astereognosia (incapacità di identificare gli oggetti al tatto con gli occhi chiusi), agrafestesia e fenomeno dell'arto fantasma dovuto alla riorganizzazione plastica somatotopica.",
+    "functions": [
+      "Area 3a: ricezione delle informazioni propriocettive consce provenienti dai fusi neuromuscolari e dagli organi tendinei di Golgi",
+      "Area 3b e Area 1: discriminazione tattile epicritica di due punti, consistenza e vibrazione cutanea (corpicelli di Meissner, Merkel e Pacini)",
+      "Area 2: integrazione tattile-proprioceptiva della forma e delle dimensioni tridimensionali degli oggetti palpati (stereognosia)",
+      "Mappatura somatotopica dell'omuncolo sensoriale di Penfield (labbra, lingua e polpe digitali con massima densità corticale)"
+    ],
+    "citation": "Abraira, V. E. & Ginty, D. D. The sensory neurons of touch. Neuron 79, 618–639 (2013).",
+    "doi": "10.1016/j.neuron.2013.07.051",
+    "neurotransmitters": [
+      "Glutammato (Afferenze Talamocorticali VPL/VPM)",
+      "GABA (Inibizione Laterale per Nitidezza Spaziale)",
+      "Acetilcolina"
+    ]
+  },
+  "PRIMARY_AUDITORY_A1_BA41_42": {
+    "name": "Corteccia uditiva primaria A1 (giri trasversali di Heschl)",
+    "badge": "AREE DI BRODMANN 41 E 42 • MAPPA TONOTOPICA AUDITIVA",
+    "summary": "Situato sulla parete superiore del giro temporale superiore (piano sopratemporale), nascosto in profondità nella fessura laterale di Silvius. Riceve le radiazioni acustiche provenienti dal corpo genicolato mediale del talamo, preservando la mappa tonotopica della membrana basilare della coclea.",
+    "clinical": "Poiché ciascuna corteccia uditiva primaria riceve afferenze bilaterali da entrambe le orecchie (tramite il corpo trapezoidale e il lemnisco laterale), le lesioni unilaterali causano solo una lieve difficoltà nella localizzazione del suono; le lesioni bilaterali nei giri di Heschl provocano sordità corticale o agnosia uditiva verbale pura.",
+    "functions": [
+      "Organizzazione tonotopica precisa: le frequenze acute vengono elaborate nella porzione posteromediale e quelle gravi nella porzione anterolaterale",
+      "Analisi temporale dei transienti acustici rapidi, fondamentali per distinguere le consonanti occlusive del parlato",
+      "Localizzazione binaurale della sorgente sonora nello spazio orizzontale tramite la differenza interaurale di tempo e intensità",
+      "Trasmissione immediata all'area di Wernicke (BA 22) per la decodifica fonologica del linguaggio"
+    ],
+    "citation": "Moerel, M., De Martino, F. & Formisano, E. An anatomical and functional topography of human auditory cortical areas. Front. Neurosci. 8, 225 (2014).",
+    "doi": "10.3389/fnins.2014.00225",
+    "neurotransmitters": [
+      "Glutammato",
+      "GABA (Inibizione Laterale delle Frequenze)",
+      "Acetilcolina"
+    ]
+  },
+  "PRIMARY_VISUAL_V1_BA17": {
+    "name": "Corteccia visiva primaria V1 (corteccia calcarina / stria di Gennari)",
+    "badge": "AREA DI BRODMANN 17 • CORTEX STRIAATO RETINOTOPICO",
+    "summary": "Situato sui margini superiore (cuneo) e inferiore (giro linguale) del solco calcarino, sulla faccia mediale del lobo occipitale. È denominata corteccia striata a causa della prominente fascia mielinizzata visibile ad occhio nudo nello strato IVb (stria di Gennari), che riceve le radiazioni ottiche di Gratiolet provenienti dal corpo genicolato laterale (CGL).",
+    "clinical": "Emianopsia omonima controlaterale con conservazione maculare (occlusione dell’arteria cerebrale posteriore), quadrantopsia superiore (“Pie in the Sky” — lesione dell’ansa di Meyer temporale) o inferiore (“Pie on the Floor” — lesione della radiazione parietale) e cecità corticale con sindrome di Anton.",
+    "functions": [
+      "Mappa retinotopica con ingrandimento foveale: la macula (visione centrale ad alta acuità) occupa il terzo posteriore del polo occipitale; il quadrante visivo superiore si proietta sul labbro calcarino inferiore e quello inferiore sul labbro superiore",
+      "Colonne di dominanza oculare e colonne di orientamento (Hubel & Wiesel: cellule semplici, complesse e ipercomplesse)",
+      "Estrazione primaria di orientamento dei bordi, frequenza spaziale, contrasto luminoso, colore (blob di citocromo ossidasi) e disparità binoculare",
+      "Distribuzione alla via dorsale occipito-parietale (“Dove/Come agire”) e alla via ventrale occipito-temporale (“Che cos’è”)"
+    ],
+    "citation": "Hubel, D. H. & Wiesel, T. N. Receptive fields, binocular interaction and functional architecture in the cat's visual cortex. J. Physiol. 160, 106–154 (1962).",
+    "doi": "10.1113/jphysiol.1962.sp006837",
+    "neurotransmitters": [
+      "Glutammato",
+      "GABA (Interneuroni Inibitori)",
+      "Acetilcolina"
+    ]
+  },
+  "NEURON_SOMA": {
+    "name": "Corpo cellulare (Soma / Pericario)",
+    "badge": "Centro metabolico e integrazione sinaptica",
+    "summary": "Centro trofico e genomico del neurone piramidale dello strato V neocorticale. Contiene il nucleo eucromatico sferico, corpuscoli di Nissl densi (reticolo endoplasmatico rugoso iperattivo) e un complesso di Golgi altamente attivo.",
+    "clinical": "La degenerazione del soma con cromatolisi centrale è il marcatore classico dell'assotomia retrograda e dell'apoptosi nella sclerosi laterale amiotrofica (SLA) e nell'ischemia cerebrale acuta.",
+    "functions": [
+      "Integrazione spaziale e temporale algebrica dei potenziali postsinaptici (EPSP glutammatergici e IPSP GABAergici)",
+      "Sintesi proteica continua nei corpi di Nissl e nell'apparato del Golgi",
+      "Mantenimento del potenziale di riposo a -70 mV tramite la pompa elettrogenica Na+/K+-ATPasi"
+    ],
+    "citation": "Spruston, N. Pyramidal neurons: dendritic structure and synaptic integration. Nat. Rev. Neurosci. 9, 206–221 (2008).",
+    "doi": "10.1038/nrn2286",
+    "neurotransmitters": [
+      "Glutammato (Sintesi)",
+      "GABA (Inibizione Perisomatica)",
+      "ATP Mitocondriale",
+      "Na+/K+-ATPasi"
+    ]
+  },
+  "NEURON_NUCLEUS": {
+    "name": "Nucleo eucromatico e nucleolo",
+    "badge": "Trascrizione e sintesi proteica",
+    "summary": "Nucleo vescicolare con predominanza di eucromatina decondensata, che riflette un tasso costante di trascrizione dei canali ionici, dei recettori postsinaptici e delle tubuline per il mantenimento assonale.",
+    "clinical": "Le inclusioni intranucleari anomale (TDP-43 nella SLA/demenza frontotemporale, coda poliQ nella malattia di Huntington) sequestrano il meccanismo di splicing e provocano il collasso della trascrizione neuronale.",
+    "functions": [
+      "Trascrizione rapida dei geni immediati precoci (c-Fos, BDNF, Arc) durante la LTP",
+      "Biogenesi ribosomiale nel nucleolo per la traduzione locale dei recettori AMPA/NMDA",
+      "Coordinamento bioenergetico mitocondriale per il trasporto assoplasmatico"
+    ],
+    "citation": "Yap, E. L. & Greenberg, M. E. Activity-Regulated Transcription: Bridging the Gap between Neural Activity and Behavior. Neuron 100, 330–348 (2018).",
+    "doi": "10.1016/j.neuron.2018.09.044",
+    "neurotransmitters": [
+      "pCREB (Fattore di Trascrizione)",
+      "BDNF (Neurotrofina)",
+      "mRNA Dendritico"
+    ]
+  },
+  "NEURON_DENDRITES": {
+    "name": "Albero dendritico e spine",
+    "badge": "Ricezione postsinaptica e plasticità LTP",
+    "summary": "Albero ramificato con un lungo dendrito apicale ascendente e dendriti basali. Ricoperto da migliaia di spine dendritiche riccamente dotate di recettori glutamatergici AMPA e NMDA.",
+    "clinical": "Perdita precoce delle spine dendritiche indotta da oligomeri solubili di β-amiloide (Aβ42) nella malattia di Alzheimer; alla base del deficit di plasticità sinaptica e della mancata potenziazione a lungo termine (LTP).",
+    "functions": [
+      "Adattamento dell'impedenza elettrotonica secondo la legge di Rall (1959)",
+      "Ricezione dei neurotrasmettitori sui recettori AMPA, NMDA e GABA-A",
+      "Rimodellamento actinico delle spine dendritiche durante LTP e LTD"
+    ],
+    "citation": "Rall, W. Branching dendritic trees and motoneuron membrane resistivity (Rall's 3/2 Power Law). Exp. Neurol. 1, 491–527 (1959).",
+    "doi": "10.1016/0014-4886(59)90046-9",
+    "neurotransmitters": [
+      "Glutammato (Recettori AMPA/NMDA)",
+      "GABA (Recettori GABA-A/B)",
+      "CaMKII e PSD-95"
+    ]
+  },
+  "NEURON_AXON_HILLOCK": {
+    "name": "Cono di impianto e zona di innesco (AIS)",
+    "badge": "Generazione del potenziale d'azione",
+    "summary": "Segmento iniziale dell'assone (AIS - Axon Initial Segment). Presenta la più alta densità di canali del sodio voltaggio-dipendenti (NaV1.6) e funge da sommatore digitale e da trigger elettrico del potenziale d'azione.",
+    "clinical": "Le canalopatie caratterizzate da mutazioni nei canali NaV (gene SCN1A nella sindrome di Dravet) destabilizzano la soglia di attivazione, causando ipereccitabilità e crisi epilettiche farmacoresistenti.",
+    "functions": [
+      "Innesco del potenziale d'azione tutto-o-nulla alla soglia di -55 mV",
+      "Conduzione bioelettrica ortodromica rigenerativa (+40 mV)",
+      "Trasporto assoplasmatico rapido anterogrado (chinesina) e retrogrado (dineina)"
+    ],
+    "citation": "Kole, M. H. P. et al. Action potential generation requires a high sodium channel density in the axon initial segment. Nat. Neurosci. 11, 178–186 (2008).",
+    "doi": "10.1038/nn2040",
+    "neurotransmitters": [
+      "Canali Nav1.6 (Afflusso di Na+)",
+      "Canali Kv1.1/1.2 (Ripolarizzazione K+)",
+      "Anchyrina-G e Proteina Tau"
+    ]
+  },
+  "NEURON_MYELIN": {
+    "name": "Guaina mielinica (oligodendrociti)",
+    "badge": "Isolamento lipidico e conduzione saltatoria",
+    "summary": "Molteplici strati concentrici di membrana plasmatica ricca di sfingomielina e cerebrosidi, formati dagli oligodendrociti nel SNC. Riduce la capacità della membrana e aumenta la resistenza transmembranaria.",
+    "clinical": "Attacco autoimmune mediato dai linfociti T contro la proteina basica della mielina (MBP) e la MOG nella sclerosi multipla; provoca il blocco della conduzione saltatoria, il rallentamento assonale e deficit neurologici multifocali.",
+    "functions": [
+      "Riduzione della capacità trasversale e aumento della resistenza di membrana",
+      "Accelerazione della velocità di conduzione nervosa fino a 120 m/s",
+      "Risparmio metabolico di ATP confinando le correnti ioniche ai nodi"
+    ],
+    "citation": "Nave, K. A. & Werner, H. B. Myelination of the nervous system: mechanisms and functions. Annu. Rev. Cell Dev. Biol. 30, 503–533 (2014).",
+    "doi": "10.1146/annurev-cellbio-100913-013101",
+    "neurotransmitters": [
+      "Proteina Basica della Mielina (MBP)",
+      "Proteina Proteolipidica (PLP1)",
+      "MOG e MAG"
+    ]
+  },
+  "NEURON_SCHWANN": {
+    "name": "Cellula di Schwann (SNP della mielinizzazione)",
+    "badge": "Supporto e rigenerazione nel sistema nervoso periferico",
+    "summary": "Cellula gliale periferica responsabile della formazione della mielina negli assoni del SNP (un solo segmento per cellula) e della secrezione di neurotrofine (NGF, BDNF) durante il processo rigenerativo.",
+    "clinical": "La polirradicoloneuropatia infiammatoria demielinizzante (sindrome di Guillain-Barré) colpisce la mielina periferica e le cellule di Schwann in seguito a infezioni, provocando una tetraparesi flaccida arreflessa di tipo ascendente.",
+    "functions": [
+      "Mielinizzazione di più internodi nel SNC o di un singolo internodo nel SNP",
+      "Navetta metabolica di L-lattato tramite MCT1 e MCT2 per l'ATP assonale",
+      "Formazione delle bande di Büngner per la rigenerazione assonale nel SNP"
+    ],
+    "citation": "Fünfschilling, U. et al. Glycolytic oligodendrocytes maintain myelin and long-term axonal integrity. Nature 485, 517–521 (2012).",
+    "doi": "10.1038/nature11007",
+    "neurotransmitters": [
+      "Neuregulina-1 (NRG1 / ErbB)",
+      "L-Lattato (MCT1/MCT2)",
+      "GDNF e BDNF"
+    ]
+  },
+  "NEURON_NODE_RANVIER": {
+    "name": "Noduli di Ranvier",
+    "badge": "Propagazione saltatoria e canali NaV1.6",
+    "summary": "Discontinuità periodiche (1–2 µm) tra i segmenti mielinizzati. Presentano un’altissima densità di canali NaV1.6 ancorati dall’anchirina-G, consentendo la rigenerazione del potenziale d’azione fino a 120 m/s.",
+    "clinical": "Gli anticorpi anti-neurofascina 155/186 o anti-contactina attaccano la giunzione paranodale nelle neuropatie nodopate autoimmuni, interrompendo l'isolamento nodale e causando un blocco acuto della conduzione motoria.",
+    "functions": [
+      "Conduzione saltatoria tra nodi di Ranvier consecutivi",
+      "Influsso rigenerativo massivo di Na+ attraverso i canali nodali Nav1.6",
+      "Ripolarizzazione rapida tramite i canali giustaparanodali Kv1.1 e Kv1.2"
+    ],
+    "citation": "Rasband, M. N. & Peles, E. Mechanisms of node of Ranvier assembly. Nat. Rev. Neurosci. 22, 7–20 (2021).",
+    "doi": "10.1038/s41583-020-00406-8",
+    "neurotransmitters": [
+      "Canali Nav1.6 Nodali",
+      "Canali Kv1.1/Kv1.2 Giustaparanodali",
+      "Caspr / Contactina-1"
+    ]
+  },
+  "NEURON_TERMINAL": {
+    "name": "Punto terminale e terminazione assonale",
+    "badge": "Canali CaV2.1 ed esocitosi vescicolare",
+    "summary": "Dilatazione terminale dell'assone contenente mitocondri in abbondanza, complessi SNARE (sinaptobrevina, sintaxina, SNAP-25) e canali del calcio voltaggio-dipendenti di tipo P/Q (CaV2.1).",
+    "clinical": "Le tossine batteriche (tossina botulinica, tetano) scindono in modo irreversibile le proteine SNARE, bloccando l'esocitosi dell'acetilcolina o del GABA e provocando una paralisi flaccida o spastica fulminante.",
+    "functions": [
+      "Apertura dei canali del Ca2+ (Cav2.1/2.2) depolarizzati dal potenziale d'azione",
+      "Legame cooperativo del Ca2+ alla sinaptotagmina-1 in meno di 200 µs",
+      "Fusione vescicolare catalizzata dal complesso SNARE"
+    ],
+    "citation": "Südhof, T. C. Neurotransmitter release: the last millisecond in the life of a synaptic vesicle. Neuron 80, 675–690 (2013).",
+    "doi": "10.1016/j.neuron.2013.10.022",
+    "neurotransmitters": [
+      "Ioni Ca2+ (Innesco di Esocitosi)",
+      "Complesso SNARE e Sinaptotagmina-1",
+      "Vescicole Sinaptiche"
+    ]
+  },
+  "NEURON_SYNAPSE": {
+    "name": "Fessura sinaptica e densità postsinaptica",
+    "badge": "Trasmissione neurochimica e recettori",
+    "summary": "Spazio extracellulare di 20 nm tra la membrana pre- e post-sinaptica. L'afflusso di calcio innesca il rilascio di glutammato nella fessura sinaptica, legandosi ai recettori AMPA, NMDA e mGluR presenti nella densità post-sinaptica (PSD-95).",
+    "clinical": "L'eccessiva esposizione al glutammato nell'ischemia acuta provoca un afflusso massiccio e incontrollato di calcio attraverso i recettori NMDA iperattivati, generando eccitotossicità, disfunzione mitocondriale e apoptosi a cascata.",
+    "functions": [
+      "Flusso anterogrado (pre -> post): esocitosi quantica di L-glutammato e GABA",
+      "Flusso retrogrado (post -> pre): endocannabinoidi (2-AG) e ossido nitrico (NO)",
+      "Ricaptazione astrocitaria ad alta affinità tramite EAAT2 e GAT-1"
+    ],
+    "citation": "Kano, M. et al. Endocannabinoid-mediated control of synaptic transmission. Physiol. Rev. 89, 309–380 (2009).",
+    "doi": "10.1152/physrev.00019.2008",
+    "neurotransmitters": [
+      "L-Glutammato (Anterogrado)",
+      "GABA (Anterogrado)",
+      "2-AG e NO (Retrogrado)",
+      "EAAT2/GAT-1"
+    ]
+  },
+  "NEURON_AXON": {
+    "name": "Cono di impianto e zona di innesco (AIS)",
+    "badge": "Generazione del potenziale d'azione",
+    "summary": "Segmento iniziale dell'assone (AIS - Axon Initial Segment). Presenta la più alta densità di canali del sodio voltaggio-dipendenti (NaV1.6) e funge da sommatore digitale e da trigger elettrico del potenziale d'azione.",
+    "clinical": "Le canalopatie caratterizzate da mutazioni nei canali NaV (gene SCN1A nella sindrome di Dravet) destabilizzano la soglia di attivazione, causando ipereccitabilità e crisi epilettiche farmacoresistenti.",
+    "functions": [
+      "Innesco del potenziale d'azione tutto-o-nulla alla soglia di -55 mV",
+      "Conduzione bioelettrica ortodromica rigenerativa (+40 mV)",
+      "Trasporto assoplasmatico rapido anterogrado (chinesina) e retrogrado (dineina)"
+    ],
+    "citation": "Kole, M. H. P. et al. Action potential generation requires a high sodium channel density in the axon initial segment. Nat. Neurosci. 11, 178–186 (2008).",
+    "doi": "10.1038/nn2040",
+    "neurotransmitters": [
+      "Canali Nav1.6 (Afflusso di Na+)",
+      "Canali Kv1.1/1.2 (Ripolarizzazione K+)",
+      "Anchyrina-G e Proteina Tau"
+    ]
+  },
+  "NEURON_RANVIER": {
+    "name": "Noduli di Ranvier",
+    "badge": "Propagazione saltatoria e canali NaV1.6",
+    "summary": "Discontinuità periodiche (1–2 µm) tra i segmenti mielinizzati. Presentano un’altissima densità di canali NaV1.6 ancorati dall’anchirina-G, consentendo la rigenerazione del potenziale d’azione fino a 120 m/s.",
+    "clinical": "Gli anticorpi anti-neurofascina 155/186 o anti-contactina attaccano la giunzione paranodale nelle neuropatie nodopate autoimmuni, interrompendo l'isolamento nodale e causando un blocco acuto della conduzione motoria.",
+    "functions": [
+      "Conduzione saltatoria tra nodi di Ranvier consecutivi",
+      "Influsso rigenerativo massivo di Na+ attraverso i canali nodali Nav1.6",
+      "Ripolarizzazione rapida tramite i canali giustaparanodali Kv1.1 e Kv1.2"
+    ],
+    "citation": "Rasband, M. N. & Peles, E. Mechanisms of node of Ranvier assembly. Nat. Rev. Neurosci. 22, 7–20 (2021).",
+    "doi": "10.1038/s41583-020-00406-8",
+    "neurotransmitters": [
+      "Canali Nav1.6 Nodali",
+      "Canali Kv1.1/Kv1.2 Giustaparanodali",
+      "Caspr / Contactina-1"
+    ]
+  }
+}

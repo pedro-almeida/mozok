@@ -75,7 +75,7 @@
             {
                 id: 'OCCIPITAL_LOBE',
                 name: 'Lobo Occipital',
-                latin: 'Lobus Occipitalis (Brodmann 17, 18, 19 — Córtex Calcarino)',
+                latin: 'Lobus Occipitalis (Sulcus Calcarinus — BA 17, 18, 19)',
                 category: 'CORTEX_CEREBELLUM',
                 badge: 'PROCESSAMENTO VISUAL',
                 summary: 'Dedicado integralmente à visão, recebendo as radiações ópticas do Corpo Geniculado Lateral nos lábios do Sulco Calcarino (V1 / Área 17 — Estria de Gennari) e distribuindo para as áreas associativas V2–V5.',
@@ -91,7 +91,7 @@
             {
                 id: 'INSULAR_CORTEX',
                 name: 'Córtex Insular (Ínsula de Reil)',
-                latin: 'Lobus Insularis (Quinto Lobo Cerebral Profundo)',
+                latin: 'Lobus Insularis (Insula)',
                 category: 'CORTEX_CEREBELLUM',
                 badge: 'INTEROCEPÇÃO & EMPATIA',
                 summary: 'Quinto lobo cerebral oculto no fundo do Sulco Lateral de Sylvius, responsável pela interocepção consciente (percepção dos batimentos cardíacos, respiração, dor visceral e fome), gustação primária e empatia afetiva.',
@@ -107,7 +107,7 @@
             {
                 id: 'CEREBELLUM',
                 name: 'Cerebelo (Folia, Vérmis & Hemisférios)',
-                latin: 'Cerebellum (Vestibulocerebelo, Espinocerebelo & Cerebrocerebelo)',
+                latin: 'Cerebellum (Vestibulocerebellum, Spinocerebellum & Cerebrocerebellum)',
                 category: 'CORTEX_CEREBELLUM',
                 badge: 'COORDENAÇÃO & APRENDIZADO MOTOR',
                 summary: 'Contém mais da metade de todos os neurônios do encéfalo humano (~69 bilhões), organizados em lâminas horizontais finas (folia) e células de Purkinje que comparam a intenção motora cortical com o feedback proprioceptivo em tempo real.',
@@ -123,7 +123,7 @@
             {
                 id: 'CORPUS_CALLOSUM',
                 name: 'Corpo Caloso',
-                latin: 'Corpus Callosum (Rostro, Joelho, Tronco e Esplênio)',
+                latin: 'Corpus Callosum (Rostrum, Genu, Truncus & Splenium)',
                 category: 'LIMBIC_DIENCEPHALON',
                 badge: 'COMISSURA INTER-HEMISFÉRICA',
                 summary: 'A maior estrutura de substância branca do sistema nervoso (~200 milhões de axônios mielinizados), conectando homotopicamente e heterotopicamente os hemisférios cerebrais esquerdo e direito.',
@@ -139,7 +139,7 @@
             {
                 id: 'THALAMUS',
                 name: 'Tálamo (Diencéfalo Dorsal)',
-                latin: 'Thalamus Dorsalis (Núcleos VPL, VPM, VL, VA, CGL, CGM e Pulvinar)',
+                latin: 'Thalamus Dorsalis (Nuclei VPL, VPM, VL, VA, CGL, CGM & Pulvinar)',
                 category: 'LIMBIC_DIENCEPHALON',
                 badge: 'PORTAL SENSORIAL & TALAMOCORTICAL',
                 summary: 'Estação retransmissora e filtradora obrigatória para todas as vias sensoriais conscientes (exceto o olfato), além de integrar os circuitos motores dos Núcleos da Base e do Cerebelo rumo ao córtex.',
@@ -171,7 +171,7 @@
             {
                 id: 'HIPPOCAMPUS',
                 name: 'Hipocampo & Fórnix',
-                latin: 'Hippocampus (Cornu Ammonis CA1–CA4, Giro Denteado & Fórnix)',
+                latin: 'Hippocampus (Cornu Ammonis CA1–CA4, Gyrus Dentatus & Fornix)',
                 category: 'LIMBIC_DIENCEPHALON',
                 badge: 'MEMÓRIA EPISÓDICA & NAVEGAÇÃO',
                 summary: 'Arquicórtex temporal medial essencial para a consolidação da memória declarativa (episódica e semântica) e para o mapeamento espacial cognitivo (células de lugar / place cells).',
@@ -187,7 +187,7 @@
             {
                 id: 'AMYGDALA',
                 name: 'Amígdala Cerebral (Complexo Amigdaliano)',
-                latin: 'Corpus Amygdaloideum (Núcleos Basolateral, Central e Corticomedial)',
+                latin: 'Corpus Amygdaloideum (Nuclei Basolateralis, Centralis & Corticomedialis)',
                 category: 'LIMBIC_DIENCEPHALON',
                 badge: 'EMOÇÃO, ALERTA & VALÊNCIA AFETIVA',
                 summary: 'Sentinela emocional do sistema límbico situada no polo temporal anterior, atribuindo valência afetiva imediata aos estímulos sensoriais e disparando a resposta autonômica de luta ou fuga.',
@@ -203,7 +203,7 @@
             {
                 id: 'BASAL_GANGLIA',
                 name: 'Núcleos da Base (Corpo Estriado & Globo Pálido)',
-                latin: 'Nuclei Basales (Caudado, Putâmen, Globo Pálido, Substância Negra & NST)',
+                latin: 'Nuclei Basales (Nucleus Caudatus, Putamen, Globus Pallidus, Substantia Nigra & Nucleus Subthalamicus)',
                 category: 'LIMBIC_DIENCEPHALON',
                 badge: 'SELEÇÃO DE AÇÃO & AUTOMATISMO MOTOR',
                 summary: 'Complexo de núcleos subcorticais profundos que operam em alças córtico-estriado-pálido-tálamo-corticais (Via Direta facilitadora e Via Indireta inibitória) para iniciar movimentos desejados e suprimir movimentos parasitas.',
@@ -219,7 +219,7 @@
             {
                 id: 'MIDBRAIN',
                 name: 'Mesencéfalo (Tronco Encefálico Superior)',
-                latin: 'Mesencephalon (Pedúnculos Cerebrais, Teto/Colículos & Tegmento)',
+                latin: 'Mesencephalon (Pedunculi Cerebri, Tectum & Tegmentum)',
                 category: 'BRAINSTEM_SPINAL',
                 badge: 'TRONCO ENCEFÁLICO • REFLEXOS VISUAIS/AUDITIVOS',
                 summary: 'Segmento superior do tronco encefálico atravessado pelo Aqueduto Cerebral de Sylvius, contendo os Pedúnculos Cerebrais, os Colículos Superiores e Inferiores, o Núcleo Rubro, a Substância Negra e a Área Tegmentar Ventral (VTA).',
@@ -235,7 +235,7 @@
             {
                 id: 'PONS',
                 name: 'Ponte de Varólio (Protuberância Anular)',
-                latin: 'Pons Varolii (Base Pontina, Tegmento & Núcleos Pontinos)',
+                latin: 'Pons Varolii (Pars Basilaris, Tegmentum & Nuclei Pontis)',
                 category: 'BRAINSTEM_SPINAL',
                 badge: 'TRONCO ENCEFÁLICO • ELO CORTICOCEREBELAR',
                 summary: 'Prominência ventral do tronco encefálico situada entre o mesencéfalo e o bulbo, servindo como grande ponte de fibras transversas entre o córtex cerebral e o cerebelo e abrigando os núcleos dos nervos V, VI, VII e VIII.',
@@ -251,7 +251,7 @@
             {
                 id: 'MEDULLA_OBLONGATA',
                 name: 'Bulbo Raquidiano (Medula Oblonga)',
-                latin: 'Medulla Oblongata (Pirâmides, Decussação, Olivas & Centros Vitais)',
+                latin: 'Medulla Oblongata (Pyramides, Decussatio Pyramidum & Olivae)',
                 category: 'BRAINSTEM_SPINAL',
                 badge: 'CENTROS VITAIS CARDIORRESPIRATÓRIOS',
                 summary: 'Segmento caudal do tronco encefálico contínuo com a medula espinhal no forame magno, contendo a Decussação das Pirâmides (cruzamento motor de 85% das fibras corticoespinhais) e os centros vitais autônomos.',
@@ -267,7 +267,7 @@
             {
                 id: 'SPINAL_CORD',
                 name: 'Medula Espinhal, Cone Medular & Cauda Equina',
-                latin: 'Medulla Spinalis (31 Segmentos: 8C, 12T, 5L, 5S, 1Co)',
+                latin: 'Medulla Spinalis (C1–C8, T1–T12, L1–L5, S1–S5, Co1)',
                 category: 'BRAINSTEM_SPINAL',
                 badge: 'SNC ESPINHAL • VIAS MOTORAS E SENSITIVAS',
                 summary: 'Eixo cilíndrico do Sistema Nervoso Central protegido pelo canal vertebral, exibindo o H medular de substância cinzenta (cornos dorsal sensitivo, intermédio autonômico e ventral motor) cercado pelos funículos de substância branca e terminando no Cone Medular (L1/L2) e Cauda Equina.',
@@ -283,7 +283,7 @@
             {
                 id: 'OLFACTORY_NERVE_CN1',
                 name: 'Nervo Olfatório (I Par Craniano)',
-                latin: 'Nervus Olfactorius (CN I — Lâmina Cribriforme & Bulbo Olfatório)',
+                latin: 'Nervus Olfactorius (CN I — Lamina Cribrosa & Bulbus Olfactorius)',
                 category: 'CRANIAL_NERVES',
                 badge: 'I PAR CRANIANO • OLFATO DIRETO AO CÓRTEX',
                 summary: 'Primeiro par craniano, puramente sensorial especial (Aferente Visceral Especial), sendo a única via sensorial humana que alcança diretamente o córtex olfatório primário (piriforme e amígdala) sem passar antes pelo tálamo.',
@@ -328,7 +328,7 @@
             {
                 id: 'TRIGEMINAL_NERVE_CN5',
                 name: 'Nervo Trigêmeo (V Par: Ramos V1, V2 e V3)',
-                latin: 'Nervus Trigeminus (CN V — Gânglio de Gasser: Oftálmico, Maxilar e Mandibular)',
+                latin: 'Nervus Trigeminus (CN V — Ganglion Trigeminale: V1, V2, V3)',
                 category: 'CRANIAL_NERVES',
                 badge: 'V PAR CRANIANO • SENSIBILIDADE DA FACE E MASTIGAÇÃO',
                 summary: 'O mais calibroso dos nervos cranianos, emergindo da face anterolateral da ponte e expandindo-se no Gânglio Trigêmeo (Semilunar de Gasser) nos três grandes ramos: Oftálmico (V1), Maxilar (V2) e Mandibular (V3).',
@@ -358,7 +358,7 @@
             {
                 id: 'VAGUS_NERVE_CN10',
                 name: 'Nervo Vago (X Par) & Eixo Parassimpático',
-                latin: 'Nervus Vagus (CN X — Pneumogástrico)',
+                latin: 'Nervus Vagus (CN X)',
                 category: 'CRANIAL_NERVES',
                 badge: 'X PAR CRANIANO • MAESTRO PARASSIMPÁTICO TORACOABDOMINAL',
                 summary: 'O nervo craniano de mais longo trajeto, descendo pelo pescoço (bainha carotídea), mediastino e hiato esofágico para fornecer ~75% de todas as fibras parassimpáticas do corpo humano até o cólon transverso.',
@@ -404,7 +404,7 @@
             {
                 id: 'BRACHIAL_PLEXUS',
                 name: 'Plexo Braquial (Raízes C5–T1, Troncos & Fascículos)',
-                latin: 'Plexus Brachialis (Raízes C5, C6, C7, C8 e T1)',
+                latin: 'Plexus Brachialis (C5–T1)',
                 category: 'PERIPHERAL_PLEXUSES',
                 badge: 'SNP MEMBRO SUPERIOR • REDE AXILAR',
                 summary: 'Complexa rede anastomótica formada pelos ramos anteriores de C5 a T1 que atravessa o desfiladeiro interescalênico, divide-se em Troncos (Superior, Médio, Inferior), Divisões e Fascículos (Lateral, Medial e Posterior) para inervar todo o membro superior.',
@@ -419,7 +419,7 @@
             {
                 id: 'MEDIAN_ULNAR_RADIAL_NERVES',
                 name: 'Nervos Mediano, Ulnar & Radial (Braço, Antebraço e Mão)',
-                latin: 'Nervi Medianus, Ulnaris & Radialis (Membro Superior)',
+                latin: 'Nervi Medianus, Ulnaris & Radialis',
                 category: 'PERIPHERAL_PLEXUSES',
                 badge: 'SNP BRAQUIAL • MOTRICIDADE FINA DA MÃO',
                 summary: 'Tríade de grandes nervos terminais do Plexo Braquial que percorrem o braço, cotovelo, antebraço e punho (Túnel do Carpo e Canal de Guyon) para comandar a preensão, pinça fina e extensão dos dedos.',
@@ -479,7 +479,7 @@
             {
                 id: 'INTERNAL_CAROTID_ARTERIES',
                 name: 'Artérias Carótidas Internas (Circulação Anterior)',
-                latin: 'Arteria Carotis Interna (Segmentos Cervical, Petroso, Cavernoso e Supraclinóideo)',
+                latin: 'Arteria Carotis Interna (C1–C7)',
                 category: 'VASCULAR_VENTRICULAR',
                 badge: 'VASCULAR • 80% DO FLUXO SANGUÍNEO CEREBRAL',
                 summary: 'Principais troncos arteriais da circulação cerebral anterior, penetrando na base do crânio pelo Canal Carotídeo, atravessando o Seio Cavernoso (Sifão Carotídeo) e bifurcando-se nas Artérias Cerebral Anterior e Cerebral Média.',
@@ -494,7 +494,7 @@
             {
                 id: 'VERTEBRAL_BASILAR_ARTERIES',
                 name: 'Artérias Vertebrais & Artéria Basilar (Circulação Posterior)',
-                latin: 'Arteriae Vertebrales & Arteria Basilaris (Sistema Vertebrobasilar)',
+                latin: 'Arteriae Vertebrales & Arteria Basilaris',
                 category: 'VASCULAR_VENTRICULAR',
                 badge: 'VASCULAR • IRRIGAÇÃO DO TRONCO E CEREBELO',
                 summary: 'As duas Artérias Vertebrais ascendem pelos forames transversos de C6 a C1, penetram pelo Forame Magno e fundem-se na junção bulbopontina para formar a Artéria Basilar sobre a goteira basilar da ponte.',
@@ -509,7 +509,7 @@
             {
                 id: 'CIRCLE_OF_WILLIS',
                 name: 'Polígono de Willis (Círculo Arterial do Cérebro)',
-                latin: 'Circulus Arteriosus Cerebri (Anastomose Heptagonal da Base)',
+                latin: 'Circulus Arteriosus Cerebri',
                 category: 'VASCULAR_VENTRICULAR',
                 badge: 'ANASTOMOSE COLATERAL DA BASE DO CRÂNIO',
                 summary: 'Anel arterial anastomótico heptagonal situado na cisterna interpeduncular ao redor do quiasma óptico e infundíbulo hipofisário, interligando as circulações carotídea (anterior) e vertebrobasilar (posterior).',
@@ -539,7 +539,7 @@
             {
                 id: 'DURAL_VENOUS_SINUSES',
                 name: 'Seios Venosos da Dura-Máter & Veias Jugulares Internas',
-                latin: 'Sinus Durae Matris (Sagital Superior, Transverso, Sigmoide & Cavernoso)',
+                latin: 'Sinus Durae Matris (Sagittalis Superior, Transversus, Sigmoideus & Cavernosus)',
                 category: 'VASCULAR_VENTRICULAR',
                 badge: 'DRENAGEM VENOSA ENCEFÁLICA & REABSORÇÃO DO LÍQUOR',
                 summary: 'Canais venosos endoteliais desprovidos de válvulas esculpidos entre os folhetos periosteal e meníngeo da dura-máter, responsáveis por drenar todo o sangue venoso do encéfalo e o líquor reabsorvido rumo às Veias Jugulares Internas.',
@@ -554,7 +554,7 @@
             {
                 id: 'LATERAL_VENTRICLES',
                 name: 'Ventrículos Laterais & Plexos Corióideos',
-                latin: 'Ventriculi Laterales (Cornos Frontal, Temporal, Occipital & Átrio)',
+                latin: 'Ventriculi Laterales (Cornu Frontale, Temporale, Occipitale & Atrium)',
                 category: 'VASCULAR_VENTRICULAR',
                 badge: 'SISTEMA VENTRICULAR • PRODUÇÃO DO LÍQUOR (LCR)',
                 summary: 'Par de amplas cavidades ependimárias em forma de "C" no interior de cada hemisfério cerebral, abrigando os Plexos Corióideos que filtram o plasma para produzir ~500 mL de Líquido Cefalorraquidiano (LCR) por dia.',
@@ -722,7 +722,7 @@
     const PATHOLOGY_PROFILES = {
                 'HEALTHY': {
                     stage: 'FISIOLÓGICO',
-                    color: '#10b981',
+                    color: '#34d399',
                     note: 'Perfusão cerebral normóxica (54 mL/100g/min), condução saltatória íntegra e equilíbrio excitatório/inibitório preservado.',
                     abetaTau: 'Normal',
                     nflPrion: 'Basal',
@@ -739,25 +739,25 @@
                     targetStructure: 'MIDDLE_CEREBRAL_ARTERY'
                 },
                 'ALZHEIMER': {
-                    stage: 'BRAAK V–VI • DEMÊNCIA',
+                    stage: 'Aβ42 / TAU • ATROFIA CORTICAL',
                     color: '#c084fc',
-                    note: 'Deposição extracelular de placas senis de Beta-Amiloide (Aβ42) e emaranhados neurofibrilares intracelulares de Tau hiperfosforilada com atrofia hipocampal e cortical.',
+                    note: 'Deposição extracelular de placas de Beta-Amiloide (Aβ42) e emaranhados neurofibrilares intracelulares de Tau hiperfosforilada associados a neurodegeneração hipocampal e cortical (Scheltens et al., 2021).',
                     abetaTau: 'Aβ42↓ pTau↑↑',
                     nflPrion: 'NfL ↑↑',
                     ocb: 'Ausentes',
                     targetStructure: 'HIPPOCAMPUS'
                 },
                 'PARKINSON': {
-                    stage: 'BRAAK 4 • HIPOCINESIA',
+                    stage: 'DEGENERAÇÃO SNpc • HIPOCINESIA',
                     color: '#fb923c',
-                    note: 'Degeneração >70% dos neurônios dopaminérgicos da Substância Negra pars compacta (SNpc) com inclusões de Alfa-Sinucleína (Corpos de Lewy) e hiperatividade da Via Indireta.',
+                    note: 'Perda progressiva dos neurônios dopaminérgicos da Substância Negra pars compacta (SNpc) com inclusões de α-Sinucleína (Corpos de Lewy) e desequilíbrio das vias nigroestriatais (Poewe et al., 2017).',
                     abetaTau: 'α-Syn RT-QuIC+',
                     nflPrion: 'NfL Normal/↑',
                     ocb: 'Ausentes',
                     targetStructure: 'BASAL_GANGLIA'
                 },
                 'MULTIPLE_SCLEROSIS': {
-                    stage: 'SURTO-REMISSÃO (EMRR)',
+                    stage: 'DESMIELINIZAÇÃO (EM)',
                     color: '#38bdf8',
                     note: 'Ataque autoimune linfocitário T/B contra oligodendrócitos e Proteína Básica da Mielina (MBP), formando placas desmielinizantes periventriculares (Dedos de Dawson).',
                     abetaTau: 'Normal',
@@ -777,7 +777,7 @@
                 'ALS_ELA': {
                     stage: 'MOTONEURÔNIO SUP/INF',
                     color: '#f97316',
-                    note: 'Degeneração combinada dos neurônios motores superiores (Células de Betz no Giro Pré-Central M1) e inferiores (Corno Anterior da Medula Espinhal) por agregados de TDP-43.',
+                    note: 'Degeneração combinada dos neurônios motores superiores (Células de Betz no Giro Pré-Central M1) e inferiores (Corno Anterior da Medula Espinhal) associada a agregados de TDP-43.',
                     abetaTau: 'Normal',
                     nflPrion: 'NfL ↑↑↑ Máximo',
                     ocb: 'Ausentes',
@@ -1005,7 +1005,7 @@ const NEURON_PARTS_META = {
     'NEURON_SYNAPSE': {
         id: 'NEURON_SYNAPSE',
         name: '24 Sinapses Químicas Físicas & Fluxo Bidirecional',
-        latin: 'Synapsis Chimica Bidirectionalis (Fenda de 20 nm)',
+        latin: 'Synapsis Chemica Bidirectionalis (20 nm)',
         category: 'Conectoma Sináptico Bidirecional',
         badge: 'EXOCITOSE ANTERÓGRADA (GLU/GABA) & SINALIZAÇÃO RETRÓGRADA (2-AG/NO)',
         summary: 'Pontes sinápticas físicas (~20 nm de fenda) interligando terminais axonais às espinhas dendríticas vizinhas com tráfego bidirecional.',
