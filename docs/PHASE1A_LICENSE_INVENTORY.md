@@ -80,3 +80,18 @@ Total static audio files counted: 315 (`67 + 62 + 62 + 62 + 62`).
 | `docs/04-biological-provenance.md` | Scientific provenance RFC (mentions `doi:10.1038/s41586-021-03950-0` as schema example) | `UNVERIFIED` | Example schema only; individual 3D structures in code are not yet bound to verified provenance records. |
 | `web/js/neural-microcosmos-3d.js` inline citation | References Südhof, T. C., *Neuron* 80, 675-690 (2013) | `UNVERIFIED` | Citation text present, not independently verified against DOI/publisher record in this slice. |
 | `mozok-native.exe` | Prebuilt Windows binary (750,592 bytes) | `UNVERIFIED` | Compiled artifact checked into repo; dependency license bundle / SBOM not present (also flagged for removal in `docs/AGENT_CONTEXT.md/AGENT_CONTEXT.md` audit item 8). |
+
+## Appendix A (Slice 1A3): Path Cross-Check and DOI Gaps
+
+- Path verification:
+  - `docs/PHASE1A_LICENSE_INVENTORY.md`: 39/39 referenced repository paths exist (`missing=0`).
+  - `docs/PHASE1A_CONTRACTS_DRAFT.md`: 1/1 referenced repository path exists (`missing=0`).
+- DOI cross-check (static grep in `docs/` and `web/js/`):
+  - `web/js/mozok-ontology.js` and `web/js/mozok-app.js` already embed DOIs (e.g., `10.1016/j.neuroimage.2009.04.041`, `10.1038/nrdp.2017.13`, `10.1016/S0140-6736(20)32205-4`, `10.1038/s41586-023-05964-2`). None of these DOIs were externally fetched or verified in this slice (`UNVERIFIED` for publisher match).
+  - Missing DOI or upstream license proof remains for:
+    - 3D meshes (`web/data/brain-mesh-full.verts.bin.gz`, `web/data/brain-mesh-full.indices.bin.gz`, `web/data/brain-mesh-lod0.bin.gz`).
+    - All icons and images (`assets/icon.*`, `web/assets/*.png`, `web/favicon.ico`).
+    - Static TTS audio (`web/assets/audio/*`, 315 files) and `web/assets/audio_cache/.key_rotation_state.json`.
+    - Vendored JS (`web/js/vendor/three.min.js`, `web/js/vendor/OrbitControls.js`).
+    - Inline Südhof (2013) citation in `web/js/neural-microcosmos-3d.js` (no DOI string verified in-line).
+    - Prebuilt binary `mozok-native.exe` (no SBOM or bundled license notices).
