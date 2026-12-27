@@ -172,6 +172,12 @@
                 <button type="button" class="hud-btn layer-toggle" id="btn-meninges" data-i18n="btn_meninges" data-i18n-title="title_meninges" aria-pressed="false" title="Exibir ou ocultar as 3 meninges 3D">🛡️ Meninges</button>
             </div>
 
+            <div id="mozok-profile-selector" class="topbar-layer-group mozok-profile-group" role="group" aria-label="Seletor de perfil biológico humano">
+                <button type="button" class="hud-btn active" id="btn-profile-male" data-profile-sex="male" aria-pressed="true">Masculino</button>
+                <button type="button" class="hud-btn" id="btn-profile-female" data-profile-sex="female" aria-pressed="false">Feminino</button>
+                <span id="mozok-profile-badge" class="mozok-profile-badge" role="status" aria-live="polite">Perfil: Humano · Masculino</span>
+            </div>
+
             <button type="button" class="hud-btn" id="btn-home-view" data-i18n="btn_center">🎯 Centralizar</button>
 
             <label for="lang-select" class="sr-only" data-i18n="aria_lang_select">Selecionar idioma da interface</label>
@@ -626,6 +632,8 @@
     <script defer src="./js/mozok-severity.js"></script>
     <script defer src="./js/mozok-view-state.js"></script>
     <script defer src="./js/mozok-narration.js"></script>
+    <script defer src="./js/mozok-profile-contract.js"></script>
+    <script defer src="./js/mozok-profile-selector.js"></script>
     <script defer src="./js/mozok-app.js"></script>
 </body>
 </html>

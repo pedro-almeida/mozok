@@ -2145,3 +2145,24 @@ body.clean-hud-mode #mobile-bottom-nav {
     .quiz-options-grid { grid-template-columns: 1fr; }
     .scale-label-text { display: none; }
 }
+
+/* [PT-BR]: Estilos minimos do seletor de perfil biologico (foco visivel e selo). */
+/* [EN-GB]: Minimal biological profile selector styles (visible focus and badge). */
+/* [AI-CTX]: @llm-context: Slice 1A9 minimal CSS for #mozok-profile-selector; unique selectors only. */
+.mozok-profile-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    background: rgba(15, 23, 42, 0.8);
+    color: #e0f2fe;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#mozok-profile-selector button[data-profile-sex]:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: 2px;
+}
