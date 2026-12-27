@@ -1,14 +1,17 @@
 /*
- * [PT-BR] Teste isolado dos contratos em rascunho da Fase 1A (docs/PHASE1A_CONTRACTS_DRAFT.md). Nao altera UI, 3D, atlas 45/45 ou 7 patologias.
- * [EN-GB] Isolated test for Phase 1A draft contracts (docs/PHASE1A_CONTRACTS_DRAFT.md). Does not alter UI, 3D, 45/45 atlas, or 7 pathologies.
- * [AI-CTX] @llm-context Validates JSON schemas and examples inside docs/PHASE1A_CONTRACTS_DRAFT.md.
- * @llm-invariant Tests doc/spec contract only; no runtime wiring or UI selector changes.
+ * [PT-BR] Teste isolado dos contratos em rascunho da Fase 1A (docs/PHASE1A_CONTRACTS_DRAFT.md) e do modulo web/js/mozok-profile-contract.js. Nao altera UI, 3D, atlas 45/45 ou 7 patologias.
+ * [EN-GB] Isolated test for Phase 1A draft contracts (docs/PHASE1A_CONTRACTS_DRAFT.md) and web/js/mozok-profile-contract.js. Does not alter UI, 3D, 45/45 atlas, or 7 pathologies.
+ * [AI-CTX] @llm-context Validates JSON schemas, examples, and pure JS profile validator/normalizer.
+ * @llm-invariant Isolated contract test only; no runtime UI wiring.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 
+const require = createRequire(import.meta.url);
+const MozokProfileContract = require('../web/js/mozok-profile-contract.js');
 const CONTRACT_DOC = path.resolve('docs/PHASE1A_CONTRACTS_DRAFT.md');
 
 function loadJsonBlocks() {
@@ -29,7 +32,6 @@ test('Phase 1A profile contract schema enforces human, biological_sex, age_month
   assert.equal(profileSchema.properties.age_months.maximum, 1200);
   assert.deepEqual(profileSchema.required, ['species', 'biological_sex', 'age_months', 'pathology_state']);
 
-  // Validate example conforms to contract bounds
   assert.equal(profileExample.species, 'human');
   assert.ok(['male', 'female'].includes(profileExample.biological_sex));
   assert.ok(Number.isInteger(profileExample.age_months));
@@ -60,5 +62,47 @@ test('Phase 1A DCJ Slide 4 contract schema enforces narration_default: false', (
   assert.ok(dcjExample.educational_disclaimer.length > 0);
   for (const key of ['play_pause', 'reset', 'step_prev', 'step_next', 'narration_toggle']) {
     assert.equal(typeof dcjExample.controls[key], 'boolean');
+  }
+});
+
+test('MozokProfileContract accepts valid male/female profiles and boundary ages (-9, 0, 1200)', () => {
+  for (const [sex, age] of [
+    ['male', -9],
+    ['female', 0],
+    ['male', 1200],
+  ]) {
+    const normalized = MozokProfileContract.normalizeProfileContract({
+      species: 'human',
+      biological_sex: sex,
+      age_months: age,
+      pathology_state: { mode: 'healthy', stage: null },
+      narration_default: false,
+    });
+    assert.equal(normalized.species, 'human');
+    assert.equal(normalized.biological_sex, sex);
+    assert.equal(normalized.age_months, age);
+    assert.equal(normalized.narration_default, false);
+  }
+});
+
+test('MozokProfileContract rejects invalid species, sex, age, narration_default, and forbidden modes', () => {
+  const invalidCases = [
+    { species: 'canine', biological_sex: 'male', age_months: 120, pathology_state: { mode: 'healthy', stage: null } },
+    { species: 'veterinary', biological_sex: 'female', age_months: 120, pathology_state: { mode: 'healthy', stage: null } },
+    { species: 'human', biological_sex: 'unknown', age_months: 120, pathology_state: { mode: 'healthy', stage: null } },
+    { species: 'human', biological_sex: 'male', age_months: -10, pathology_state: { mode: 'healthy', stage: null } },
+    { species: 'human', biological_sex: 'female', age_months: 1201, pathology_state: { mode: 'healthy', stage: null } },
+    { species: 'human', biological_sex: 'male', age_months: 12.5, pathology_state: { mode: 'healthy', stage: null } },
+    { species: 'human', biological_sex: 'male', age_months: '30', pathology_state: { mode: 'healthy', stage: null } },
+    { species: 'human', biological_sex: 'male', age_months: 120, pathology_state: { mode: 'healthy', stage: null }, narration_default: true },
+    { species: 'human', biological_sex: 'male', age_months: 120, pathology_state: { mode: 'prenatal', stage: null } },
+    { species: 'human', biological_sex: 'male', age_months: 120, pathology_state: { mode: 'multi-organ', stage: null } },
+    { species: 'human', biological_sex: 'female', age_months: 120, pathology_state: { mode: 'Trypanosoma cruzi', stage: 1 } },
+  ];
+
+  for (const c of invalidCases) {
+    const res = MozokProfileContract.validateProfileContract(c);
+    assert.equal(res.valid, false, `Expected invalid for case: ${JSON.stringify(c)}`);
+    assert.ok(res.errors.length > 0);
   }
 });
