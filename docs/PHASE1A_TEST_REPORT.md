@@ -26,3 +26,11 @@ Tests: Doc-only; checked via git status/diff.
 | Check | Status | Documented Reason |
 | --- | --- | --- |
 | `cargo test --workspace` | `BLOCKED` | Explicitly forbidden/blocked offline in `docs/AGENT_CONTEXT.md/AGENT_CONTEXT.md` (sections 5 and 8): `"cargo test --workspace offline blocked (uncached image crate); cargo fmt --all -- --check only."` and `"NEVER run cargo test (offline blocked). cargo fmt --all -- --check only."` |
+
+## Slice 1A8 Audit Finding (No Forced Refactor)
+
+- **Date:** 2026-12-26
+- **Inspected file:** `web/js/mozok-severity.js` (144 lines, already a standalone pure UMD module covered by `tests/mozok_view_and_clinical.test.mjs`).
+- **Decision:** No forced extraction performed.
+- **Reason:** Extracting `clampNumber`/`fromUnit` or `TIER_COLORS` into a new browser-loaded module would require modifying `web/index.html` script tags and `web/sw.js` `CORE_ASSETS` without behavioral benefit, increasing risk of script load-order regressions in browser/offline PWA modes.
+- **Verification:** `node --test tests/*.mjs` executed after audit record (see command output).
