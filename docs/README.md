@@ -11,3 +11,4 @@ This directory contains in-depth scientific, technical, and engineering specific
 - [02-streaming-and-lod.md](02-streaming-and-lod.md): Out-of-core spatial Octrees, screen-space error bounds, and memory budget governors.
 - [03-ontology-hierarchy.md](03-ontology-hierarchy.md): Brain structure hierarchical models, DAG ontologies, and search indexing.
 - [04-biological-provenance.md](04-biological-provenance.md): Scientific citations, DOI attribution, data licensing, and peer-review workflows.
+- [05-provenance-and-licenses-inventory.md](05-provenance-and-licenses-inventory.md): Phase 1 documentary inventory of meshes, icons, audio, vendor JS, individual DOIs, and provenance/licensing gaps (Issue #5).
